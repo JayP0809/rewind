@@ -1,0 +1,29 @@
+.views {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--rw-paper);
+  border: 1px solid var(--rw-line);
+}
+
+.views a {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 9px;
+  color: var(--rw-ink);
+  font: 500 13px/1 var(--rw-sans);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.views a:hover {
+  background: var(--rw-hover);
+}
+
+.views a[aria-current="page"] {
+  background: var(--rw-ink);
+  color: var(--rw-paper);
+}

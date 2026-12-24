@@ -1,0 +1,152 @@
+# Rewind backend configuration. Every secret comes from the environment; nothing
+# here is a real credential. See backend/.env.example.
+spring:
+  application:
+    name: rewind-backend
+  main:
+    banner-mode: off
+  jackson:
+    # Strict request bodies: an unknown field, a fraction where a whole number is needed, or a
+    # number sent as text is refused rather than guessed.
+    deserialization:
+      fail-on-unknown-properties: true
+      accept-float-as-int: false
+    mapper:
+      allow-coercion-of-scalars: false
+  datasource:
+    # The application connects as the least-privilege runtime login (member of rewind_runtime):
+    # it can append and read history but cannot update or delete it, or change the schema.
+    url: ${REWIND_DB_URL:jdbc:postgresql://localhost:5432/rewind}
+    username: ${REWIND_DB_APP_USERNAME:rewind_app}
+    password: ${REWIND_DB_APP_PASSWORD:}
+    hikari:
+      # Small pool: free hosting tiers have little memory and few database connections.
+      maximum-pool-size: ${REWIND_DB_POOL_SIZE:5}
+      minimum-idle: 1
+      connection-timeout: 10000
+      # Bounds every lock wait (the organization's stream lock, row locks): a request waits at
+      # most 10 s, then fails as retryable DATABASE_CONTENTION with nothing committed.
+      connection-init-sql: SET lock_timeout = '10s'
+  flyway:
+    # Versioned migrations only; nothing is ever generated or dropped automatically.
+    # Migrations run as the schema owner, a separate login from the runtime one.
+    enabled: true
+    user: ${REWIND_DB_USERNAME:rewind}
+    password: ${REWIND_DB_PASSWORD:}
+    clean-disabled: true
+    validate-on-migrate: true
+    baseline-on-migrate: false
+  threads:
+    virtual:
+      # Takes effect on Java 21 and later; ignored on Java 17.
+      enabled: true
+
+server:
+  port: ${PORT:8080}
+  # Bounds on what one connection may hold open or send, for a small server.
+  max-http-request-header-size: 16KB
+  tomcat:
+    connection-timeout: 10s
+    max-connections: 500
+    max-swallow-size: 64KB
+  shutdown: graceful
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-binding-errors: never
+    include-exception: false
+    whitelabel:
+      enabled: false
+
+management:
+  endpoints:
+    access:
+      default: none
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      access: read-only
+      show-details: never
+      show-components: never
+      probes:
+        enabled: true
+      group:
+        readiness:
+          include: readinessState,db
+    info:
+      access: read-only
+    # Refused to everyone unless rewind.metrics.scrape-token is set (SecurityConfig).
+    prometheus:
+      access: read-only
+  metrics:
+    distribution:
+      # A few fixed buckets, enough for percentiles in a dashboard without many series.
+      slo:
+        http.server.requests: 10ms,25ms,50ms,100ms,250ms,300ms,500ms,800ms,1s,2500ms,5s
+        rewind.ledger.lock.wait: 1ms,5ms,10ms,50ms,100ms,500ms,1s,5s,10s
+  info:
+    env:
+      enabled: false
+
+springdoc:
+  api-docs:
+    enabled: ${rewind.api-docs.enabled}
+  swagger-ui:
+    enabled: ${rewind.api-docs.enabled}
+    # No calls to outside services from the documentation page.
+    validator-url: none
+    disable-swagger-default-url: true
+  paths-to-match: /api/v1/**
+  override-with-generic-response: false
+
+rewind:
+  metrics:
+    # Prometheus reads /actuator/prometheus with this as a bearer token (32 characters or more).
+    # Empty (the default) means nobody can read it.
+    scrape-token: ${REWIND_METRICS_SCRAPE_TOKEN:}
+  api-docs:
+    # The OpenAPI document and Swagger UI. They describe the API and hold no data. Off unless enabled.
+    enabled: ${REWIND_API_DOCS_ENABLED:false}
+  # Security monitoring: how often records are checked, and how long findings are kept.
+  monitoring:
+    scan-interval: ${REWIND_SCAN_INTERVAL:PT30S}
+    event-retention-days: ${REWIND_EVENT_RETENTION_DAYS:90}
+    alert-retention-days: ${REWIND_ALERT_RETENTION_DAYS:365}
+  security-events:
+    daily-cap: ${REWIND_SECURITY_EVENT_DAILY_CAP:2000}
+  limits:
+    # Requests per signed-in person. Reads are counted in memory on this instance; changes are
+    # counted in the database.
+    reads-per-minute: ${REWIND_LIMIT_READS_PER_MINUTE:300}
+    writes-per-minute: ${REWIND_LIMIT_WRITES_PER_MINUTE:60}
+    writes-per-hour: ${REWIND_LIMIT_WRITES_PER_HOUR:600}
+    starter-per-hour: ${REWIND_LIMIT_STARTER_PER_HOUR:10}
+    # Storage budgets, counted in the database. One starter workspace is about 1.3 MB.
+    new-accounts-per-hour: ${REWIND_LIMIT_NEW_ACCOUNTS_PER_HOUR:30}
+    max-starter-workspaces: ${REWIND_LIMIT_STARTER_WORKSPACES:100}
+    max-request-bytes: 16384
+    writes-per-day: ${REWIND_LIMIT_WRITES_PER_DAY:2000}
+    # Recorded entries one workspace may hold (the starter data uses about 2,100).
+    max-events-per-workspace: ${REWIND_LIMIT_WORKSPACE_EVENTS:10000}
+  snapshots:
+    # A historical snapshot exists at every multiple of this many recorded events.
+    interval: ${REWIND_SNAPSHOT_INTERVAL:1000}
+  recovery:
+    # How long a reviewed recovery preview can be approved (it is also invalidated earlier by
+    # any relevant change). ISO-8601 duration, at most 24 hours.
+    preview-ttl: ${REWIND_RECOVERY_PREVIEW_TTL:PT15M}
+  cors:
+    # Exact browser origins allowed to read the public endpoints; empty means none.
+    allowed-origins: ${REWIND_CORS_ALLOWED_ORIGINS:}
+  auth:
+    # Sign-in (Clerk session tokens). Off unless enabled: when off, every identity endpoint refuses
+    # every request. When on, an incomplete or unsafe setting stops the application from starting.
+    enabled: ${REWIND_AUTH_ENABLED:false}
+    # Clerk Frontend API URL, for example https://your-instance.clerk.accounts.dev (no trailing slash).
+    issuer: ${REWIND_AUTH_ISSUER:}
+    # Optional; defaults to the issuer plus /.well-known/jwks.json.
+    jwks-uri: ${REWIND_AUTH_JWKS_URI:}
+    # Exact browser origins that may obtain tokens, for example https://rewind.example.
+    authorized-parties: ${REWIND_AUTH_AUTHORIZED_PARTIES:}

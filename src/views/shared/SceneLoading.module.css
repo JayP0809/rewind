@@ -1,0 +1,49 @@
+.wrap {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  color: var(--rw-ink-2, #636b77);
+  font: 500 14px/1.4 var(--rw-sans, system-ui);
+}
+
+.wrap p {
+  margin: 0;
+}
+
+.track {
+  position: relative;
+  width: 120px;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--rw-line, rgba(127, 127, 127, 0.25));
+}
+
+.runner {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  border-radius: 2px;
+  background: var(--rw-volt-strong, #a9cbb7);
+  animation: rw-run 1.2s ease-in-out infinite;
+}
+
+@keyframes rw-run {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .runner {
+    width: 100%;
+    animation: none;
+    opacity: 0.6;
+  }
+}

@@ -1,0 +1,361 @@
+/* Security: one column. A severity summary that filters, then one row per alert; the open row shows
+   a small picture of what happened and one main action. Shared --rw-* tokens for both themes. */
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.head h1 {
+  margin: 0;
+}
+
+/* A note, not a control: no pill, border or fill. */
+.chip {
+  color: var(--rw-ink-2);
+  font-size: 12px;
+}
+
+.headEnd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  color: var(--rw-ink-2);
+  font-size: 12.5px;
+}
+
+.export {
+  position: relative;
+}
+
+.export > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.export > summary::-webkit-details-marker {
+  display: none;
+}
+
+.exportMenu {
+  position: absolute;
+  right: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: auto auto auto;
+  align-items: center;
+  gap: 6px 8px;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border-radius: var(--rw-radius-m);
+  border: 1px solid var(--rw-line);
+  background: var(--rw-raised);
+  box-shadow: var(--rw-shadow);
+  white-space: nowrap;
+  color: var(--rw-ink);
+  font-size: 13px;
+}
+
+.exportMenu button {
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: var(--rw-radius-s);
+  border: 1px solid var(--rw-line-strong);
+  background: transparent;
+  color: var(--rw-ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.exportMenu button:hover {
+  background: var(--rw-hover);
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.summary button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: var(--rw-radius-m);
+  border: 1px solid var(--rw-line);
+  background: var(--rw-paper);
+  color: var(--rw-ink);
+  font: 500 13px/1 var(--rw-sans);
+  cursor: pointer;
+}
+
+.summary button b {
+  font: 700 18px/1 var(--rw-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.summary button[aria-pressed="true"] {
+  border-color: var(--rw-ink);
+  box-shadow: inset 0 0 0 1px var(--rw-ink);
+}
+
+.views {
+  display: inline-flex;
+  margin-left: auto;
+}
+
+.summary .views button {
+  min-height: 34px;
+  border-radius: 0;
+  background: transparent;
+}
+
+.summary .views button:first-child {
+  border-radius: var(--rw-radius-m) 0 0 var(--rw-radius-m);
+}
+
+.summary .views button:last-child {
+  border-radius: 0 var(--rw-radius-m) var(--rw-radius-m) 0;
+}
+
+.summary .views button[aria-pressed="true"] {
+  background: var(--rw-ink);
+  color: var(--rw-paper);
+}
+
+/* Severity is a shape and a word as well as a colour. */
+.mark {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--rw-ink-2);
+  border-radius: 50%;
+}
+
+.mark[data-severity="high"] {
+  border: none;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  background: var(--rw-signal);
+}
+
+.mark[data-severity="medium"] {
+  border: none;
+  border-radius: 2px;
+  background: var(--rw-cobalt);
+}
+
+.list {
+  display: grid;
+  gap: 8px;
+  margin-block: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.alert {
+  border: 1px solid var(--rw-line);
+  border-radius: var(--rw-radius-m);
+  background: var(--rw-paper);
+}
+
+.alert[data-open="true"] {
+  border-color: var(--rw-line-strong);
+  background: var(--rw-raised);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--rw-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.row:hover {
+  background: var(--rw-hover);
+}
+
+.title {
+  font-weight: 600;
+}
+
+.meta {
+  color: var(--rw-ink-2);
+  font-size: 12.5px;
+  text-align: right;
+}
+
+.body {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  padding: 2px 16px 16px 37px;
+}
+
+.body p {
+  margin: 0;
+  line-height: 1.5;
+  max-width: 68ch;
+}
+
+.why {
+  color: var(--rw-ink-2);
+}
+
+.picture {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.entry {
+  display: grid;
+  gap: 2px;
+  padding: 8px 12px;
+  border-radius: var(--rw-radius-s);
+  border: 1px solid var(--rw-line-strong);
+}
+
+.entry b {
+  font: 700 18px/1.1 var(--rw-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.entry[data-flag="true"] {
+  border-color: var(--rw-signal);
+}
+
+.entry span,
+.gap {
+  color: var(--rw-ink-2);
+  font-size: 12px;
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bars li {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--rw-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.bar {
+  width: 26px;
+  border-radius: 4px 4px 0 0;
+  background: var(--rw-ink);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.more {
+  width: 100%;
+  font-size: 13px;
+}
+
+.more > summary {
+  cursor: pointer;
+  color: var(--rw-ink-2);
+}
+
+.more dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 16px;
+  margin: 10px 0 0;
+}
+
+.more dt {
+  color: var(--rw-ink-2);
+}
+
+.more dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.more p {
+  margin: 10px 0 0;
+}
+
+.quiet {
+  margin: 0;
+  color: var(--rw-ink-2);
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .row {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .meta {
+    grid-column: 2;
+    text-align: left;
+  }
+
+  .body {
+    padding-left: 16px;
+  }
+
+  .views {
+    margin-left: 0;
+  }
+
+  .headEnd {
+    margin-left: 0;
+  }
+}
+
+.closeMenu {
+  display: inline-block;
+}
+
+.closeMenu > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.closeMenu > summary::-webkit-details-marker {
+  display: none;
+}
+
+.closeMenu[open] {
+  display: block;
+  width: 100%;
+}
+
+.closeMenu[open] > summary {
+  margin-bottom: 8px;
+}

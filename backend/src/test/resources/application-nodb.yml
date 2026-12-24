@@ -1,0 +1,17 @@
+# Tests that need no database: the web, security, error and configuration layers.
+# Database behaviour is tested only against real PostgreSQL (Testcontainers).
+spring:
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration
+      - org.springframework.boot.flyway.autoconfigure.FlywayAutoConfiguration
+rewind:
+  persistence:
+    # No DataSource here, so the persistence services are not registered.
+    enabled: false
+management:
+  endpoint:
+    health:
+      group:
+        readiness:
+          include: readinessState

@@ -1,0 +1,11 @@
+# Local development (SPRING_PROFILES_ACTIVE=local): the Next.js frontend on
+# http://localhost:3001 may read the public endpoints.
+rewind:
+  api-docs:
+    enabled: true
+  cors:
+    allowed-origins: http://localhost:3001
+
+logging:
+  level:
+    dev.rewind: debug

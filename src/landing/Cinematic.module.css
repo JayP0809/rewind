@@ -1,0 +1,394 @@
+.stage {
+  position: relative;
+  height: 100svh;
+  min-height: 640px;
+  overflow: hidden;
+}
+
+/* The building sits right of the headline, on nothing: the page itself is its backdrop. */
+.view {
+  position: absolute;
+  /* Past the right edge on purpose: moved clear of the headline without changing its size. */
+  inset: 64px -5% 96px 35%;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  /* A close shot fades into the page instead of ending on a hard rectangle. */
+  mask-image: linear-gradient(to right, transparent, #000 24%), linear-gradient(transparent, #000 14%, #000 70%, transparent 92%);
+  mask-composite: intersect;
+}
+
+.canvas:active {
+  cursor: grabbing;
+}
+
+.flat {
+  position: absolute;
+  top: 25%;
+  right: var(--lp-pad);
+  width: 75%;
+}
+
+/* The words lie over the model's empty edges: they let a drag through, and stay legible over it. */
+.copy,
+.caption,
+.story,
+.film {
+  pointer-events: none;
+  text-shadow:
+    0 0 6px var(--rw-canvas),
+    0 0 18px var(--rw-canvas);
+}
+
+.copy a,
+.story button,
+.film button {
+  pointer-events: auto;
+}
+
+.copy a {
+  text-shadow: none;
+}
+
+.copy {
+  position: absolute;
+  left: var(--lp-pad);
+  bottom: 148px;
+  z-index: 2;
+  max-width: calc(100% - 2 * var(--lp-pad));
+}
+
+.copy h1 {
+  margin: 0;
+  font-size: clamp(48px, 7.4vw, 104px);
+  font-stretch: 76%;
+  font-weight: 650;
+  line-height: 0.94;
+  letter-spacing: -0.015em;
+}
+
+.copy h1 span {
+  display: block;
+  white-space: nowrap;
+}
+
+.copy p {
+  margin: 20px 0 28px;
+  max-width: 34ch;
+  font-size: clamp(16px, 1.5vw, 19px);
+  line-height: 1.45;
+  color: var(--rw-ink-2);
+}
+
+/* One sentence for the shot, on the empty floor beneath the building, level with the buttons. */
+.story {
+  position: absolute;
+  right: var(--lp-pad);
+  bottom: 148px;
+  z-index: 2;
+  display: grid;
+  justify-items: end;
+  gap: 8px;
+  width: min(380px, 31vw);
+  text-align: right;
+}
+
+.story p {
+  margin: 0;
+  font-size: clamp(16px, 1.5vw, 20px);
+  line-height: 1.4;
+  text-wrap: balance;
+  animation: rise 0.6s var(--rw-ease);
+}
+
+.hint,
+.follow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  font-size: 13px;
+  color: var(--lp-quiet);
+}
+
+.follow {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--rw-ink);
+  font-family: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  cursor: pointer;
+}
+
+.caption {
+  position: absolute;
+  top: 88px;
+  right: var(--lp-pad);
+  z-index: 2;
+  text-align: right;
+  animation: rise 0.6s var(--rw-ease);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.caption ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.caption li {
+  display: flex;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 14px;
+  font-size: clamp(18px, 2vw, 26px);
+  font-stretch: 85%;
+  line-height: 1.5;
+}
+
+.caption time {
+  font-size: 14px;
+  color: var(--lp-quiet);
+}
+
+.caption li[data-wrong] b {
+  color: var(--rw-signal-text);
+}
+
+.caption dl {
+  display: flex;
+  justify-content: flex-end;
+  gap: clamp(20px, 3vw, 44px);
+  margin: 0;
+}
+
+.caption dt {
+  font-size: 13px;
+  color: var(--lp-quiet);
+}
+
+.caption dd {
+  margin: 0;
+  font-size: clamp(36px, 4.4vw, 62px);
+  font-stretch: 76%;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.caption dl div:first-child dd {
+  color: var(--rw-signal-text);
+}
+
+.caption dl[data-fixed="true"] div:first-child dd {
+  color: var(--rw-volt-text);
+}
+
+.film {
+  position: absolute;
+  left: var(--lp-pad);
+  right: var(--lp-pad);
+  bottom: 56px;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: auto repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 16px;
+}
+
+.play,
+.chapter {
+  border: 0;
+  background: transparent;
+  color: var(--lp-quiet);
+  cursor: pointer;
+  font: inherit;
+}
+
+.play {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--rw-line-strong);
+  border-radius: 999px;
+  color: var(--rw-ink);
+}
+
+.play:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.chapter {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 0 4px;
+  text-align: left;
+  font-size: 14px;
+}
+
+.chapter[aria-current="true"],
+.chapter:hover {
+  color: var(--rw-ink);
+}
+
+.track {
+  display: block;
+  height: 2px;
+  background: var(--rw-line-strong);
+}
+
+.track i {
+  display: block;
+  height: 100%;
+  background: var(--rw-volt-text);
+  transform-origin: left;
+}
+
+.track i[data-running="true"] {
+  animation: fill linear forwards;
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .stage {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 100svh;
+    padding: 64px 0 56px;
+    overflow: visible;
+  }
+
+  .view {
+    position: relative;
+    inset: auto;
+    order: 1;
+    flex: 1 0 auto;
+    height: 34svh;
+    min-height: 220px;
+    overflow: hidden;
+  }
+
+  .canvas {
+    inset: 0 -8%;
+    mask-image: linear-gradient(transparent, #000 12%, #000 86%, transparent);
+  }
+
+  .flat {
+    top: 8%;
+  }
+
+  .caption {
+    position: static;
+    order: 2;
+    min-height: 52px;
+    padding: 0 var(--lp-pad);
+  }
+
+  .story {
+    position: static;
+    order: 3;
+    justify-items: start;
+    width: auto;
+    padding: 8px var(--lp-pad) 0;
+    text-align: left;
+  }
+
+  .story p {
+    min-height: 2.8em;
+  }
+
+  .copy {
+    position: static;
+    order: 4;
+    max-width: none;
+    padding: 12px var(--lp-pad) 20px;
+  }
+
+  .copy h1 {
+    font-size: clamp(36px, 12.4vw, 76px);
+  }
+
+  .copy p {
+    margin: 12px 0 18px;
+  }
+
+  .film {
+    position: static;
+    order: 5;
+    padding: 0 var(--lp-pad);
+    gap: 10px;
+    /* A label that wraps grows downward; the progress bars stay in one line. */
+    align-items: start;
+  }
+
+  .caption li {
+    font-size: 15px;
+  }
+
+  .caption dd {
+    font-size: 30px;
+  }
+
+  .chapter {
+    font-size: 12px;
+  }
+}
+
+/* Narrow landscape windows: the headline takes a larger share, so the building starts further right. */
+@media (min-width: 901px) and (max-width: 1100px) {
+  .view {
+    left: 41%;
+  }
+}
+
+/* Short laptop windows: the building gives up some height, so it sits clear of the two timestamps
+   above it and the sentence below it. */
+@media (min-width: 901px) and (max-height: 800px) {
+  .view {
+    top: 112px;
+    bottom: 132px;
+  }
+}
+
+/* Small phones: the sentence keeps its room, so the buttons do not move between shots, and the
+   model gives up height to keep Try Demo on the first screen. */
+@media (max-width: 360px) {
+  .story p {
+    min-height: 4.2em;
+  }
+}
+
+@media (max-width: 900px) and (max-height: 700px) {
+  .view {
+    height: 24svh;
+    min-height: 150px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caption,
+  .story p {
+    animation: none;
+  }
+}

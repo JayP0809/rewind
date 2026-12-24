@@ -1,0 +1,40 @@
+.tip {
+  position: fixed;
+  z-index: 1000;
+  width: max-content;
+  max-width: min(280px, calc(100vw - 24px));
+  padding: 7px 11px;
+  border-radius: 9px;
+  background: var(--rw-block-ink);
+  color: var(--rw-on-block-ink);
+  font: 500 12.5px/1.35 var(--rw-sans);
+  box-shadow: var(--rw-shadow);
+  pointer-events: none;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  animation: hintIn 120ms var(--rw-ease);
+}
+
+.tip[data-below="false"] {
+  transform: translateY(-100%);
+}
+
+.tip kbd {
+  font: 600 11px var(--rw-mono);
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--rw-on-block-ink) 18%, transparent);
+}
+
+@keyframes hintIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tip {
+    animation: none;
+  }
+}

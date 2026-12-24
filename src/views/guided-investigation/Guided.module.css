@@ -1,0 +1,630 @@
+/* Prototype E: scene-to-scene storytelling. The facility is the stage; a
+   numbered rail across the top tracks the investigation; one case card carries
+   the narrative, the evidence for this step and the controls. */
+
+.root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  font-size: 15px;
+}
+
+.scene,
+.canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.canvas {
+  cursor: grab;
+}
+
+.fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  gap: 16px;
+  padding: 120px 40px 40px 560px;
+  overflow: auto;
+}
+
+.fallback p {
+  margin: 0;
+  color: var(--rw-ink-2);
+}
+
+/* ---------- top rail ---------- */
+
+.top {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.top > * {
+  pointer-events: auto;
+}
+
+.wordmark {
+  font-family: var(--rw-display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: var(--rw-float);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.demo {
+  font-size: 12px;
+  color: var(--rw-ink-2);
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px dashed var(--rw-line-strong);
+  background: var(--rw-float);
+  white-space: nowrap;
+}
+
+.rail {
+  list-style: none;
+  margin: 0 auto;
+  padding: 5px;
+  display: flex;
+  gap: 2px;
+  border-radius: 16px;
+  background: var(--rw-float);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--rw-line);
+  box-shadow: var(--rw-shadow);
+}
+
+.rail button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px 6px 6px;
+  border: none;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--rw-ink-2);
+  font: 500 13px/1 var(--rw-sans);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.rail button:hover {
+  background: var(--rw-hover);
+}
+
+.railNum {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: var(--rw-hover);
+  font-family: var(--rw-display);
+  font-weight: 600;
+}
+
+.rail button[data-done="true"] .railNum {
+  background: var(--rw-ink);
+  color: var(--rw-paper);
+}
+
+.rail button[aria-current="step"] {
+  background: var(--rw-cobalt);
+  color: var(--rw-on-cobalt);
+}
+
+.rail button[aria-current="step"] .railNum {
+  background: rgba(255, 255, 255, 0.2);
+  color: inherit;
+}
+
+.topTools {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.root:not([data-exploring="true"]) .topTools {
+  margin-left: 0;
+}
+
+.exitLink {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: var(--rw-ink);
+  color: var(--rw-paper);
+  font: 600 13px/1 var(--rw-sans);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.tool {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--rw-line);
+  border-radius: 12px;
+  background: var(--rw-float);
+  color: var(--rw-ink);
+  cursor: pointer;
+}
+
+/* ---------- case card ---------- */
+
+.card {
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+  width: min(520px, calc(100vw - 48px));
+  max-height: calc(100% - 110px);
+  overflow-y: auto;
+  display: grid;
+  gap: 14px;
+  padding: 26px 26px 18px;
+  border-radius: 30px;
+  background: var(--rw-paper);
+  border: 1px solid var(--rw-line);
+  box-shadow: var(--rw-shadow);
+}
+
+.card[data-stage="3"] {
+  background: var(--rw-signal);
+  color: var(--rw-on-signal);
+  border-color: transparent;
+}
+
+.card[data-stage="6"][data-recovered="true"] {
+  background: var(--rw-volt);
+  color: var(--rw-on-volt);
+  border-color: transparent;
+}
+
+.step {
+  font: 500 12px/1 var(--rw-mono);
+  opacity: 0.75;
+}
+
+.card h1 {
+  margin: 0;
+  font-family: var(--rw-display);
+  font-size: clamp(30px, 3.2vw, 42px);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+/* The heading receives focus programmatically so screen readers announce each step; it is not a control. */
+.root .card h1:focus-visible {
+  outline: none;
+}
+
+.body p {
+  margin: 0;
+  line-height: 1.55;
+  max-width: 60ch;
+}
+
+.evidence {
+  display: grid;
+}
+
+.facts {
+  margin: 0;
+  display: flex;
+  gap: 28px;
+}
+
+.facts dt {
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+.facts dd {
+  margin: 2px 0 0;
+  font-family: var(--rw-display);
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.posting {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--rw-cobalt);
+  color: var(--rw-on-cobalt);
+  font-size: 13px;
+}
+
+.posting b {
+  font-family: var(--rw-display);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.postingId {
+  font: 500 12px/1 var(--rw-mono);
+  opacity: 0.85;
+}
+
+/* Replay sits inside the cobalt posting card, so it takes the card's ink. */
+.replayRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid color-mix(in srgb, var(--rw-on-cobalt) 28%, transparent);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.replayButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid color-mix(in srgb, var(--rw-on-cobalt) 45%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--rw-on-cobalt) 12%, transparent);
+  color: var(--rw-on-cobalt);
+  font: 600 13px/1 var(--rw-sans);
+  cursor: pointer;
+  transition: background-color 160ms var(--rw-ease);
+}
+
+.replayButton:hover {
+  background: color-mix(in srgb, var(--rw-on-cobalt) 22%, transparent);
+}
+
+.replayButton:focus-visible {
+  outline: 2px solid var(--rw-on-cobalt);
+  outline-offset: 2px;
+}
+
+.replayRow span {
+  flex: 1 1 200px;
+}
+
+.gap {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.gap div {
+  display: grid;
+  gap: 2px;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.42);
+}
+
+.gap div[data-bad] {
+  background: var(--rw-on-signal);
+  color: #fff;
+}
+
+.gap span {
+  font-size: 12px;
+}
+
+.gap b {
+  font-family: var(--rw-display);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.history,
+.audit {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+  font-size: 13px;
+}
+
+.history button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 48px 1fr auto 52px 56px;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--rw-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.history button:hover {
+  background: var(--rw-hover);
+}
+
+.history button[aria-pressed="true"] {
+  border-color: var(--rw-cobalt);
+  background: var(--rw-cobalt-soft);
+}
+
+.history li[data-dup="true"] button {
+  color: var(--rw-signal-text);
+  font-weight: 600;
+}
+
+.hTime,
+.hRef {
+  font-family: var(--rw-mono);
+  font-size: 12px;
+}
+
+.hBal {
+  text-align: right;
+  color: var(--rw-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.history b,
+.audit b {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.historyNote {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--rw-cobalt-soft);
+  font-size: 13px;
+}
+
+.audit li {
+  display: grid;
+  grid-template-columns: 48px 92px 1fr 48px;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.audit li[data-kind="dup"] {
+  font-style: italic;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+  background: transparent;
+}
+
+.audit li[data-kind="comp"] {
+  background: var(--rw-on-volt);
+  color: var(--rw-volt);
+}
+
+.done {
+  margin: 0;
+}
+
+.primary {
+  justify-self: start;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 12px;
+  background: var(--rw-ink);
+  color: var(--rw-paper);
+  font: 600 14px/1 var(--rw-sans);
+  cursor: pointer;
+}
+
+.scopeNote {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.scopeNote a {
+  color: inherit;
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+.notice {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--rw-hover);
+  font-size: 13px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 12px;
+  border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  flex-wrap: wrap;
+}
+
+.controls button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  font: 500 13px/1 var(--rw-sans);
+  cursor: pointer;
+}
+
+.controls button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.controls .next {
+  background: currentColor;
+  border-color: transparent;
+}
+
+.controls .next {
+  background: var(--rw-ink);
+  color: var(--rw-paper);
+}
+
+.card[data-stage="3"] .controls .next,
+.card[data-stage="6"][data-recovered="true"] .controls .next {
+  background: var(--rw-block-ink);
+  color: var(--rw-on-block-ink);
+}
+
+.root[data-theme="dark"] .card[data-stage="3"] .controls .next,
+.root[data-theme="dark"] .card[data-stage="6"][data-recovered="true"] .controls .next {
+  background: #111418;
+  color: #eef0f2;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.explore {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 10px 10px 18px;
+  border-radius: 18px;
+  background: var(--rw-float);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--rw-line);
+  box-shadow: var(--rw-shadow);
+}
+
+.explore p {
+  margin: 0;
+  font-size: 14px;
+}
+
+@media (max-width: 760px) {
+  .top {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    flex-wrap: wrap;
+  }
+
+  .demo {
+    display: none;
+  }
+
+  .rail {
+    order: 3;
+    margin: 0;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .rail button[aria-current="step"] .railTitle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .topTools {
+    margin-left: auto;
+  }
+
+  .card {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    width: auto;
+    max-height: calc(100% - 130px);
+    padding: 18px 18px 12px;
+    border-radius: 22px;
+  }
+
+  .history button {
+    grid-template-columns: 44px 1fr 48px 50px;
+  }
+
+  .hRef {
+    display: none;
+  }
+
+  .explore {
+    left: 10px;
+    right: 10px;
+    translate: none;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .fallback {
+    padding: 130px 16px 60vh;
+  }
+}
+
+/* Only the current step is named; the others are numbers, named on hover and to screen readers. */
+.rail button:not([aria-current="step"]) {
+  padding-right: 6px;
+}
+
+.rail button:not([aria-current="step"]) .railTitle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.line {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.more summary {
+  min-height: 32px;
+  line-height: 32px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  opacity: 0.85;
+}
+
+.controls button[aria-expanded] {
+  color: inherit;
+}

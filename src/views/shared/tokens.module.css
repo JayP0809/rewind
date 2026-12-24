@@ -1,0 +1,103 @@
+/* Tokens shared by the views.
+   Color carries meaning, never decoration:
+   signal = discrepancy or incident, cobalt = history, selection and time,
+   volt = verified or recovered integrity (Soft Sage: a calm green, not neon). Neutrals do everything else. */
+
+.root {
+  --rw-display: var(--rw-font-display), "Bricolage Grotesque", sans-serif;
+  --rw-sans: var(--rw-font-ui), "Instrument Sans", sans-serif;
+  --rw-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --rw-radius-s: 6px;
+  --rw-radius-m: 10px;
+  --rw-radius-l: 18px;
+  --rw-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  font-family: var(--rw-sans);
+  color: var(--rw-ink);
+  background: var(--rw-canvas);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "tnum" 1;
+}
+
+.root[data-theme="light"] {
+  color-scheme: light;
+  --rw-canvas: #e6e9ed;
+  --rw-paper: #f6f7f8;
+  --rw-raised: #ffffff;
+  --rw-ink: #101318;
+  --rw-ink-2: #464e59;
+  --rw-ink-3: #636b77;
+  --rw-line: rgba(16, 19, 24, 0.1);
+  --rw-line-strong: rgba(16, 19, 24, 0.2);
+  --rw-hover: rgba(16, 19, 24, 0.05);
+
+  --rw-cobalt: #2440f0;
+  --rw-on-cobalt: #ffffff;
+  --rw-cobalt-soft: rgba(36, 64, 240, 0.1);
+  --rw-volt: #a9cbb7;
+  --rw-on-volt: #16241b;
+  --rw-volt-strong: #5a8a72;
+  --rw-volt-text: #3d6b55;
+  --rw-signal: #f2542d;
+  --rw-on-signal: #1d0a04;
+  --rw-signal-text: #a82c0a;
+  --rw-block-ink: #111418;
+  --rw-on-block-ink: #eef0f2;
+
+  --rw-shadow: 0 1px 2px rgba(16, 19, 24, 0.06), 0 8px 24px rgba(16, 19, 24, 0.08);
+  --rw-float: rgba(246, 247, 248, 0.9);
+}
+
+.root[data-theme="dark"] {
+  color-scheme: dark;
+  --rw-canvas: #000000;
+  --rw-paper: #13161b;
+  --rw-raised: #1a1e25;
+  --rw-ink: #eceef1;
+  --rw-ink-2: #aab1bb;
+  --rw-ink-3: #868e99;
+  --rw-line: rgba(236, 238, 241, 0.09);
+  --rw-line-strong: rgba(236, 238, 241, 0.18);
+  --rw-hover: rgba(236, 238, 241, 0.06);
+
+  --rw-cobalt: #3350ff;
+  --rw-on-cobalt: #ffffff;
+  --rw-cobalt-soft: rgba(91, 115, 255, 0.16);
+  --rw-volt: #a9cbb7;
+  --rw-on-volt: #16241b;
+  --rw-volt-strong: #a9cbb7;
+  --rw-volt-text: #a9cbb7;
+  --rw-signal: #ff6a3d;
+  --rw-on-signal: #1d0a04;
+  --rw-signal-text: #ff8a66;
+  --rw-block-ink: #e9ecef;
+  --rw-on-block-ink: #111418;
+
+  --rw-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px rgba(0, 0, 0, 0.45);
+  --rw-float: rgba(19, 22, 27, 0.9);
+}
+
+.root ::selection {
+  background: var(--rw-cobalt);
+  color: var(--rw-on-cobalt);
+}
+
+.root :focus-visible {
+  outline: 2px solid var(--rw-cobalt);
+  outline-offset: 2px;
+}
+
+.root * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--rw-line-strong) transparent;
+}
+
+/* Touch: every control is at least 24 px tall (WCAG 2.2 target size). Inline links inside a sentence are unaffected. */
+@media (pointer: coarse) {
+  .root summary,
+  .root a,
+  .root button {
+    min-height: 24px;
+  }
+}

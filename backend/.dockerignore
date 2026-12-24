@@ -1,0 +1,7 @@
+target/
+.m2-local/
+.env
+.env.*
+!.env.example
+*.iml
+.idea/

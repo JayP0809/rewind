@@ -1,0 +1,180 @@
+.panel {
+  --tone-ink: var(--rw-ink);
+  --tone-ink-2: var(--rw-ink-2);
+  --tone-line: var(--rw-line);
+  --tone-card: var(--rw-raised);
+  display: grid;
+  gap: 14px;
+  color: var(--tone-ink);
+}
+
+.panel[data-tone="onSignal"] {
+  --tone-ink: var(--rw-on-signal);
+  --tone-ink-2: rgba(29, 10, 4, 0.88);
+  --tone-line: rgba(29, 10, 4, 0.18);
+  --tone-card: rgba(255, 255, 255, 0.55);
+}
+
+.compare {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+  color: var(--tone-ink-2);
+}
+
+.side {
+  display: grid;
+  gap: 2px;
+  padding: 12px;
+  border-radius: var(--rw-radius-m);
+  background: var(--tone-card);
+  border: 1px solid var(--tone-line);
+}
+
+.side[data-after] {
+  background: var(--rw-volt);
+  border-color: transparent;
+  color: var(--rw-on-volt);
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 500;
+  color: inherit;
+  opacity: 0.85;
+}
+
+.value {
+  font-family: var(--rw-display);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--tone-ink);
+}
+
+.side[data-after] .value {
+  color: var(--rw-on-volt);
+}
+
+.note {
+  font-size: 12px;
+}
+
+.posting {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  font-size: 13px;
+}
+
+.posting div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.posting dt {
+  color: var(--tone-ink-2);
+}
+
+.posting dd {
+  margin: 0;
+  text-align: right;
+}
+
+.mono {
+  font-family: var(--rw-mono);
+  font-size: 12px;
+}
+
+.checks {
+  list-style: none;
+  margin: 0;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--tone-line);
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.checks li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.checks li svg {
+  flex-shrink: 0;
+}
+
+.checks li[data-pass="false"] {
+  color: var(--rw-signal-text);
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.apply,
+.cancel {
+  font: 600 14px/1 var(--rw-sans);
+  padding: 11px 14px;
+  border-radius: var(--rw-radius-m);
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 160ms var(--rw-ease), background-color 160ms var(--rw-ease);
+}
+
+.apply {
+  background: var(--tone-ink);
+  color: var(--rw-paper);
+}
+
+.panel[data-tone="onSignal"] .apply {
+  color: #fff;
+}
+
+.apply:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.apply:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.cancel {
+  background: transparent;
+  color: var(--tone-ink);
+  border-color: var(--tone-line);
+}
+
+.cancel:hover {
+  background: var(--rw-hover);
+}
+
+.fine {
+  margin: 0;
+  font-size: 12px;
+  color: var(--tone-ink-2);
+}
+
+a.apply {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.more {
+  font-size: 14px;
+}
+
+.more summary {
+  min-height: 32px;
+  cursor: pointer;
+  color: var(--rw-ink-2);
+}

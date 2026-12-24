@@ -1,0 +1,197 @@
+/* Landing page styles: Instrument Sans (with its width axis), pure black or the
+   light canvas, and one accent. Orange stays reserved for the mistake itself. */
+
+.page {
+  --lp-sans: var(--lp-font), var(--rw-sans);
+  --lp-pad: clamp(16px, 4vw, 56px);
+  position: relative;
+  flex: 1;
+  min-height: 100svh;
+  font-family: var(--lp-sans);
+}
+
+.page[data-ready="false"] {
+  visibility: hidden;
+}
+
+.page[data-theme="light"] .toLight,
+.page[data-theme="dark"] .toDark {
+  display: none;
+}
+
+.toDark,
+.toLight {
+  display: grid;
+}
+
+.page[data-theme="light"] {
+  --lp-on: #ffffff;
+  /* The third ink is just under 4.5:1 on the light canvas at label sizes. */
+  --lp-quiet: var(--rw-ink-2);
+}
+
+.page[data-theme="dark"] {
+  --lp-on: #16241b;
+  --lp-quiet: var(--rw-ink-3);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 72px;
+  padding: 0 var(--lp-pad);
+  position: relative;
+  z-index: 20;
+}
+
+.header[data-overlay="true"] {
+  position: absolute;
+  inset: 0 0 auto;
+}
+
+.header[data-sticky="true"] {
+  position: sticky;
+  top: 0;
+  background: var(--rw-canvas);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-family: var(--rw-display);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--rw-ink);
+  text-decoration: none;
+}
+
+.brand svg {
+  color: var(--rw-volt-text);
+}
+
+/* The public landing page: mark about 60 percent and wordmark about 35 percent larger. */
+.page[data-landing] .brand {
+  gap: 14px;
+  font-size: 30px;
+}
+
+@media (max-width: 480px) {
+  .page[data-landing] .brand {
+    gap: 12px;
+    font-size: 26px;
+  }
+
+  .page[data-landing] .brand svg {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--rw-radius-m);
+  background: transparent;
+  color: var(--rw-ink-2);
+  cursor: pointer;
+}
+
+.icon:hover {
+  background: var(--rw-hover);
+  color: var(--rw-ink);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+}
+
+.actions[data-center="true"] {
+  justify-content: center;
+}
+
+.primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 52px;
+  padding: 0 30px;
+  border-radius: var(--rw-radius-m);
+  background: var(--rw-volt-text);
+  color: var(--lp-on);
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.25s var(--rw-ease);
+}
+
+.primary:hover {
+  transform: translateY(-2px);
+}
+
+.primary[data-small="true"] {
+  height: 40px;
+  padding: 0 18px;
+  font-size: 15px;
+}
+
+.signin {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--rw-ink-2);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--rw-line-strong);
+  text-underline-offset: 5px;
+}
+
+.signin:hover {
+  color: var(--rw-ink);
+  text-decoration-color: currentColor;
+}
+
+.back {
+  position: fixed;
+  right: 12px;
+  bottom: 10px;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px 0 8px;
+  border: 1px solid var(--rw-line-strong);
+  border-radius: 999px;
+  background: var(--rw-float);
+  color: var(--rw-ink-2);
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.back:hover {
+  color: var(--rw-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primary {
+    transition: none;
+  }
+}

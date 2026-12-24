@@ -1,0 +1,336 @@
+/* The signed-in workspace pages. Layout, tables and buttons come from the Transaction Explorer
+   and Recovery Center styles; only what those do not cover lives here. Shared --rw-* tokens. */
+
+.page {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 14px;
+  overflow: auto;
+  padding: 18px 22px 36px;
+  background: var(--rw-canvas);
+  color: var(--rw-ink);
+  font-size: 14px;
+}
+
+.page > h1 {
+  margin-inline: auto;
+}
+
+.page > * {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+}
+
+.page h1,
+.stop h1 {
+  margin-block: 0;
+  font: 700 26px/1.15 var(--rw-display);
+  letter-spacing: -0.03em;
+}
+
+.lead {
+  margin-block: -6px 0;
+  color: var(--rw-ink-2);
+  line-height: 1.5;
+}
+
+.stop {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  max-width: 620px;
+  margin-top: 8vh;
+}
+
+.brandMark {
+  color: var(--rw-volt-text);
+}
+
+.stop p {
+  margin: 0;
+  color: var(--rw-ink-2);
+  line-height: 1.55;
+}
+
+.loading {
+  margin: 0;
+  padding: 8px 0;
+  color: var(--rw-ink-2);
+}
+
+.failure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--rw-signal) 55%, transparent);
+  border-radius: 10px;
+  background: var(--rw-raised);
+}
+
+.failure p {
+  flex: 1 1 260px;
+  margin: 0;
+  line-height: 1.45;
+}
+
+.fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px 10px;
+}
+
+.fields label {
+  min-width: 0;
+}
+
+/* The filter bar's narrow menus would cut off options such as "Just after an entry". */
+.fields label select {
+  max-width: 100%;
+}
+
+.input {
+  box-sizing: border-box;
+  height: 34px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0 8px;
+  border: 1px solid var(--rw-line-strong);
+  border-radius: 9px;
+  background: var(--rw-raised);
+  color: var(--rw-ink);
+  font: 500 13px/1 var(--rw-sans);
+}
+
+.answer:empty {
+  display: none;
+}
+
+.scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.table th,
+.table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--rw-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table th {
+  color: var(--rw-ink-2);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.table th[data-num],
+.table td[data-num] {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.table a,
+.link {
+  color: var(--rw-ink);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+.link {
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.sub {
+  display: block;
+  color: var(--rw-ink-2);
+  font-size: 12px;
+}
+
+.panelTitle {
+  margin: 0;
+  font: 600 18px/1.2 var(--rw-display);
+}
+
+.form {
+  display: grid;
+  gap: 10px;
+}
+
+.form label {
+  display: grid;
+  gap: 4px;
+  color: var(--rw-ink-2);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.form > *,
+.form label {
+  min-width: 0;
+}
+
+.form label select,
+.form label input[type="text"] {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+}
+
+.tick {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+  color: var(--rw-ink);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+/* A note, not a control: no pill, border or fill. */
+.tag {
+  display: inline-block;
+  margin-left: 12px;
+  vertical-align: middle;
+  font: 500 12px/1.4 var(--rw-sans);
+  letter-spacing: 0;
+  color: var(--rw-ink-2);
+}
+
+.problems {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.problems li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.problems a {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+@media (max-width: 560px) {
+  .page {
+    padding: 14px 12px 28px;
+  }
+
+  .table :global(.optional) {
+    display: none;
+  }
+
+  .table th,
+  .table td {
+    padding: 8px 4px;
+  }
+
+  .fields > * {
+    flex: 1 1 140px;
+  }
+}
+
+/* One dominant thing per page: what needs attention. */
+.focus {
+  display: grid;
+  gap: 14px;
+  padding: 26px;
+  border-radius: 24px;
+  border: 1px solid var(--rw-line);
+  background: var(--rw-paper);
+}
+
+.focus[data-alert="true"] {
+  border-color: transparent;
+  background: var(--rw-signal);
+  color: var(--rw-on-signal);
+}
+
+.focus h2 {
+  margin: 0;
+  font: 700 30px/1.15 var(--rw-display);
+  letter-spacing: -0.02em;
+}
+
+.focus[data-alert="true"] .problems li {
+  font-size: 17px;
+}
+
+.focus[data-alert="true"] .problems a {
+  background: var(--rw-on-signal);
+  color: var(--rw-signal);
+  height: 40px;
+  padding: 0 16px;
+}
+
+.figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-block: 0;
+}
+
+.titleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.when {
+  white-space: nowrap;
+  color: var(--rw-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 560px) {
+  .focus {
+    padding: 18px;
+  }
+
+  .focus h2 {
+    font-size: 24px;
+  }
+
+  .when {
+    white-space: normal;
+  }
+}

@@ -1,0 +1,2496 @@
+{
+  "contract": "rewind.ledger-expectations",
+  "version": 1,
+  "note": "Results computed by the TypeScript demo engine from the ledger fixture. The Java contract test must reproduce them. Generated; do not edit by hand.",
+  "postingCount": 2035,
+  "openingBalanceCount": 32,
+  "effectsByType": {
+    "adjustment": {
+      "postings": 2,
+      "units": -172
+    },
+    "compensation": {
+      "postings": 2,
+      "units": -96
+    },
+    "receipt": {
+      "postings": 93,
+      "units": 43370
+    },
+    "sale": {
+      "postings": 1926,
+      "units": -49480
+    },
+    "transfer_in": {
+      "postings": 6,
+      "units": 760
+    },
+    "transfer_out": {
+      "postings": 6,
+      "units": -760
+    }
+  },
+  "boundaries": [
+    {
+      "boundary": "start",
+      "ledgerPosition": 0,
+      "balances": [
+        {
+          "facility": "aus",
+          "zone": "PCK",
+          "sku": "SKU-55210",
+          "recorded": 800
+        },
+        {
+          "facility": "aus",
+          "zone": "PCK",
+          "sku": "SKU-61007",
+          "recorded": 460
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-A",
+          "sku": "SKU-10432",
+          "recorded": null
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-A",
+          "sku": "SKU-20193",
+          "recorded": 520
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-A",
+          "sku": "SKU-33310",
+          "recorded": 850
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-A",
+          "sku": "SKU-47215",
+          "recorded": 1030
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-B",
+          "sku": "SKU-10432",
+          "recorded": 700
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-B",
+          "sku": "SKU-72904",
+          "recorded": 1080
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-B",
+          "sku": "SKU-88021",
+          "recorded": 540
+        },
+        {
+          "facility": "col",
+          "zone": "PCK",
+          "sku": "SKU-20193",
+          "recorded": 520
+        },
+        {
+          "facility": "col",
+          "zone": "PCK",
+          "sku": "SKU-33310",
+          "recorded": 730
+        },
+        {
+          "facility": "col",
+          "zone": "PCK",
+          "sku": "SKU-47215",
+          "recorded": 980
+        },
+        {
+          "facility": "col",
+          "zone": "STO-A",
+          "sku": "SKU-10432",
+          "recorded": 630
+        },
+        {
+          "facility": "col",
+          "zone": "STO-A",
+          "sku": "SKU-72904",
+          "recorded": 880
+        },
+        {
+          "facility": "col",
+          "zone": "STO-A",
+          "sku": "SKU-88021",
+          "recorded": 810
+        },
+        {
+          "facility": "col",
+          "zone": "STO-B",
+          "sku": "SKU-55210",
+          "recorded": 1170
+        },
+        {
+          "facility": "col",
+          "zone": "STO-B",
+          "sku": "SKU-61007",
+          "recorded": 1020
+        },
+        {
+          "facility": "den",
+          "zone": "PCK",
+          "sku": "SKU-10432",
+          "recorded": 1090
+        },
+        {
+          "facility": "den",
+          "zone": "PCK",
+          "sku": "SKU-55210",
+          "recorded": null
+        },
+        {
+          "facility": "den",
+          "zone": "PCK",
+          "sku": "SKU-72904",
+          "recorded": 680
+        },
+        {
+          "facility": "den",
+          "zone": "PCK",
+          "sku": "SKU-88021",
+          "recorded": 1030
+        },
+        {
+          "facility": "den",
+          "zone": "STO-A",
+          "sku": "SKU-55210",
+          "recorded": 1060
+        },
+        {
+          "facility": "den",
+          "zone": "STO-A",
+          "sku": "SKU-61007",
+          "recorded": 430
+        },
+        {
+          "facility": "den",
+          "zone": "STO-B",
+          "sku": "SKU-20193",
+          "recorded": 520
+        },
+        {
+          "facility": "den",
+          "zone": "STO-B",
+          "sku": "SKU-33310",
+          "recorded": 990
+        },
+        {
+          "facility": "den",
+          "zone": "STO-B",
+          "sku": "SKU-47215",
+          "recorded": 1150
+        },
+        {
+          "facility": "rtm",
+          "zone": "PCK",
+          "sku": "SKU-10432",
+          "recorded": 720
+        },
+        {
+          "facility": "rtm",
+          "zone": "PCK",
+          "sku": "SKU-72904",
+          "recorded": 630
+        },
+        {
+          "facility": "rtm",
+          "zone": "PCK",
+          "sku": "SKU-88021",
+          "recorded": 950
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-A",
+          "sku": "SKU-55210",
+          "recorded": 810
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-A",
+          "sku": "SKU-61007",
+          "recorded": 530
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-B",
+          "sku": "SKU-20193",
+          "recorded": 520
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-B",
+          "sku": "SKU-33310",
+          "recorded": 1010
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-B",
+          "sku": "SKU-47215",
+          "recorded": 660
+        }
+      ]
+    },
+    {
+      "boundary": "after:TX-200508",
+      "ledgerPosition": 508,
+      "balances": [
+        {
+          "facility": "aus",
+          "zone": "PCK",
+          "sku": "SKU-55210",
+          "recorded": 450
+        },
+        {
+          "facility": "aus",
+          "zone": "PCK",
+          "sku": "SKU-61007",
+          "recorded": 212
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-A",
+          "sku": "SKU-10432",
+          "recorded": null
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-A",
+          "sku": "SKU-20193",
+          "recorded": 242
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-A",
+          "sku": "SKU-33310",
+          "recorded": 676
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-A",
+          "sku": "SKU-47215",
+          "recorded": 486
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-B",
+          "sku": "SKU-10432",
+          "recorded": 353
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-B",
+          "sku": "SKU-72904",
+          "recorded": 1066
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-B",
+          "sku": "SKU-88021",
+          "recorded": 299
+        },
+        {
+          "facility": "col",
+          "zone": "PCK",
+          "sku": "SKU-20193",
+          "recorded": 463
+        },
+        {
+          "facility": "col",
+          "zone": "PCK",
+          "sku": "SKU-33310",
+          "recorded": 430
+        },
+        {
+          "facility": "col",
+          "zone": "PCK",
+          "sku": "SKU-47215",
+          "recorded": 952
+        },
+        {
+          "facility": "col",
+          "zone": "STO-A",
+          "sku": "SKU-10432",
+          "recorded": 327
+        },
+        {
+          "facility": "col",
+          "zone": "STO-A",
+          "sku": "SKU-72904",
+          "recorded": 400
+        },
+        {
+          "facility": "col",
+          "zone": "STO-A",
+          "sku": "SKU-88021",
+          "recorded": 418
+        },
+        {
+          "facility": "col",
+          "zone": "STO-B",
+          "sku": "SKU-55210",
+          "recorded": 642
+        },
+        {
+          "facility": "col",
+          "zone": "STO-B",
+          "sku": "SKU-61007",
+          "recorded": 610
+        },
+        {
+          "facility": "den",
+          "zone": "PCK",
+          "sku": "SKU-10432",
+          "recorded": 561
+        },
+        {
+          "facility": "den",
+          "zone": "PCK",
+          "sku": "SKU-55210",
+          "recorded": null
+        },
+        {
+          "facility": "den",
+          "zone": "PCK",
+          "sku": "SKU-72904",
+          "recorded": 643
+        },
+        {
+          "facility": "den",
+          "zone": "PCK",
+          "sku": "SKU-88021",
+          "recorded": 603
+        },
+        {
+          "facility": "den",
+          "zone": "STO-A",
+          "sku": "SKU-55210",
+          "recorded": 550
+        },
+        {
+          "facility": "den",
+          "zone": "STO-A",
+          "sku": "SKU-61007",
+          "recorded": 194
+        },
+        {
+          "facility": "den",
+          "zone": "STO-B",
+          "sku": "SKU-20193",
+          "recorded": 233
+        },
+        {
+          "facility": "den",
+          "zone": "STO-B",
+          "sku": "SKU-33310",
+          "recorded": 912
+        },
+        {
+          "facility": "den",
+          "zone": "STO-B",
+          "sku": "SKU-47215",
+          "recorded": 584
+        },
+        {
+          "facility": "rtm",
+          "zone": "PCK",
+          "sku": "SKU-10432",
+          "recorded": 366
+        },
+        {
+          "facility": "rtm",
+          "zone": "PCK",
+          "sku": "SKU-72904",
+          "recorded": 264
+        },
+        {
+          "facility": "rtm",
+          "zone": "PCK",
+          "sku": "SKU-88021",
+          "recorded": 481
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-A",
+          "sku": "SKU-55210",
+          "recorded": 359
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-A",
+          "sku": "SKU-61007",
+          "recorded": 265
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-B",
+          "sku": "SKU-20193",
+          "recorded": 273
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-B",
+          "sku": "SKU-33310",
+          "recorded": 441
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-B",
+          "sku": "SKU-47215",
+          "recorded": 446
+        }
+      ]
+    },
+    {
+      "boundary": "before:TX-C61403",
+      "ledgerPosition": 741,
+      "balances": [
+        {
+          "facility": "aus",
+          "zone": "PCK",
+          "sku": "SKU-55210",
+          "recorded": 786
+        },
+        {
+          "facility": "aus",
+          "zone": "PCK",
+          "sku": "SKU-61007",
+          "recorded": 440
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-A",
+          "sku": "SKU-10432",
+          "recorded": null
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-A",
+          "sku": "SKU-20193",
+          "recorded": 433
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-A",
+          "sku": "SKU-33310",
+          "recorded": 483
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-A",
+          "sku": "SKU-47215",
+          "recorded": 757
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-B",
+          "sku": "SKU-10432",
+          "recorded": 639
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-B",
+          "sku": "SKU-72904",
+          "recorded": 925
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-B",
+          "sku": "SKU-88021",
+          "recorded": 544
+        },
+        {
+          "facility": "col",
+          "zone": "PCK",
+          "sku": "SKU-20193",
+          "recorded": 298
+        },
+        {
+          "facility": "col",
+          "zone": "PCK",
+          "sku": "SKU-33310",
+          "recorded": 700
+        },
+        {
+          "facility": "col",
+          "zone": "PCK",
+          "sku": "SKU-47215",
+          "recorded": 728
+        },
+        {
+          "facility": "col",
+          "zone": "STO-A",
+          "sku": "SKU-10432",
+          "recorded": 451
+        },
+        {
+          "facility": "col",
+          "zone": "STO-A",
+          "sku": "SKU-72904",
+          "recorded": 718
+        },
+        {
+          "facility": "col",
+          "zone": "STO-A",
+          "sku": "SKU-88021",
+          "recorded": 787
+        },
+        {
+          "facility": "col",
+          "zone": "STO-B",
+          "sku": "SKU-55210",
+          "recorded": 1054
+        },
+        {
+          "facility": "col",
+          "zone": "STO-B",
+          "sku": "SKU-61007",
+          "recorded": 963
+        },
+        {
+          "facility": "den",
+          "zone": "PCK",
+          "sku": "SKU-10432",
+          "recorded": 917
+        },
+        {
+          "facility": "den",
+          "zone": "PCK",
+          "sku": "SKU-55210",
+          "recorded": null
+        },
+        {
+          "facility": "den",
+          "zone": "PCK",
+          "sku": "SKU-72904",
+          "recorded": 467
+        },
+        {
+          "facility": "den",
+          "zone": "PCK",
+          "sku": "SKU-88021",
+          "recorded": 1049
+        },
+        {
+          "facility": "den",
+          "zone": "STO-A",
+          "sku": "SKU-55210",
+          "recorded": 994
+        },
+        {
+          "facility": "den",
+          "zone": "STO-A",
+          "sku": "SKU-61007",
+          "recorded": 380
+        },
+        {
+          "facility": "den",
+          "zone": "STO-B",
+          "sku": "SKU-20193",
+          "recorded": 432
+        },
+        {
+          "facility": "den",
+          "zone": "STO-B",
+          "sku": "SKU-33310",
+          "recorded": 531
+        },
+        {
+          "facility": "den",
+          "zone": "STO-B",
+          "sku": "SKU-47215",
+          "recorded": 1068
+        },
+        {
+          "facility": "rtm",
+          "zone": "PCK",
+          "sku": "SKU-10432",
+          "recorded": 780
+        },
+        {
+          "facility": "rtm",
+          "zone": "PCK",
+          "sku": "SKU-72904",
+          "recorded": 521
+        },
+        {
+          "facility": "rtm",
+          "zone": "PCK",
+          "sku": "SKU-88021",
+          "recorded": 807
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-A",
+          "sku": "SKU-55210",
+          "recorded": 752
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-A",
+          "sku": "SKU-61007",
+          "recorded": 470
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-B",
+          "sku": "SKU-20193",
+          "recorded": 480
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-B",
+          "sku": "SKU-33310",
+          "recorded": 892
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-B",
+          "sku": "SKU-47215",
+          "recorded": 333
+        }
+      ]
+    },
+    {
+      "boundary": "after:TX-C61403",
+      "ledgerPosition": 742,
+      "balances": [
+        {
+          "facility": "aus",
+          "zone": "PCK",
+          "sku": "SKU-55210",
+          "recorded": 786
+        },
+        {
+          "facility": "aus",
+          "zone": "PCK",
+          "sku": "SKU-61007",
+          "recorded": 440
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-A",
+          "sku": "SKU-10432",
+          "recorded": null
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-A",
+          "sku": "SKU-20193",
+          "recorded": 433
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-A",
+          "sku": "SKU-33310",
+          "recorded": 483
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-A",
+          "sku": "SKU-47215",
+          "recorded": 757
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-B",
+          "sku": "SKU-10432",
+          "recorded": 639
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-B",
+          "sku": "SKU-72904",
+          "recorded": 925
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-B",
+          "sku": "SKU-88021",
+          "recorded": 544
+        },
+        {
+          "facility": "col",
+          "zone": "PCK",
+          "sku": "SKU-20193",
+          "recorded": 298
+        },
+        {
+          "facility": "col",
+          "zone": "PCK",
+          "sku": "SKU-33310",
+          "recorded": 700
+        },
+        {
+          "facility": "col",
+          "zone": "PCK",
+          "sku": "SKU-47215",
+          "recorded": 728
+        },
+        {
+          "facility": "col",
+          "zone": "STO-A",
+          "sku": "SKU-10432",
+          "recorded": 451
+        },
+        {
+          "facility": "col",
+          "zone": "STO-A",
+          "sku": "SKU-72904",
+          "recorded": 718
+        },
+        {
+          "facility": "col",
+          "zone": "STO-A",
+          "sku": "SKU-88021",
+          "recorded": 787
+        },
+        {
+          "facility": "col",
+          "zone": "STO-B",
+          "sku": "SKU-55210",
+          "recorded": 1054
+        },
+        {
+          "facility": "col",
+          "zone": "STO-B",
+          "sku": "SKU-61007",
+          "recorded": 963
+        },
+        {
+          "facility": "den",
+          "zone": "PCK",
+          "sku": "SKU-10432",
+          "recorded": 917
+        },
+        {
+          "facility": "den",
+          "zone": "PCK",
+          "sku": "SKU-55210",
+          "recorded": null
+        },
+        {
+          "facility": "den",
+          "zone": "PCK",
+          "sku": "SKU-72904",
+          "recorded": 467
+        },
+        {
+          "facility": "den",
+          "zone": "PCK",
+          "sku": "SKU-88021",
+          "recorded": 1049
+        },
+        {
+          "facility": "den",
+          "zone": "STO-A",
+          "sku": "SKU-55210",
+          "recorded": 994
+        },
+        {
+          "facility": "den",
+          "zone": "STO-A",
+          "sku": "SKU-61007",
+          "recorded": 380
+        },
+        {
+          "facility": "den",
+          "zone": "STO-B",
+          "sku": "SKU-20193",
+          "recorded": 432
+        },
+        {
+          "facility": "den",
+          "zone": "STO-B",
+          "sku": "SKU-33310",
+          "recorded": 531
+        },
+        {
+          "facility": "den",
+          "zone": "STO-B",
+          "sku": "SKU-47215",
+          "recorded": 1068
+        },
+        {
+          "facility": "rtm",
+          "zone": "PCK",
+          "sku": "SKU-10432",
+          "recorded": 780
+        },
+        {
+          "facility": "rtm",
+          "zone": "PCK",
+          "sku": "SKU-72904",
+          "recorded": 521
+        },
+        {
+          "facility": "rtm",
+          "zone": "PCK",
+          "sku": "SKU-88021",
+          "recorded": 807
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-A",
+          "sku": "SKU-55210",
+          "recorded": 752
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-A",
+          "sku": "SKU-61007",
+          "recorded": 470
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-B",
+          "sku": "SKU-20193",
+          "recorded": 480
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-B",
+          "sku": "SKU-33310",
+          "recorded": 892
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-B",
+          "sku": "SKU-47215",
+          "recorded": 333
+        }
+      ]
+    },
+    {
+      "boundary": "after:TX-201014",
+      "ledgerPosition": 1017,
+      "balances": [
+        {
+          "facility": "aus",
+          "zone": "PCK",
+          "sku": "SKU-55210",
+          "recorded": 511
+        },
+        {
+          "facility": "aus",
+          "zone": "PCK",
+          "sku": "SKU-61007",
+          "recorded": 195
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-A",
+          "sku": "SKU-10432",
+          "recorded": null
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-A",
+          "sku": "SKU-20193",
+          "recorded": 253
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-A",
+          "sku": "SKU-33310",
+          "recorded": 736
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-A",
+          "sku": "SKU-47215",
+          "recorded": 530
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-B",
+          "sku": "SKU-10432",
+          "recorded": 447
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-B",
+          "sku": "SKU-72904",
+          "recorded": 637
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-B",
+          "sku": "SKU-88021",
+          "recorded": 371
+        },
+        {
+          "facility": "col",
+          "zone": "PCK",
+          "sku": "SKU-20193",
+          "recorded": 525
+        },
+        {
+          "facility": "col",
+          "zone": "PCK",
+          "sku": "SKU-33310",
+          "recorded": 570
+        },
+        {
+          "facility": "col",
+          "zone": "PCK",
+          "sku": "SKU-47215",
+          "recorded": 379
+        },
+        {
+          "facility": "col",
+          "zone": "STO-A",
+          "sku": "SKU-10432",
+          "recorded": 279
+        },
+        {
+          "facility": "col",
+          "zone": "STO-A",
+          "sku": "SKU-72904",
+          "recorded": 503
+        },
+        {
+          "facility": "col",
+          "zone": "STO-A",
+          "sku": "SKU-88021",
+          "recorded": 626
+        },
+        {
+          "facility": "col",
+          "zone": "STO-B",
+          "sku": "SKU-55210",
+          "recorded": 590
+        },
+        {
+          "facility": "col",
+          "zone": "STO-B",
+          "sku": "SKU-61007",
+          "recorded": 716
+        },
+        {
+          "facility": "den",
+          "zone": "PCK",
+          "sku": "SKU-10432",
+          "recorded": 790
+        },
+        {
+          "facility": "den",
+          "zone": "PCK",
+          "sku": "SKU-55210",
+          "recorded": null
+        },
+        {
+          "facility": "den",
+          "zone": "PCK",
+          "sku": "SKU-72904",
+          "recorded": 306
+        },
+        {
+          "facility": "den",
+          "zone": "PCK",
+          "sku": "SKU-88021",
+          "recorded": 790
+        },
+        {
+          "facility": "den",
+          "zone": "STO-A",
+          "sku": "SKU-55210",
+          "recorded": 773
+        },
+        {
+          "facility": "den",
+          "zone": "STO-A",
+          "sku": "SKU-61007",
+          "recorded": 251
+        },
+        {
+          "facility": "den",
+          "zone": "STO-B",
+          "sku": "SKU-20193",
+          "recorded": 283
+        },
+        {
+          "facility": "den",
+          "zone": "STO-B",
+          "sku": "SKU-33310",
+          "recorded": 887
+        },
+        {
+          "facility": "den",
+          "zone": "STO-B",
+          "sku": "SKU-47215",
+          "recorded": 776
+        },
+        {
+          "facility": "rtm",
+          "zone": "PCK",
+          "sku": "SKU-10432",
+          "recorded": 566
+        },
+        {
+          "facility": "rtm",
+          "zone": "PCK",
+          "sku": "SKU-72904",
+          "recorded": 377
+        },
+        {
+          "facility": "rtm",
+          "zone": "PCK",
+          "sku": "SKU-88021",
+          "recorded": 538
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-A",
+          "sku": "SKU-55210",
+          "recorded": 549
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-A",
+          "sku": "SKU-61007",
+          "recorded": 311
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-B",
+          "sku": "SKU-20193",
+          "recorded": 369
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-B",
+          "sku": "SKU-33310",
+          "recorded": 651
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-B",
+          "sku": "SKU-47215",
+          "recorded": 496
+        }
+      ]
+    },
+    {
+      "boundary": "after:TX-201523",
+      "ledgerPosition": 1526,
+      "balances": [
+        {
+          "facility": "aus",
+          "zone": "PCK",
+          "sku": "SKU-55210",
+          "recorded": 624
+        },
+        {
+          "facility": "aus",
+          "zone": "PCK",
+          "sku": "SKU-61007",
+          "recorded": 305
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-A",
+          "sku": "SKU-10432",
+          "recorded": null
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-A",
+          "sku": "SKU-20193",
+          "recorded": 284
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-A",
+          "sku": "SKU-33310",
+          "recorded": 887
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-A",
+          "sku": "SKU-47215",
+          "recorded": 638
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-B",
+          "sku": "SKU-10432",
+          "recorded": 531
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-B",
+          "sku": "SKU-72904",
+          "recorded": 716
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-B",
+          "sku": "SKU-88021",
+          "recorded": 351
+        },
+        {
+          "facility": "col",
+          "zone": "PCK",
+          "sku": "SKU-20193",
+          "recorded": 283
+        },
+        {
+          "facility": "col",
+          "zone": "PCK",
+          "sku": "SKU-33310",
+          "recorded": 716
+        },
+        {
+          "facility": "col",
+          "zone": "PCK",
+          "sku": "SKU-47215",
+          "recorded": 531
+        },
+        {
+          "facility": "col",
+          "zone": "STO-A",
+          "sku": "SKU-10432",
+          "recorded": 296
+        },
+        {
+          "facility": "col",
+          "zone": "STO-A",
+          "sku": "SKU-72904",
+          "recorded": 640
+        },
+        {
+          "facility": "col",
+          "zone": "STO-A",
+          "sku": "SKU-88021",
+          "recorded": 648
+        },
+        {
+          "facility": "col",
+          "zone": "STO-B",
+          "sku": "SKU-55210",
+          "recorded": 705
+        },
+        {
+          "facility": "col",
+          "zone": "STO-B",
+          "sku": "SKU-61007",
+          "recorded": 852
+        },
+        {
+          "facility": "den",
+          "zone": "PCK",
+          "sku": "SKU-10432",
+          "recorded": 853
+        },
+        {
+          "facility": "den",
+          "zone": "PCK",
+          "sku": "SKU-55210",
+          "recorded": null
+        },
+        {
+          "facility": "den",
+          "zone": "PCK",
+          "sku": "SKU-72904",
+          "recorded": 627
+        },
+        {
+          "facility": "den",
+          "zone": "PCK",
+          "sku": "SKU-88021",
+          "recorded": 917
+        },
+        {
+          "facility": "den",
+          "zone": "STO-A",
+          "sku": "SKU-55210",
+          "recorded": 895
+        },
+        {
+          "facility": "den",
+          "zone": "STO-A",
+          "sku": "SKU-61007",
+          "recorded": 311
+        },
+        {
+          "facility": "den",
+          "zone": "STO-B",
+          "sku": "SKU-20193",
+          "recorded": 362
+        },
+        {
+          "facility": "den",
+          "zone": "STO-B",
+          "sku": "SKU-33310",
+          "recorded": 1024
+        },
+        {
+          "facility": "den",
+          "zone": "STO-B",
+          "sku": "SKU-47215",
+          "recorded": 949
+        },
+        {
+          "facility": "rtm",
+          "zone": "PCK",
+          "sku": "SKU-10432",
+          "recorded": 580
+        },
+        {
+          "facility": "rtm",
+          "zone": "PCK",
+          "sku": "SKU-72904",
+          "recorded": 562
+        },
+        {
+          "facility": "rtm",
+          "zone": "PCK",
+          "sku": "SKU-88021",
+          "recorded": 615
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-A",
+          "sku": "SKU-55210",
+          "recorded": 735
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-A",
+          "sku": "SKU-61007",
+          "recorded": 415
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-B",
+          "sku": "SKU-20193",
+          "recorded": 344
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-B",
+          "sku": "SKU-33310",
+          "recorded": 827
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-B",
+          "sku": "SKU-47215",
+          "recorded": 524
+        }
+      ]
+    },
+    {
+      "boundary": "before:TX-88213",
+      "ledgerPosition": 2025,
+      "balances": [
+        {
+          "facility": "aus",
+          "zone": "PCK",
+          "sku": "SKU-55210",
+          "recorded": 801
+        },
+        {
+          "facility": "aus",
+          "zone": "PCK",
+          "sku": "SKU-61007",
+          "recorded": 389
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-A",
+          "sku": "SKU-10432",
+          "recorded": null
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-A",
+          "sku": "SKU-20193",
+          "recorded": 387
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-A",
+          "sku": "SKU-33310",
+          "recorded": 494
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-A",
+          "sku": "SKU-47215",
+          "recorded": 832
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-B",
+          "sku": "SKU-10432",
+          "recorded": 558
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-B",
+          "sku": "SKU-72904",
+          "recorded": 905
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-B",
+          "sku": "SKU-88021",
+          "recorded": 521
+        },
+        {
+          "facility": "col",
+          "zone": "PCK",
+          "sku": "SKU-20193",
+          "recorded": 286
+        },
+        {
+          "facility": "col",
+          "zone": "PCK",
+          "sku": "SKU-33310",
+          "recorded": 434
+        },
+        {
+          "facility": "col",
+          "zone": "PCK",
+          "sku": "SKU-47215",
+          "recorded": 699
+        },
+        {
+          "facility": "col",
+          "zone": "STO-A",
+          "sku": "SKU-10432",
+          "recorded": 437
+        },
+        {
+          "facility": "col",
+          "zone": "STO-A",
+          "sku": "SKU-72904",
+          "recorded": 615
+        },
+        {
+          "facility": "col",
+          "zone": "STO-A",
+          "sku": "SKU-88021",
+          "recorded": 773
+        },
+        {
+          "facility": "col",
+          "zone": "STO-B",
+          "sku": "SKU-55210",
+          "recorded": 845
+        },
+        {
+          "facility": "col",
+          "zone": "STO-B",
+          "sku": "SKU-61007",
+          "recorded": 877
+        },
+        {
+          "facility": "den",
+          "zone": "PCK",
+          "sku": "SKU-10432",
+          "recorded": 1081
+        },
+        {
+          "facility": "den",
+          "zone": "PCK",
+          "sku": "SKU-55210",
+          "recorded": null
+        },
+        {
+          "facility": "den",
+          "zone": "PCK",
+          "sku": "SKU-72904",
+          "recorded": 318
+        },
+        {
+          "facility": "den",
+          "zone": "PCK",
+          "sku": "SKU-88021",
+          "recorded": 505
+        },
+        {
+          "facility": "den",
+          "zone": "STO-A",
+          "sku": "SKU-55210",
+          "recorded": 397
+        },
+        {
+          "facility": "den",
+          "zone": "STO-A",
+          "sku": "SKU-61007",
+          "recorded": 387
+        },
+        {
+          "facility": "den",
+          "zone": "STO-B",
+          "sku": "SKU-20193",
+          "recorded": 376
+        },
+        {
+          "facility": "den",
+          "zone": "STO-B",
+          "sku": "SKU-33310",
+          "recorded": 986
+        },
+        {
+          "facility": "den",
+          "zone": "STO-B",
+          "sku": "SKU-47215",
+          "recorded": 966
+        },
+        {
+          "facility": "rtm",
+          "zone": "PCK",
+          "sku": "SKU-10432",
+          "recorded": 326
+        },
+        {
+          "facility": "rtm",
+          "zone": "PCK",
+          "sku": "SKU-72904",
+          "recorded": 293
+        },
+        {
+          "facility": "rtm",
+          "zone": "PCK",
+          "sku": "SKU-88021",
+          "recorded": 735
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-A",
+          "sku": "SKU-55210",
+          "recorded": 406
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-A",
+          "sku": "SKU-61007",
+          "recorded": 506
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-B",
+          "sku": "SKU-20193",
+          "recorded": 567
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-B",
+          "sku": "SKU-33310",
+          "recorded": 1059
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-B",
+          "sku": "SKU-47215",
+          "recorded": 593
+        }
+      ]
+    },
+    {
+      "boundary": "after:TX-88213",
+      "ledgerPosition": 2026,
+      "balances": [
+        {
+          "facility": "aus",
+          "zone": "PCK",
+          "sku": "SKU-55210",
+          "recorded": 801
+        },
+        {
+          "facility": "aus",
+          "zone": "PCK",
+          "sku": "SKU-61007",
+          "recorded": 389
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-A",
+          "sku": "SKU-10432",
+          "recorded": null
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-A",
+          "sku": "SKU-20193",
+          "recorded": 387
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-A",
+          "sku": "SKU-33310",
+          "recorded": 494
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-A",
+          "sku": "SKU-47215",
+          "recorded": 832
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-B",
+          "sku": "SKU-10432",
+          "recorded": 558
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-B",
+          "sku": "SKU-72904",
+          "recorded": 905
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-B",
+          "sku": "SKU-88021",
+          "recorded": 521
+        },
+        {
+          "facility": "col",
+          "zone": "PCK",
+          "sku": "SKU-20193",
+          "recorded": 286
+        },
+        {
+          "facility": "col",
+          "zone": "PCK",
+          "sku": "SKU-33310",
+          "recorded": 434
+        },
+        {
+          "facility": "col",
+          "zone": "PCK",
+          "sku": "SKU-47215",
+          "recorded": 699
+        },
+        {
+          "facility": "col",
+          "zone": "STO-A",
+          "sku": "SKU-10432",
+          "recorded": 437
+        },
+        {
+          "facility": "col",
+          "zone": "STO-A",
+          "sku": "SKU-72904",
+          "recorded": 615
+        },
+        {
+          "facility": "col",
+          "zone": "STO-A",
+          "sku": "SKU-88021",
+          "recorded": 773
+        },
+        {
+          "facility": "col",
+          "zone": "STO-B",
+          "sku": "SKU-55210",
+          "recorded": 845
+        },
+        {
+          "facility": "col",
+          "zone": "STO-B",
+          "sku": "SKU-61007",
+          "recorded": 877
+        },
+        {
+          "facility": "den",
+          "zone": "PCK",
+          "sku": "SKU-10432",
+          "recorded": 1081
+        },
+        {
+          "facility": "den",
+          "zone": "PCK",
+          "sku": "SKU-55210",
+          "recorded": null
+        },
+        {
+          "facility": "den",
+          "zone": "PCK",
+          "sku": "SKU-72904",
+          "recorded": 318
+        },
+        {
+          "facility": "den",
+          "zone": "PCK",
+          "sku": "SKU-88021",
+          "recorded": 505
+        },
+        {
+          "facility": "den",
+          "zone": "STO-A",
+          "sku": "SKU-55210",
+          "recorded": 397
+        },
+        {
+          "facility": "den",
+          "zone": "STO-A",
+          "sku": "SKU-61007",
+          "recorded": 387
+        },
+        {
+          "facility": "den",
+          "zone": "STO-B",
+          "sku": "SKU-20193",
+          "recorded": 376
+        },
+        {
+          "facility": "den",
+          "zone": "STO-B",
+          "sku": "SKU-33310",
+          "recorded": 986
+        },
+        {
+          "facility": "den",
+          "zone": "STO-B",
+          "sku": "SKU-47215",
+          "recorded": 966
+        },
+        {
+          "facility": "rtm",
+          "zone": "PCK",
+          "sku": "SKU-10432",
+          "recorded": 326
+        },
+        {
+          "facility": "rtm",
+          "zone": "PCK",
+          "sku": "SKU-72904",
+          "recorded": 293
+        },
+        {
+          "facility": "rtm",
+          "zone": "PCK",
+          "sku": "SKU-88021",
+          "recorded": 735
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-A",
+          "sku": "SKU-55210",
+          "recorded": 406
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-A",
+          "sku": "SKU-61007",
+          "recorded": 506
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-B",
+          "sku": "SKU-20193",
+          "recorded": 481
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-B",
+          "sku": "SKU-33310",
+          "recorded": 1059
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-B",
+          "sku": "SKU-47215",
+          "recorded": 593
+        }
+      ]
+    },
+    {
+      "boundary": "after:TX-88214",
+      "ledgerPosition": 2027,
+      "balances": [
+        {
+          "facility": "aus",
+          "zone": "PCK",
+          "sku": "SKU-55210",
+          "recorded": 801
+        },
+        {
+          "facility": "aus",
+          "zone": "PCK",
+          "sku": "SKU-61007",
+          "recorded": 389
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-A",
+          "sku": "SKU-10432",
+          "recorded": null
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-A",
+          "sku": "SKU-20193",
+          "recorded": 387
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-A",
+          "sku": "SKU-33310",
+          "recorded": 494
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-A",
+          "sku": "SKU-47215",
+          "recorded": 832
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-B",
+          "sku": "SKU-10432",
+          "recorded": 558
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-B",
+          "sku": "SKU-72904",
+          "recorded": 905
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-B",
+          "sku": "SKU-88021",
+          "recorded": 521
+        },
+        {
+          "facility": "col",
+          "zone": "PCK",
+          "sku": "SKU-20193",
+          "recorded": 286
+        },
+        {
+          "facility": "col",
+          "zone": "PCK",
+          "sku": "SKU-33310",
+          "recorded": 434
+        },
+        {
+          "facility": "col",
+          "zone": "PCK",
+          "sku": "SKU-47215",
+          "recorded": 699
+        },
+        {
+          "facility": "col",
+          "zone": "STO-A",
+          "sku": "SKU-10432",
+          "recorded": 437
+        },
+        {
+          "facility": "col",
+          "zone": "STO-A",
+          "sku": "SKU-72904",
+          "recorded": 615
+        },
+        {
+          "facility": "col",
+          "zone": "STO-A",
+          "sku": "SKU-88021",
+          "recorded": 773
+        },
+        {
+          "facility": "col",
+          "zone": "STO-B",
+          "sku": "SKU-55210",
+          "recorded": 845
+        },
+        {
+          "facility": "col",
+          "zone": "STO-B",
+          "sku": "SKU-61007",
+          "recorded": 877
+        },
+        {
+          "facility": "den",
+          "zone": "PCK",
+          "sku": "SKU-10432",
+          "recorded": 1081
+        },
+        {
+          "facility": "den",
+          "zone": "PCK",
+          "sku": "SKU-55210",
+          "recorded": null
+        },
+        {
+          "facility": "den",
+          "zone": "PCK",
+          "sku": "SKU-72904",
+          "recorded": 318
+        },
+        {
+          "facility": "den",
+          "zone": "PCK",
+          "sku": "SKU-88021",
+          "recorded": 505
+        },
+        {
+          "facility": "den",
+          "zone": "STO-A",
+          "sku": "SKU-55210",
+          "recorded": 397
+        },
+        {
+          "facility": "den",
+          "zone": "STO-A",
+          "sku": "SKU-61007",
+          "recorded": 387
+        },
+        {
+          "facility": "den",
+          "zone": "STO-B",
+          "sku": "SKU-20193",
+          "recorded": 376
+        },
+        {
+          "facility": "den",
+          "zone": "STO-B",
+          "sku": "SKU-33310",
+          "recorded": 986
+        },
+        {
+          "facility": "den",
+          "zone": "STO-B",
+          "sku": "SKU-47215",
+          "recorded": 966
+        },
+        {
+          "facility": "rtm",
+          "zone": "PCK",
+          "sku": "SKU-10432",
+          "recorded": 326
+        },
+        {
+          "facility": "rtm",
+          "zone": "PCK",
+          "sku": "SKU-72904",
+          "recorded": 293
+        },
+        {
+          "facility": "rtm",
+          "zone": "PCK",
+          "sku": "SKU-88021",
+          "recorded": 735
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-A",
+          "sku": "SKU-55210",
+          "recorded": 406
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-A",
+          "sku": "SKU-61007",
+          "recorded": 506
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-B",
+          "sku": "SKU-20193",
+          "recorded": 395
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-B",
+          "sku": "SKU-33310",
+          "recorded": 1059
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-B",
+          "sku": "SKU-47215",
+          "recorded": 593
+        }
+      ]
+    },
+    {
+      "boundary": "before:TX-88219",
+      "ledgerPosition": 2027,
+      "balances": [
+        {
+          "facility": "aus",
+          "zone": "PCK",
+          "sku": "SKU-55210",
+          "recorded": 801
+        },
+        {
+          "facility": "aus",
+          "zone": "PCK",
+          "sku": "SKU-61007",
+          "recorded": 389
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-A",
+          "sku": "SKU-10432",
+          "recorded": null
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-A",
+          "sku": "SKU-20193",
+          "recorded": 387
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-A",
+          "sku": "SKU-33310",
+          "recorded": 494
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-A",
+          "sku": "SKU-47215",
+          "recorded": 832
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-B",
+          "sku": "SKU-10432",
+          "recorded": 558
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-B",
+          "sku": "SKU-72904",
+          "recorded": 905
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-B",
+          "sku": "SKU-88021",
+          "recorded": 521
+        },
+        {
+          "facility": "col",
+          "zone": "PCK",
+          "sku": "SKU-20193",
+          "recorded": 286
+        },
+        {
+          "facility": "col",
+          "zone": "PCK",
+          "sku": "SKU-33310",
+          "recorded": 434
+        },
+        {
+          "facility": "col",
+          "zone": "PCK",
+          "sku": "SKU-47215",
+          "recorded": 699
+        },
+        {
+          "facility": "col",
+          "zone": "STO-A",
+          "sku": "SKU-10432",
+          "recorded": 437
+        },
+        {
+          "facility": "col",
+          "zone": "STO-A",
+          "sku": "SKU-72904",
+          "recorded": 615
+        },
+        {
+          "facility": "col",
+          "zone": "STO-A",
+          "sku": "SKU-88021",
+          "recorded": 773
+        },
+        {
+          "facility": "col",
+          "zone": "STO-B",
+          "sku": "SKU-55210",
+          "recorded": 845
+        },
+        {
+          "facility": "col",
+          "zone": "STO-B",
+          "sku": "SKU-61007",
+          "recorded": 877
+        },
+        {
+          "facility": "den",
+          "zone": "PCK",
+          "sku": "SKU-10432",
+          "recorded": 1081
+        },
+        {
+          "facility": "den",
+          "zone": "PCK",
+          "sku": "SKU-55210",
+          "recorded": null
+        },
+        {
+          "facility": "den",
+          "zone": "PCK",
+          "sku": "SKU-72904",
+          "recorded": 318
+        },
+        {
+          "facility": "den",
+          "zone": "PCK",
+          "sku": "SKU-88021",
+          "recorded": 505
+        },
+        {
+          "facility": "den",
+          "zone": "STO-A",
+          "sku": "SKU-55210",
+          "recorded": 397
+        },
+        {
+          "facility": "den",
+          "zone": "STO-A",
+          "sku": "SKU-61007",
+          "recorded": 387
+        },
+        {
+          "facility": "den",
+          "zone": "STO-B",
+          "sku": "SKU-20193",
+          "recorded": 376
+        },
+        {
+          "facility": "den",
+          "zone": "STO-B",
+          "sku": "SKU-33310",
+          "recorded": 986
+        },
+        {
+          "facility": "den",
+          "zone": "STO-B",
+          "sku": "SKU-47215",
+          "recorded": 966
+        },
+        {
+          "facility": "rtm",
+          "zone": "PCK",
+          "sku": "SKU-10432",
+          "recorded": 326
+        },
+        {
+          "facility": "rtm",
+          "zone": "PCK",
+          "sku": "SKU-72904",
+          "recorded": 293
+        },
+        {
+          "facility": "rtm",
+          "zone": "PCK",
+          "sku": "SKU-88021",
+          "recorded": 735
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-A",
+          "sku": "SKU-55210",
+          "recorded": 406
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-A",
+          "sku": "SKU-61007",
+          "recorded": 506
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-B",
+          "sku": "SKU-20193",
+          "recorded": 395
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-B",
+          "sku": "SKU-33310",
+          "recorded": 1059
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-B",
+          "sku": "SKU-47215",
+          "recorded": 593
+        }
+      ]
+    },
+    {
+      "boundary": "latest",
+      "ledgerPosition": 2035,
+      "balances": [
+        {
+          "facility": "aus",
+          "zone": "PCK",
+          "sku": "SKU-55210",
+          "recorded": 801
+        },
+        {
+          "facility": "aus",
+          "zone": "PCK",
+          "sku": "SKU-61007",
+          "recorded": 389
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-A",
+          "sku": "SKU-10432",
+          "recorded": null
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-A",
+          "sku": "SKU-20193",
+          "recorded": 373
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-A",
+          "sku": "SKU-33310",
+          "recorded": 494
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-A",
+          "sku": "SKU-47215",
+          "recorded": 832
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-B",
+          "sku": "SKU-10432",
+          "recorded": 558
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-B",
+          "sku": "SKU-72904",
+          "recorded": 905
+        },
+        {
+          "facility": "aus",
+          "zone": "STO-B",
+          "sku": "SKU-88021",
+          "recorded": 521
+        },
+        {
+          "facility": "col",
+          "zone": "PCK",
+          "sku": "SKU-20193",
+          "recorded": 270
+        },
+        {
+          "facility": "col",
+          "zone": "PCK",
+          "sku": "SKU-33310",
+          "recorded": 404
+        },
+        {
+          "facility": "col",
+          "zone": "PCK",
+          "sku": "SKU-47215",
+          "recorded": 699
+        },
+        {
+          "facility": "col",
+          "zone": "STO-A",
+          "sku": "SKU-10432",
+          "recorded": 416
+        },
+        {
+          "facility": "col",
+          "zone": "STO-A",
+          "sku": "SKU-72904",
+          "recorded": 615
+        },
+        {
+          "facility": "col",
+          "zone": "STO-A",
+          "sku": "SKU-88021",
+          "recorded": 773
+        },
+        {
+          "facility": "col",
+          "zone": "STO-B",
+          "sku": "SKU-55210",
+          "recorded": 845
+        },
+        {
+          "facility": "col",
+          "zone": "STO-B",
+          "sku": "SKU-61007",
+          "recorded": 877
+        },
+        {
+          "facility": "den",
+          "zone": "PCK",
+          "sku": "SKU-10432",
+          "recorded": 1081
+        },
+        {
+          "facility": "den",
+          "zone": "PCK",
+          "sku": "SKU-55210",
+          "recorded": null
+        },
+        {
+          "facility": "den",
+          "zone": "PCK",
+          "sku": "SKU-72904",
+          "recorded": 318
+        },
+        {
+          "facility": "den",
+          "zone": "PCK",
+          "sku": "SKU-88021",
+          "recorded": 505
+        },
+        {
+          "facility": "den",
+          "zone": "STO-A",
+          "sku": "SKU-55210",
+          "recorded": 397
+        },
+        {
+          "facility": "den",
+          "zone": "STO-A",
+          "sku": "SKU-61007",
+          "recorded": 387
+        },
+        {
+          "facility": "den",
+          "zone": "STO-B",
+          "sku": "SKU-20193",
+          "recorded": 360
+        },
+        {
+          "facility": "den",
+          "zone": "STO-B",
+          "sku": "SKU-33310",
+          "recorded": 986
+        },
+        {
+          "facility": "den",
+          "zone": "STO-B",
+          "sku": "SKU-47215",
+          "recorded": 966
+        },
+        {
+          "facility": "rtm",
+          "zone": "PCK",
+          "sku": "SKU-10432",
+          "recorded": 326
+        },
+        {
+          "facility": "rtm",
+          "zone": "PCK",
+          "sku": "SKU-72904",
+          "recorded": 283
+        },
+        {
+          "facility": "rtm",
+          "zone": "PCK",
+          "sku": "SKU-88021",
+          "recorded": 735
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-A",
+          "sku": "SKU-55210",
+          "recorded": 406
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-A",
+          "sku": "SKU-61007",
+          "recorded": 497
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-B",
+          "sku": "SKU-20193",
+          "recorded": 355
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-B",
+          "sku": "SKU-33310",
+          "recorded": 1059
+        },
+        {
+          "facility": "rtm",
+          "zone": "STO-B",
+          "sku": "SKU-47215",
+          "recorded": 593
+        }
+      ]
+    }
+  ],
+  "aroundTransactions": [
+    {
+      "id": "TX-61403",
+      "effect": 120,
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "TX-C61403",
+      "effect": -120,
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "TX-79121",
+      "effect": -24,
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "TX-88190",
+      "effect": 120,
+      "before": 460,
+      "after": 580
+    },
+    {
+      "id": "TX-88213",
+      "effect": -86,
+      "before": 567,
+      "after": 481
+    },
+    {
+      "id": "TX-88214",
+      "effect": -86,
+      "before": 481,
+      "after": 395
+    },
+    {
+      "id": "TX-88219",
+      "effect": -40,
+      "before": 395,
+      "after": 355
+    }
+  ],
+  "incidents": [
+    {
+      "id": "INC-4402",
+      "status": "recovered"
+    },
+    {
+      "id": "INC-4436",
+      "status": "recovered"
+    },
+    {
+      "id": "INC-4471",
+      "status": "open"
+    }
+  ],
+  "recoveryPreview": {
+    "incident": "INC-4471",
+    "compensationId": "TX-C88214",
+    "compensates": "TX-88214",
+    "quantity": 86,
+    "before": 355,
+    "after": 441,
+    "preserved": [
+      "TX-88219"
+    ],
+    "canApply": true
+  },
+  "duplicatePairs": [
+    {
+      "original": "TX-61402",
+      "duplicate": "TX-61403",
+      "compensated": true
+    },
+    {
+      "original": "TX-79120",
+      "duplicate": "TX-79121",
+      "compensated": true
+    },
+    {
+      "original": "TX-88213",
+      "duplicate": "TX-88214",
+      "compensated": false
+    }
+  ],
+  "recoveryAssessments": [
+    {
+      "incident": "INC-4402",
+      "eligibility": "applied",
+      "canApprove": false,
+      "original": "TX-61402",
+      "flagged": "TX-61403",
+      "compensation": "TX-C61403",
+      "proposedCompensation": "TX-C61403",
+      "quantity": -120,
+      "before": 120,
+      "after": 0,
+      "preserved": []
+    },
+    {
+      "incident": "INC-4436",
+      "eligibility": "applied",
+      "canApprove": false,
+      "original": "TX-79120",
+      "flagged": "TX-79121",
+      "compensation": "TX-C79121",
+      "proposedCompensation": "TX-C79121",
+      "quantity": 24,
+      "before": -24,
+      "after": 0,
+      "preserved": []
+    },
+    {
+      "incident": "INC-4471",
+      "eligibility": "eligible",
+      "canApprove": true,
+      "original": "TX-88213",
+      "flagged": "TX-88214",
+      "compensation": null,
+      "proposedCompensation": "TX-C88214",
+      "quantity": 86,
+      "before": 355,
+      "after": 441,
+      "preserved": [
+        "TX-88219"
+      ]
+    }
+  ],
+  "appliedRecovery": {
+    "incident": "INC-4471",
+    "compensationId": "TX-C88214",
+    "quantity": 86,
+    "compensationCount": 1,
+    "before": 355,
+    "after": 441,
+    "originalsPreserved": true,
+    "historyPreserved": true,
+    "laterPreserved": [
+      "TX-88219"
+    ],
+    "incidentStatus": "recovered",
+    "countsUnchanged": true,
+    "atFlagged": {
+      "boundary": "after:TX-88214",
+      "recorded": 395,
+      "corrected": 481
+    },
+    "current": 441
+  }
+}

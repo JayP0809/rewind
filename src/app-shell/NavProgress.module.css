@@ -1,0 +1,40 @@
+/* Soft Sage in the dark theme, Deep Sage in the light one (the tokens carry both). */
+.bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 1000;
+  pointer-events: none;
+  background: var(--rw-volt-strong, #a9cbb7);
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0;
+}
+
+.bar[data-phase="loading"] {
+  opacity: 1;
+  transform: scaleX(0.85);
+  transition: transform 6s cubic-bezier(0.1, 0.7, 0.2, 1);
+}
+
+.bar[data-phase="done"] {
+  opacity: 0;
+  transform: scaleX(1);
+  transition: transform 140ms ease-out, opacity 260ms ease-out 140ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* No movement: the bar simply shows at full width while a page is on its way. */
+  .bar[data-phase="loading"] {
+    transform: scaleX(1);
+    transition: none;
+    opacity: 0.7;
+  }
+
+  .bar[data-phase="done"] {
+    transform: scaleX(1);
+    transition: opacity 120ms linear;
+  }
+}

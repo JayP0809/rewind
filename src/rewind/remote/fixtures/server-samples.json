@@ -1,0 +1,1380 @@
+{
+ "meNone": {
+  "status": 200,
+  "body": {
+   "accountExists": false,
+   "userId": null,
+   "memberships": []
+  }
+ },
+ "me": {
+  "status": 201,
+  "body": {
+   "accountExists": true,
+   "userId": "0607c797-4164-4359-8219-db9f98809c29",
+   "memberships": [
+    {
+     "organizationId": "6c7c6bfa-21d2-4621-8dfc-1ec2db15ef85",
+     "slug": "personal-8b9c5726b1b64e6387a5285f2c8111d6",
+     "displayName": "Personal workspace",
+     "role": "administrator",
+     "permissions": [
+      "audit_view",
+      "inventory_operate",
+      "inventory_view",
+      "members_manage",
+      "recovery_approve",
+      "recovery_preview",
+      "workspace_setup"
+     ]
+    }
+   ]
+  }
+ },
+ "starterNone": {
+  "status": 200,
+  "body": {
+   "loaded": false,
+   "dataset": null,
+   "events": null,
+   "loadedAt": null
+  }
+ },
+ "emptyInventory": {
+  "status": 200,
+  "body": {
+   "items": [],
+   "page": 0,
+   "size": 25,
+   "totalItems": 0,
+   "totalPages": 0
+  }
+ },
+ "starterLoaded": {
+  "status": 201,
+  "body": {
+   "loaded": true,
+   "dataset": "acme-logistics.v1",
+   "events": 2067,
+   "loadedAt": "2026-12-15T00:14:02.691554Z"
+  }
+ },
+ "facilities": {
+  "status": 200,
+  "body": [
+   {
+    "code": "aus",
+    "name": "Austin Regional",
+    "countryCode": "US",
+    "zones": [
+     {
+      "code": "DSP",
+      "name": "Dispatch docks",
+      "kind": "dispatch",
+      "holdsStock": false
+     },
+     {
+      "code": "PAK",
+      "name": "Pack benches",
+      "kind": "packing",
+      "holdsStock": false
+     },
+     {
+      "code": "PCK",
+      "name": "Pick face",
+      "kind": "picking",
+      "holdsStock": true
+     },
+     {
+      "code": "RCV",
+      "name": "Receiving docks",
+      "kind": "receiving",
+      "holdsStock": false
+     },
+     {
+      "code": "STO-A",
+      "name": "Storage aisle A",
+      "kind": "storage",
+      "holdsStock": true
+     },
+     {
+      "code": "STO-B",
+      "name": "Storage aisle B",
+      "kind": "storage",
+      "holdsStock": true
+     }
+    ]
+   },
+   {
+    "code": "col",
+    "name": "Columbus Fulfillment",
+    "countryCode": "US",
+    "zones": [
+     {
+      "code": "DSP",
+      "name": "Dispatch docks",
+      "kind": "dispatch",
+      "holdsStock": false
+     },
+     {
+      "code": "PAK",
+      "name": "Pack benches",
+      "kind": "packing",
+      "holdsStock": false
+     },
+     {
+      "code": "PCK",
+      "name": "Pick face",
+      "kind": "picking",
+      "holdsStock": true
+     },
+     {
+      "code": "RCV",
+      "name": "Receiving docks",
+      "kind": "receiving",
+      "holdsStock": false
+     },
+     {
+      "code": "STO-A",
+      "name": "Storage aisle A",
+      "kind": "storage",
+      "holdsStock": true
+     },
+     {
+      "code": "STO-B",
+      "name": "Storage aisle B",
+      "kind": "storage",
+      "holdsStock": true
+     }
+    ]
+   },
+   {
+    "code": "den",
+    "name": "Los Angeles Distribution",
+    "countryCode": "US",
+    "zones": [
+     {
+      "code": "DSP",
+      "name": "Dispatch docks",
+      "kind": "dispatch",
+      "holdsStock": false
+     },
+     {
+      "code": "PAK",
+      "name": "Pack benches",
+      "kind": "packing",
+      "holdsStock": false
+     },
+     {
+      "code": "PCK",
+      "name": "Pick face",
+      "kind": "picking",
+      "holdsStock": true
+     },
+     {
+      "code": "RCV",
+      "name": "Receiving docks",
+      "kind": "receiving",
+      "holdsStock": false
+     },
+     {
+      "code": "STO-A",
+      "name": "Storage aisle A",
+      "kind": "storage",
+      "holdsStock": true
+     },
+     {
+      "code": "STO-B",
+      "name": "Storage aisle B",
+      "kind": "storage",
+      "holdsStock": true
+     }
+    ]
+   },
+   {
+    "code": "rtm",
+    "name": "Dallas Hub",
+    "countryCode": "US",
+    "zones": [
+     {
+      "code": "DSP",
+      "name": "Dispatch docks",
+      "kind": "dispatch",
+      "holdsStock": false
+     },
+     {
+      "code": "PAK",
+      "name": "Pack benches",
+      "kind": "packing",
+      "holdsStock": false
+     },
+     {
+      "code": "PCK",
+      "name": "Pick face",
+      "kind": "picking",
+      "holdsStock": true
+     },
+     {
+      "code": "RCV",
+      "name": "Receiving docks",
+      "kind": "receiving",
+      "holdsStock": false
+     },
+     {
+      "code": "STO-A",
+      "name": "Storage aisle A",
+      "kind": "storage",
+      "holdsStock": true
+     },
+     {
+      "code": "STO-B",
+      "name": "Storage aisle B",
+      "kind": "storage",
+      "holdsStock": true
+     }
+    ]
+   }
+  ]
+ },
+ "products": {
+  "status": 200,
+  "body": {
+   "items": [
+    {
+     "sku": "SKU-10432",
+     "name": "Insulated Shipping Liner",
+     "unitCost": 18
+    },
+    {
+     "sku": "SKU-20193",
+     "name": "Steel Pallet Rack Beam",
+     "unitCost": 60
+    },
+    {
+     "sku": "SKU-33310",
+     "name": "Corrugated Export Carton",
+     "unitCost": 2.4
+    }
+   ],
+   "page": 0,
+   "size": 3,
+   "totalItems": 8,
+   "totalPages": 3
+  }
+ },
+ "inventory": {
+  "status": 200,
+  "body": {
+   "items": [
+    {
+     "facility": "aus",
+     "zone": "PCK",
+     "sku": "SKU-55210",
+     "productName": "Industrial Vacuum Seal Bag",
+     "openingQuantity": 800,
+     "netChange": 1,
+     "quantity": 801,
+     "version": 2056,
+     "eventCount": 62
+    },
+    {
+     "facility": "aus",
+     "zone": "PCK",
+     "sku": "SKU-61007",
+     "productName": "Stretch Film 500 mm",
+     "openingQuantity": 460,
+     "netChange": -71,
+     "quantity": 389,
+     "version": 2011,
+     "eventCount": 65
+    },
+    {
+     "facility": "aus",
+     "zone": "STO-A",
+     "sku": "SKU-10432",
+     "productName": "Insulated Shipping Liner",
+     "openingQuantity": null,
+     "netChange": -24,
+     "quantity": null,
+     "version": 1666,
+     "eventCount": 3
+    }
+   ],
+   "page": 0,
+   "size": 3,
+   "totalItems": 34,
+   "totalPages": 12
+  }
+ },
+ "transactions": {
+  "status": 200,
+  "body": {
+   "items": [
+    {
+     "transactionId": "TX-202025",
+     "sequence": 2067,
+     "type": "sale",
+     "facility": "rtm",
+     "zone": "STO-A",
+     "sku": "SKU-61007",
+     "quantity": -9,
+     "documentRef": "SO-41885",
+     "occurredAt": "2026-11-30T14:56:00Z",
+     "recordedAt": "2026-11-30T14:56:00Z",
+     "reportedActor": "ERP integration",
+     "counterparty": null,
+     "compensates": null
+    },
+    {
+     "transactionId": "TX-202024",
+     "sequence": 2066,
+     "type": "sale",
+     "facility": "rtm",
+     "zone": "PCK",
+     "sku": "SKU-72904",
+     "quantity": -10,
+     "documentRef": "SO-42012",
+     "occurredAt": "2026-11-30T14:55:00Z",
+     "recordedAt": "2026-11-30T14:55:00Z",
+     "reportedActor": "ERP integration",
+     "counterparty": null,
+     "compensates": null
+    },
+    {
+     "transactionId": "TX-202023",
+     "sequence": 2065,
+     "type": "sale",
+     "facility": "aus",
+     "zone": "STO-A",
+     "sku": "SKU-20193",
+     "quantity": -14,
+     "documentRef": "SO-41075",
+     "occurredAt": "2026-11-30T14:44:00Z",
+     "recordedAt": "2026-11-30T14:44:00Z",
+     "reportedActor": "ERP integration",
+     "counterparty": null,
+     "compensates": null
+    }
+   ],
+   "page": 0,
+   "size": 3,
+   "totalItems": 2067,
+   "totalPages": 689,
+   "throughSequence": 2067
+  }
+ },
+ "transaction": {
+  "status": 200,
+  "body": {
+   "transaction": {
+    "transactionId": "TX-88214",
+    "sequence": 2059,
+    "type": "adjustment",
+    "facility": "rtm",
+    "zone": "STO-B",
+    "sku": "SKU-20193",
+    "quantity": -86,
+    "documentRef": "ADJ-8821",
+    "occurredAt": "2026-11-30T14:05:03Z",
+    "recordedAt": "2026-11-30T14:05:03Z",
+    "reportedActor": "Scanner RT-07",
+    "counterparty": null,
+    "compensates": null
+   },
+   "balanceBefore": 481,
+   "balanceAfter": 395
+  }
+ },
+ "incidents": {
+  "status": 200,
+  "body": {
+   "items": [
+    {
+     "incidentRef": "INC-4471",
+     "kind": "duplicate_posting",
+     "title": "Damage write-off ADJ-8821 posted twice",
+     "position": {
+      "facility": "rtm",
+      "zone": "STO-B",
+      "sku": "SKU-20193"
+     },
+     "originalTransactionId": "TX-88213",
+     "flaggedTransactionId": "TX-88214",
+     "detectedAt": "2026-11-30T14:13:20Z",
+     "detectedBy": "Duplicate posting check",
+     "recordedAt": "2026-11-30T14:13:20Z",
+     "evidenceCountRefs": [
+      "CC-rtm-sto-b-30b"
+     ],
+     "status": "OPEN",
+     "compensatedBy": null
+    },
+    {
+     "incidentRef": "INC-4436",
+     "kind": "duplicate_posting",
+     "title": "Sales order SO-77812 posted twice",
+     "position": {
+      "facility": "aus",
+      "zone": "STO-A",
+      "sku": "SKU-10432"
+     },
+     "originalTransactionId": "TX-79120",
+     "flaggedTransactionId": "TX-79121",
+     "detectedAt": "2026-11-24T16:04:05Z",
+     "detectedBy": "Duplicate posting check",
+     "recordedAt": "2026-11-24T16:04:05Z",
+     "evidenceCountRefs": [],
+     "status": "COMPENSATED",
+     "compensatedBy": "TX-C79121"
+    },
+    {
+     "incidentRef": "INC-4402",
+     "kind": "duplicate_posting",
+     "title": "Purchase receipt PO-4410 posted twice",
+     "position": {
+      "facility": "den",
+      "zone": "PCK",
+      "sku": "SKU-55210"
+     },
+     "originalTransactionId": "TX-61402",
+     "flaggedTransactionId": "TX-61403",
+     "detectedAt": "2026-11-12T09:16:30Z",
+     "detectedBy": "Duplicate posting check",
+     "recordedAt": "2026-11-12T09:16:30Z",
+     "evidenceCountRefs": [],
+     "status": "COMPENSATED",
+     "compensatedBy": "TX-C61403"
+    }
+   ],
+   "page": 0,
+   "size": 25,
+   "totalItems": 3,
+   "totalPages": 1
+  }
+ },
+ "incident": {
+  "status": 200,
+  "body": {
+   "incidentRef": "INC-4471",
+   "kind": "duplicate_posting",
+   "title": "Damage write-off ADJ-8821 posted twice",
+   "position": {
+    "facility": "rtm",
+    "zone": "STO-B",
+    "sku": "SKU-20193"
+   },
+   "originalTransactionId": "TX-88213",
+   "flaggedTransactionId": "TX-88214",
+   "detectedAt": "2026-11-30T14:13:20Z",
+   "detectedBy": "Duplicate posting check",
+   "recordedAt": "2026-11-30T14:13:20Z",
+   "evidenceCountRefs": [
+    "CC-rtm-sto-b-30b"
+   ],
+   "status": "OPEN",
+   "compensatedBy": null
+  }
+ },
+ "duplicates": {
+  "status": 200,
+  "body": {
+   "items": [
+    {
+     "originalTransactionId": "TX-61402",
+     "duplicateTransactionId": "TX-61403",
+     "facility": "den",
+     "zone": "PCK",
+     "sku": "SKU-55210",
+     "corrected": true
+    },
+    {
+     "originalTransactionId": "TX-79120",
+     "duplicateTransactionId": "TX-79121",
+     "facility": "aus",
+     "zone": "STO-A",
+     "sku": "SKU-10432",
+     "corrected": true
+    },
+    {
+     "originalTransactionId": "TX-88213",
+     "duplicateTransactionId": "TX-88214",
+     "facility": "rtm",
+     "zone": "STO-B",
+     "sku": "SKU-20193",
+     "corrected": false
+    }
+   ],
+   "page": 0,
+   "size": 3,
+   "totalItems": 3,
+   "totalPages": 1
+  }
+ },
+ "counts": {
+  "status": 200,
+  "body": {
+   "items": [
+    {
+     "countRef": "CC-rtm-sto-b-30b",
+     "facility": "rtm",
+     "zone": "STO-B",
+     "sku": null,
+     "scope": "zone",
+     "countedQuantity": 2093,
+     "observedAt": "2026-11-30T14:30:00Z",
+     "recordedAt": "2026-11-30T14:30:00Z",
+     "source": "Cycle count of the whole zone (fictional demo data)"
+    },
+    {
+     "countRef": "CC-rtm-sto-b-30",
+     "facility": "rtm",
+     "zone": "STO-B",
+     "sku": null,
+     "scope": "zone",
+     "countedQuantity": 1502,
+     "observedAt": "2026-11-30T06:30:00Z",
+     "recordedAt": "2026-11-30T06:30:00Z",
+     "source": "Cycle count of the whole zone (fictional demo data)"
+    },
+    {
+     "countRef": "CC-den-sto-b-30",
+     "facility": "den",
+     "zone": "STO-B",
+     "sku": null,
+     "scope": "zone",
+     "countedQuantity": 1932,
+     "observedAt": "2026-11-30T06:30:00Z",
+     "recordedAt": "2026-11-30T06:30:00Z",
+     "source": "Cycle count of the whole zone (fictional demo data)"
+    }
+   ],
+   "page": 0,
+   "size": 3,
+   "totalItems": 121,
+   "totalPages": 41
+  }
+ },
+ "history": {
+  "status": 200,
+  "body": {
+   "sequence": 2058,
+   "currentSequence": 2067,
+   "total": null,
+   "unknownPositions": 2,
+   "fullReplay": false,
+   "eventsReplayed": 58,
+   "positions": {
+    "items": [
+     {
+      "facility": "aus",
+      "zone": "PCK",
+      "sku": "SKU-55210",
+      "openingQuantity": 800,
+      "netChange": 1,
+      "quantity": 801,
+      "version": 2056
+     },
+     {
+      "facility": "aus",
+      "zone": "PCK",
+      "sku": "SKU-61007",
+      "openingQuantity": 460,
+      "netChange": -71,
+      "quantity": 389,
+      "version": 2011
+     },
+     {
+      "facility": "aus",
+      "zone": "STO-A",
+      "sku": "SKU-10432",
+      "openingQuantity": null,
+      "netChange": -24,
+      "quantity": null,
+      "version": 1666
+     }
+    ],
+    "page": 0,
+    "size": 3,
+    "totalItems": 34,
+    "totalPages": 12
+   }
+  }
+ },
+ "retrospective": {
+  "status": 200,
+  "body": {
+   "sequence": 2059,
+   "recorded": 395,
+   "corrected": 395,
+   "laterCompensations": []
+  }
+ },
+ "assessment": {
+  "status": 200,
+  "body": {
+   "incidentRef": "INC-4471",
+   "eligibility": "ELIGIBLE",
+   "reason": "Every check passes. No SKU-level count exists since the flagged event.",
+   "checks": [
+    {
+     "code": "SAME_POSITION",
+     "outcome": "PASSED",
+     "detail": "Incident, original and flagged event concern rtm/STO-B/SKU-20193"
+    },
+    {
+     "code": "DUPLICATE_SHAPE",
+     "outcome": "PASSED",
+     "detail": "Same adjustment of document ADJ-8821 for -86 units, TX-88213 first"
+    },
+    {
+     "code": "DETECTOR_CONFIRMS",
+     "outcome": "PASSED",
+     "detail": "The duplicate rule pairs these two events"
+    },
+    {
+     "code": "OPENING_KNOWN",
+     "outcome": "PASSED",
+     "detail": "Opening balance 520"
+    },
+    {
+     "code": "NOT_COMPENSATED",
+     "outcome": "PASSED",
+     "detail": "Not compensated"
+    },
+    {
+     "code": "COMPENSATION_ID_AVAILABLE",
+     "outcome": "PASSED",
+     "detail": "TX-C88214 is unused"
+    },
+    {
+     "code": "RESULT_NOT_NEGATIVE",
+     "outcome": "PASSED",
+     "detail": "Corrected balance 441"
+    },
+    {
+     "code": "PHYSICAL_EVIDENCE",
+     "outcome": "NOT_EVALUATED",
+     "detail": "No SKU-level count of rtm/STO-B/SKU-20193 since TX-88214"
+    }
+   ],
+   "position": {
+    "facility": "rtm",
+    "zone": "STO-B",
+    "sku": "SKU-20193"
+   },
+   "originalTransactionId": "TX-88213",
+   "flaggedTransactionId": "TX-88214",
+   "flaggedQuantity": -86,
+   "positionVersion": 2060,
+   "streamSequence": 2067,
+   "proposedTransactionId": "TX-C88214",
+   "compensationQuantity": 86,
+   "beforeQuantity": 355,
+   "afterQuantity": 441,
+   "preservedTransactionIds": [
+    "TX-88219"
+   ],
+   "evidence": {
+    "state": "MISSING",
+    "detail": "No SKU-level count of rtm/STO-B/SKU-20193 since TX-88214",
+    "skuCountRef": null,
+    "skuCountObservedAt": null,
+    "variance": null,
+    "expectedVariance": null,
+    "zoneCountsAfterFlagged": [
+     {
+      "countRef": "CC-rtm-sto-b-30b",
+      "observedAt": "2026-11-30T14:30:00Z",
+      "counted": 2093,
+      "zoneLedgerTotal": 2007,
+      "variance": 86
+     }
+    ]
+   },
+   "compensationTransactionId": null,
+   "planDigest": "a8875a9cda84db10aac75f9fe56c3119c4b2f83ba0b091e8e708ab3b5f2b0c8f",
+   "limitations": [
+    "No SKU-level count of this position was recorded after the flagged event. Zone counts are context only. Approval must explicitly acknowledge the missing evidence.",
+    "Only the duplicate-posting correction is supported: one compensation that exactly negates the flagged movement on the same position. Linked transfers, faulty batches and interrupted workflows are not corrected.",
+    "Over the API the approver is the signed-in person. Local development and automated tests record a labelled non-user identity instead.",
+    "A physical count shows stock at its own time only. Recovery corrects the ledger; it does not verify the present physical inventory."
+   ]
+  }
+ },
+ "assessmentApplied": {
+  "status": 200,
+  "body": {
+   "incidentRef": "INC-4402",
+   "eligibility": "ALREADY_RECOVERED",
+   "reason": "TX-C61403 neutralized TX-61403. Both stay in history.",
+   "checks": [
+    {
+     "code": "SAME_POSITION",
+     "outcome": "PASSED",
+     "detail": "Incident, original and flagged event concern den/PCK/SKU-55210"
+    },
+    {
+     "code": "DUPLICATE_SHAPE",
+     "outcome": "PASSED",
+     "detail": "Same receipt of document PO-4410 for 120 units, TX-61402 first"
+    },
+    {
+     "code": "DETECTOR_CONFIRMS",
+     "outcome": "PASSED",
+     "detail": "The duplicate rule pairs these two events"
+    },
+    {
+     "code": "OPENING_KNOWN",
+     "outcome": "FAILED",
+     "detail": "No opening balance is recorded"
+    },
+    {
+     "code": "NOT_COMPENSATED",
+     "outcome": "FAILED",
+     "detail": "TX-C61403 already compensates it"
+    },
+    {
+     "code": "COMPENSATION_ID_AVAILABLE",
+     "outcome": "FAILED",
+     "detail": "TX-C61403 is already used"
+    },
+    {
+     "code": "RESULT_NOT_NEGATIVE",
+     "outcome": "NOT_EVALUATED",
+     "detail": "Unknown without an opening balance"
+    },
+    {
+     "code": "PHYSICAL_EVIDENCE",
+     "outcome": "NOT_EVALUATED",
+     "detail": "No SKU-level count of den/PCK/SKU-55210 since TX-61403"
+    }
+   ],
+   "position": {
+    "facility": "den",
+    "zone": "PCK",
+    "sku": "SKU-55210"
+   },
+   "originalTransactionId": "TX-61402",
+   "flaggedTransactionId": "TX-61403",
+   "flaggedQuantity": 120,
+   "positionVersion": 774,
+   "streamSequence": 2067,
+   "proposedTransactionId": "TX-C61403",
+   "compensationQuantity": -120,
+   "beforeQuantity": null,
+   "afterQuantity": null,
+   "preservedTransactionIds": [],
+   "evidence": {
+    "state": "MISSING",
+    "detail": "No SKU-level count of den/PCK/SKU-55210 since TX-61403",
+    "skuCountRef": null,
+    "skuCountObservedAt": null,
+    "variance": null,
+    "expectedVariance": null,
+    "zoneCountsAfterFlagged": [
+     {
+      "countRef": "CC-den-pck-14",
+      "observedAt": "2026-11-14T06:30:00Z",
+      "counted": 2344,
+      "zoneLedgerTotal": null,
+      "variance": null
+     },
+     {
+      "countRef": "CC-den-pck-17",
+      "observedAt": "2026-11-17T06:30:00Z",
+      "counted": 2329,
+      "zoneLedgerTotal": null,
+      "variance": null
+     },
+     {
+      "countRef": "CC-den-pck-20",
+      "observedAt": "2026-11-20T06:30:00Z",
+      "counted": 2341,
+      "zoneLedgerTotal": null,
+      "variance": null
+     },
+     {
+      "countRef": "CC-den-pck-23",
+      "observedAt": "2026-11-23T06:30:00Z",
+      "counted": 2551,
+      "zoneLedgerTotal": null,
+      "variance": null
+     },
+     {
+      "countRef": "CC-den-pck-26",
+      "observedAt": "2026-11-26T06:30:00Z",
+      "counted": 2080,
+      "zoneLedgerTotal": null,
+      "variance": null
+     },
+     {
+      "countRef": "CC-den-pck-29",
+      "observedAt": "2026-11-29T06:30:00Z",
+      "counted": 2149,
+      "zoneLedgerTotal": null,
+      "variance": null
+     }
+    ]
+   },
+   "compensationTransactionId": "TX-C61403",
+   "planDigest": null,
+   "limitations": [
+    "No SKU-level count of this position was recorded after the flagged event. Zone counts are context only. Approval must explicitly acknowledge the missing evidence.",
+    "Only the duplicate-posting correction is supported: one compensation that exactly negates the flagged movement on the same position. Linked transfers, faulty batches and interrupted workflows are not corrected.",
+    "Over the API the approver is the signed-in person. Local development and automated tests record a labelled non-user identity instead.",
+    "A physical count shows stock at its own time only. Recovery corrects the ledger; it does not verify the present physical inventory."
+   ]
+  }
+ },
+ "preview": {
+  "status": 201,
+  "body": {
+   "previewId": "d7433e3e-6cc7-4640-b6c4-87aedeb3abaa",
+   "planDigest": "a8875a9cda84db10aac75f9fe56c3119c4b2f83ba0b091e8e708ab3b5f2b0c8f",
+   "createdAt": "2026-12-15T00:14:02.935654Z",
+   "expiresAt": "2026-12-15T00:29:02.935654Z",
+   "assessment": {
+    "incidentRef": "INC-4471",
+    "eligibility": "ELIGIBLE",
+    "reason": "Every check passes. No SKU-level count exists since the flagged event.",
+    "checks": [
+     {
+      "code": "SAME_POSITION",
+      "outcome": "PASSED",
+      "detail": "Incident, original and flagged event concern rtm/STO-B/SKU-20193"
+     },
+     {
+      "code": "DUPLICATE_SHAPE",
+      "outcome": "PASSED",
+      "detail": "Same adjustment of document ADJ-8821 for -86 units, TX-88213 first"
+     },
+     {
+      "code": "DETECTOR_CONFIRMS",
+      "outcome": "PASSED",
+      "detail": "The duplicate rule pairs these two events"
+     },
+     {
+      "code": "OPENING_KNOWN",
+      "outcome": "PASSED",
+      "detail": "Opening balance 520"
+     },
+     {
+      "code": "NOT_COMPENSATED",
+      "outcome": "PASSED",
+      "detail": "Not compensated"
+     },
+     {
+      "code": "COMPENSATION_ID_AVAILABLE",
+      "outcome": "PASSED",
+      "detail": "TX-C88214 is unused"
+     },
+     {
+      "code": "RESULT_NOT_NEGATIVE",
+      "outcome": "PASSED",
+      "detail": "Corrected balance 441"
+     },
+     {
+      "code": "PHYSICAL_EVIDENCE",
+      "outcome": "NOT_EVALUATED",
+      "detail": "No SKU-level count of rtm/STO-B/SKU-20193 since TX-88214"
+     }
+    ],
+    "position": {
+     "facility": "rtm",
+     "zone": "STO-B",
+     "sku": "SKU-20193"
+    },
+    "originalTransactionId": "TX-88213",
+    "flaggedTransactionId": "TX-88214",
+    "flaggedQuantity": -86,
+    "positionVersion": 2060,
+    "streamSequence": 2067,
+    "proposedTransactionId": "TX-C88214",
+    "compensationQuantity": 86,
+    "beforeQuantity": 355,
+    "afterQuantity": 441,
+    "preservedTransactionIds": [
+     "TX-88219"
+    ],
+    "evidence": {
+     "state": "MISSING",
+     "detail": "No SKU-level count of rtm/STO-B/SKU-20193 since TX-88214",
+     "skuCountRef": null,
+     "skuCountObservedAt": null,
+     "variance": null,
+     "expectedVariance": null,
+     "zoneCountsAfterFlagged": [
+      {
+       "countRef": "CC-rtm-sto-b-30b",
+       "observedAt": "2026-11-30T14:30:00Z",
+       "counted": 2093,
+       "zoneLedgerTotal": 2007,
+       "variance": 86
+      }
+     ]
+    },
+    "compensationTransactionId": null,
+    "planDigest": "a8875a9cda84db10aac75f9fe56c3119c4b2f83ba0b091e8e708ab3b5f2b0c8f",
+    "limitations": [
+     "No SKU-level count of this position was recorded after the flagged event. Zone counts are context only. Approval must explicitly acknowledge the missing evidence.",
+     "Only the duplicate-posting correction is supported: one compensation that exactly negates the flagged movement on the same position. Linked transfers, faulty batches and interrupted workflows are not corrected.",
+     "Over the API the approver is the signed-in person. Local development and automated tests record a labelled non-user identity instead.",
+     "A physical count shows stock at its own time only. Recovery corrects the ledger; it does not verify the present physical inventory."
+    ]
+   }
+  }
+ },
+ "previewNotEligible": {
+  "status": 200,
+  "body": {
+   "previewId": null,
+   "planDigest": null,
+   "createdAt": null,
+   "expiresAt": null,
+   "assessment": {
+    "incidentRef": "INC-4402",
+    "eligibility": "ALREADY_RECOVERED",
+    "reason": "TX-C61403 neutralized TX-61403. Both stay in history.",
+    "checks": [
+     {
+      "code": "SAME_POSITION",
+      "outcome": "PASSED",
+      "detail": "Incident, original and flagged event concern den/PCK/SKU-55210"
+     },
+     {
+      "code": "DUPLICATE_SHAPE",
+      "outcome": "PASSED",
+      "detail": "Same receipt of document PO-4410 for 120 units, TX-61402 first"
+     },
+     {
+      "code": "DETECTOR_CONFIRMS",
+      "outcome": "PASSED",
+      "detail": "The duplicate rule pairs these two events"
+     },
+     {
+      "code": "OPENING_KNOWN",
+      "outcome": "FAILED",
+      "detail": "No opening balance is recorded"
+     },
+     {
+      "code": "NOT_COMPENSATED",
+      "outcome": "FAILED",
+      "detail": "TX-C61403 already compensates it"
+     },
+     {
+      "code": "COMPENSATION_ID_AVAILABLE",
+      "outcome": "FAILED",
+      "detail": "TX-C61403 is already used"
+     },
+     {
+      "code": "RESULT_NOT_NEGATIVE",
+      "outcome": "NOT_EVALUATED",
+      "detail": "Unknown without an opening balance"
+     },
+     {
+      "code": "PHYSICAL_EVIDENCE",
+      "outcome": "NOT_EVALUATED",
+      "detail": "No SKU-level count of den/PCK/SKU-55210 since TX-61403"
+     }
+    ],
+    "position": {
+     "facility": "den",
+     "zone": "PCK",
+     "sku": "SKU-55210"
+    },
+    "originalTransactionId": "TX-61402",
+    "flaggedTransactionId": "TX-61403",
+    "flaggedQuantity": 120,
+    "positionVersion": 774,
+    "streamSequence": 2067,
+    "proposedTransactionId": "TX-C61403",
+    "compensationQuantity": -120,
+    "beforeQuantity": null,
+    "afterQuantity": null,
+    "preservedTransactionIds": [],
+    "evidence": {
+     "state": "MISSING",
+     "detail": "No SKU-level count of den/PCK/SKU-55210 since TX-61403",
+     "skuCountRef": null,
+     "skuCountObservedAt": null,
+     "variance": null,
+     "expectedVariance": null,
+     "zoneCountsAfterFlagged": [
+      {
+       "countRef": "CC-den-pck-14",
+       "observedAt": "2026-11-14T06:30:00Z",
+       "counted": 2344,
+       "zoneLedgerTotal": null,
+       "variance": null
+      },
+      {
+       "countRef": "CC-den-pck-17",
+       "observedAt": "2026-11-17T06:30:00Z",
+       "counted": 2329,
+       "zoneLedgerTotal": null,
+       "variance": null
+      },
+      {
+       "countRef": "CC-den-pck-20",
+       "observedAt": "2026-11-20T06:30:00Z",
+       "counted": 2341,
+       "zoneLedgerTotal": null,
+       "variance": null
+      },
+      {
+       "countRef": "CC-den-pck-23",
+       "observedAt": "2026-11-23T06:30:00Z",
+       "counted": 2551,
+       "zoneLedgerTotal": null,
+       "variance": null
+      },
+      {
+       "countRef": "CC-den-pck-26",
+       "observedAt": "2026-11-26T06:30:00Z",
+       "counted": 2080,
+       "zoneLedgerTotal": null,
+       "variance": null
+      },
+      {
+       "countRef": "CC-den-pck-29",
+       "observedAt": "2026-11-29T06:30:00Z",
+       "counted": 2149,
+       "zoneLedgerTotal": null,
+       "variance": null
+      }
+     ]
+    },
+    "compensationTransactionId": "TX-C61403",
+    "planDigest": null,
+    "limitations": [
+     "No SKU-level count of this position was recorded after the flagged event. Zone counts are context only. Approval must explicitly acknowledge the missing evidence.",
+     "Only the duplicate-posting correction is supported: one compensation that exactly negates the flagged movement on the same position. Linked transfers, faulty batches and interrupted workflows are not corrected.",
+     "Over the API the approver is the signed-in person. Local development and automated tests record a labelled non-user identity instead.",
+     "A physical count shows stock at its own time only. Recovery corrects the ledger; it does not verify the present physical inventory."
+    ]
+   }
+  }
+ },
+ "movement": {
+  "status": 201,
+  "body": {
+   "transactionId": "TX-W-CAPTURE1",
+   "sequence": 2068,
+   "previousVersion": 2060,
+   "positionVersion": 2068,
+   "balanceBefore": 355,
+   "balanceAfter": 356,
+   "recordedAt": "2026-12-15T00:14:02.987305Z",
+   "replayed": false
+  }
+ },
+ "versionConflict": {
+  "status": 409,
+  "body": {
+   "status": 409,
+   "code": "VERSION_CONFLICT",
+   "message": "The stock changed since you last read it. Nothing was changed; read it again and retry.",
+   "path": "/api/v1/organizations/6c7c6bfa-21d2-4621-8dfc-1ec2db15ef85/movements",
+   "timestamp": "2026-12-15T00:14:03.008980Z",
+   "fieldErrors": [],
+   "details": {
+    "currentVersion": 2068,
+    "expectedVersion": 2060,
+    "position": "rtm/STO-B/SKU-20193"
+   }
+  }
+ },
+ "stalePreview": {
+  "status": 409,
+  "body": {
+   "status": 409,
+   "code": "STALE_PREVIEW",
+   "message": "The preview is out of date. Nothing was changed; create a new preview and review it.",
+   "path": "/api/v1/organizations/6c7c6bfa-21d2-4621-8dfc-1ec2db15ef85/incidents/INC-4471/recovery-approvals",
+   "timestamp": "2026-12-15T00:14:03.036450Z",
+   "fieldErrors": [],
+   "details": {
+    "cause": "state_changed",
+    "currentPositionVersion": 2068,
+    "reviewedPositionVersion": 2060
+   }
+  }
+ },
+ "approval": {
+  "status": 201,
+  "body": {
+   "recoveryId": "5c50251f-e08e-4d00-8e81-4a634801df5e",
+   "incidentRef": "INC-4471",
+   "previewId": "c20889ac-af1c-4928-99ec-d2a5d9297f1c",
+   "compensationTransactionId": "TX-C88214",
+   "compensationSequence": 2069,
+   "beforeQuantity": 356,
+   "afterQuantity": 442,
+   "evidenceState": "missing",
+   "evidenceAcknowledged": true,
+   "verification": {
+    "exactlyOneCompensation": true,
+    "quantityNegatesFlagged": true,
+    "historyPreserved": true,
+    "recordedStatesPreserved": true,
+    "projectionMatchesReplay": true,
+    "observationsPreserved": true
+   },
+   "approvedAt": "2026-12-15T00:14:03.073325Z",
+   "replayed": false
+  }
+ },
+ "verification": {
+  "status": 200,
+  "body": {
+   "recoveryId": "5c50251f-e08e-4d00-8e81-4a634801df5e",
+   "incidentRef": "INC-4471",
+   "checks": [
+    {
+     "code": "exactlyOneCompensation",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "code": "quantityNegatesFlagged",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "code": "historyPreserved",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "code": "recordedStatesPreserved",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "code": "projectionMatchesReplay",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "code": "observationsPreserved",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "code": "recordReferencesCompensation",
+     "passed": true,
+     "detail": "The recovery record names the committed compensation of the flagged event"
+    },
+    {
+     "code": "auditRecorded",
+     "passed": true,
+     "detail": "One approval and one compensation audit record reference this recovery"
+    }
+   ],
+   "physical": {
+    "reconciliation": "NOT_AVAILABLE",
+    "countRef": null,
+    "observedAt": null,
+    "counted": null,
+    "correctedLedgerAtCount": null,
+    "remainingAtCount": null,
+    "eventsSinceCount": 0,
+    "statement": "No SKU-level count of this position exists, and zone counts cannot be attributed to one SKU. The ledger was corrected; the physical stock has not been independently verified."
+   }
+  }
+ },
+ "recoveries": {
+  "status": 200,
+  "body": {
+   "items": [
+    {
+     "recoveryId": "5c50251f-e08e-4d00-8e81-4a634801df5e",
+     "incidentRef": "INC-4471",
+     "compensationTransactionId": "TX-C88214",
+     "beforeQuantity": 356,
+     "afterQuantity": 442,
+     "evidenceState": "missing",
+     "approvedAt": "2026-12-15T00:14:03.073325Z"
+    }
+   ],
+   "page": 0,
+   "size": 25,
+   "totalItems": 1,
+   "totalPages": 1
+  }
+ },
+ "audit": {
+  "status": 200,
+  "body": {
+   "items": [
+    {
+     "id": 4,
+     "recordedAt": "2026-12-15T00:14:03.076582Z",
+     "action": "recovery.compensation_created",
+     "outcome": "succeeded",
+     "actorKind": "authenticated",
+     "actorId": "0607c797-4164-4359-8219-db9f98809c29",
+     "correlationId": "ccfa6b1b-704f-45e5-bbb9-33ebfaa04411",
+     "idempotencyKey": "capture-approval-2",
+     "transactionId": "TX-C88214",
+     "recoveryId": "5c50251f-e08e-4d00-8e81-4a634801df5e",
+     "incidentRef": "INC-4471",
+     "details": {
+      "position": "rtm/STO-B/SKU-20193",
+      "quantity": 86,
+      "sequence": 2069,
+      "compensates": "TX-88214",
+      "transactionId": "TX-C88214"
+     }
+    },
+    {
+     "id": 3,
+     "recordedAt": "2026-12-15T00:14:03.075938Z",
+     "action": "recovery.approved",
+     "outcome": "succeeded",
+     "actorKind": "authenticated",
+     "actorId": "0607c797-4164-4359-8219-db9f98809c29",
+     "correlationId": "ccfa6b1b-704f-45e5-bbb9-33ebfaa04411",
+     "idempotencyKey": "capture-approval-2",
+     "transactionId": null,
+     "recoveryId": "5c50251f-e08e-4d00-8e81-4a634801df5e",
+     "incidentRef": "INC-4471",
+     "details": {
+      "after": 442,
+      "before": 356,
+      "incident": "INC-4471",
+      "previewId": "c20889ac-af1c-4928-99ec-d2a5d9297f1c",
+      "planDigest": "c8543bcdcff36b41062cca9fbc32ebdb4748369b46876fc997550c4f690d86fc",
+      "evidenceState": "missing",
+      "positionVersion": 2068,
+      "evidenceAcknowledged": true
+     }
+    },
+    {
+     "id": 2,
+     "recordedAt": "2026-12-15T00:14:02.990238Z",
+     "action": "inventory.movement_executed",
+     "outcome": "succeeded",
+     "actorKind": "authenticated",
+     "actorId": "0607c797-4164-4359-8219-db9f98809c29",
+     "correlationId": "b164d684-6711-4d5b-be3f-02a6773ab2e9",
+     "idempotencyKey": "capture-movement-1",
+     "transactionId": "TX-W-CAPTURE1",
+     "recoveryId": null,
+     "incidentRef": null,
+     "details": {
+      "sku": "SKU-20193",
+      "type": "receipt",
+      "zone": "STO-B",
+      "facility": "rtm",
+      "quantity": 1,
+      "sequence": 2068,
+      "documentRef": "DOC-CAPTURE-1",
+      "balanceAfter": 356,
+      "counterparty": null,
+      "balanceBefore": 355,
+      "transactionId": "TX-W-CAPTURE1",
+      "previousVersion": 2060,
+      "expectedPositionVersion": 2060
+     }
+    },
+    {
+     "id": 1,
+     "recordedAt": "2026-12-15T00:14:02.699640Z",
+     "action": "workspace.starter_dataset_loaded",
+     "outcome": "succeeded",
+     "actorKind": "authenticated",
+     "actorId": "0607c797-4164-4359-8219-db9f98809c29",
+     "correlationId": "e8bf8937-8245-4042-869b-626ee32b8bc1",
+     "idempotencyKey": null,
+     "transactionId": null,
+     "recoveryId": null,
+     "incidentRef": null,
+     "details": {
+      "events": 2067,
+      "dataset": "acme-logistics.v1"
+     }
+    }
+   ],
+   "page": 0,
+   "size": 5,
+   "totalItems": 4,
+   "totalPages": 1
+  }
+ },
+ "rejections": {
+  "status": 200,
+  "body": {
+   "items": [
+    {
+     "id": 2,
+     "recordedAt": "2026-12-15T00:14:03.034050Z",
+     "operation": "recovery.approve",
+     "reason": "STALE_PREVIEW",
+     "retryable": false,
+     "actorKind": "authenticated",
+     "actorId": "0607c797-4164-4359-8219-db9f98809c29",
+     "correlationId": "5839b5e8-7e61-4455-aba2-e3a75f8a508b",
+     "subject": "INC-4471",
+     "details": {
+      "cause": "state_changed",
+      "previewId": "d7433e3e-6cc7-4640-b6c4-87aedeb3abaa",
+      "currentEvidenceThrough": 121,
+      "currentPositionVersion": 2068,
+      "reviewedEvidenceThrough": 121,
+      "reviewedPositionVersion": 2060
+     }
+    },
+    {
+     "id": 1,
+     "recordedAt": "2026-12-15T00:14:03.005044Z",
+     "operation": "inventory.execute_movement",
+     "reason": "VERSION_CONFLICT",
+     "retryable": false,
+     "actorKind": "authenticated",
+     "actorId": "0607c797-4164-4359-8219-db9f98809c29",
+     "correlationId": "fcab0afc-62fb-4107-9aac-aa6a29e5691d",
+     "subject": "TX-W-CAPTURE2",
+     "details": {
+      "position": "rtm/STO-B/SKU-20193",
+      "currentVersion": 2068,
+      "expectedVersion": 2060
+     }
+    }
+   ],
+   "page": 0,
+   "size": 5,
+   "totalItems": 2,
+   "totalPages": 1
+  }
+ },
+ "validationError": {
+  "status": 400,
+  "body": {
+   "status": 400,
+   "code": "VALIDATION_FAILED",
+   "message": "The request has invalid values.",
+   "path": "/api/v1/organizations/6c7c6bfa-21d2-4621-8dfc-1ec2db15ef85/products",
+   "timestamp": "2026-12-15T00:14:03.138738Z",
+   "fieldErrors": [
+    {
+     "field": "size",
+     "message": "must be less than or equal to 100"
+    }
+   ],
+   "details": {}
+  }
+ },
+ "forbidden": {
+  "status": 403,
+  "body": {
+   "status": 403,
+   "code": "ACCESS_DENIED",
+   "message": "You do not have access to this.",
+   "path": "/api/v1/organizations/00000000-0000-0000-0000-000000000000/inventory",
+   "timestamp": "2026-12-15T00:14:03.147668Z",
+   "fieldErrors": [],
+   "details": {}
+  }
+ }
+}

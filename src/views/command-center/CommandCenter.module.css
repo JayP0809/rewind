@@ -1,0 +1,1123 @@
+/* Environment-first: the facility fills the viewport; every control floats
+   over it and only appears where it is needed. The light translucency on the
+   floating surfaces keeps orientation in the scene behind them; it is not
+   decoration, so it stays subtle and always over a solid tint. */
+
+.root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  font-size: 14px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.stage,
+.canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.canvas {
+  cursor: grab;
+}
+
+.canvas:active {
+  cursor: grabbing;
+}
+
+/* ---------- scene-anchored labels ---------- */
+
+.anchors {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.zoneLabel,
+.dimLabel,
+.callout {
+  position: absolute;
+  top: 0;
+  left: 0;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.zoneLabel[data-visible="false"],
+.dimLabel[data-visible="false"],
+.callout[data-visible="false"] {
+  visibility: hidden;
+}
+
+.zoneLabel {
+  translate: -50% -50%;
+  padding: 4px 8px;
+  border-radius: var(--rw-radius-s);
+  background: var(--rw-float);
+  color: var(--rw-ink);
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid var(--rw-line);
+}
+
+.zoneLabel b {
+  font-family: var(--rw-mono);
+  font-weight: 500;
+  color: var(--rw-ink-2);
+  margin-right: 4px;
+}
+
+.zoneLabel[data-selected="true"] {
+  background: var(--rw-cobalt);
+  color: var(--rw-on-cobalt);
+  border-color: transparent;
+}
+
+.zoneLabel[data-selected="true"] b {
+  color: inherit;
+}
+
+.anchors[data-labels="false"] .zoneLabel {
+  display: none;
+}
+
+.dimLabel {
+  display: none;
+  translate: -50% -50%;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--rw-ink);
+  color: var(--rw-paper);
+  font: 500 12px/1.4 var(--rw-mono);
+}
+
+.anchors[data-dims="true"] .dimLabel {
+  display: block;
+}
+
+.callout {
+  translate: -50% -100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border: none;
+  border-radius: var(--rw-radius-m);
+  background: var(--rw-signal);
+  color: var(--rw-on-signal);
+  font: 500 13px/1 var(--rw-sans);
+  box-shadow: 0 6px 18px rgba(242, 84, 45, 0.28);
+  cursor: pointer;
+}
+
+.callout b {
+  font-family: var(--rw-mono);
+  font-weight: 600;
+}
+
+/* ---------- floating chrome ---------- */
+
+.commandBar {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.brand,
+.segment,
+.tools,
+.zonesPanel,
+.inspector,
+.tourBar {
+  pointer-events: auto;
+  background: var(--rw-float);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  border: 1px solid var(--rw-line);
+  box-shadow: var(--rw-shadow);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: var(--rw-radius-l);
+}
+
+.wordmark {
+  font-family: var(--rw-display);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.facility {
+  padding-left: 12px;
+  border-left: 1px solid var(--rw-line-strong);
+  font-weight: 500;
+}
+
+.demo {
+  font-size: 12px;
+  color: var(--rw-ink-2);
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px dashed var(--rw-line-strong);
+}
+
+.segment {
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: var(--rw-radius-l);
+}
+
+.segment button,
+.tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--rw-ink);
+  font: 500 14px/1 var(--rw-sans);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 160ms var(--rw-ease), color 160ms var(--rw-ease);
+}
+
+.segment button:hover,
+.tool:hover {
+  background: var(--rw-hover);
+}
+
+.segment button[aria-pressed="true"] {
+  background: var(--rw-ink);
+  color: var(--rw-paper);
+}
+
+.tools {
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: var(--rw-radius-l);
+}
+
+.tool[aria-pressed="true"] {
+  background: var(--rw-cobalt-soft);
+  color: var(--rw-cobalt);
+}
+
+.root[data-theme="dark"] .tool[aria-pressed="true"] {
+  color: #b9c4ff;
+}
+
+/* ---------- zones panel ---------- */
+
+.zonesPanel {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  width: 316px;
+  border-radius: var(--rw-radius-l);
+  padding: 16px;
+}
+
+.zonesPanel[data-open="false"] {
+  width: auto;
+  display: grid;
+  gap: 6px;
+  padding: 8px;
+}
+
+.problemCount {
+  margin-left: 12px;
+  font-style: normal;
+  font-weight: 600;
+  color: var(--rw-signal-text);
+}
+
+.areasToggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--rw-radius-m);
+  background: transparent;
+  color: var(--rw-ink);
+  font: 600 14px/1 var(--rw-sans);
+  cursor: pointer;
+}
+
+.areasToggle:hover {
+  background: var(--rw-hover);
+}
+
+.areasBody {
+  margin-top: 6px;
+  max-height: 46vh;
+  overflow-y: auto;
+}
+
+.totalsLine {
+  margin: 10px 8px 0;
+  font-size: 13px;
+  color: var(--rw-ink-2);
+}
+
+.zoneList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.zoneList button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border: none;
+  border-radius: var(--rw-radius-m);
+  background: transparent;
+  color: var(--rw-ink);
+  font: 500 13px/1.2 var(--rw-sans);
+  text-align: left;
+  cursor: pointer;
+}
+
+.zoneList button:hover {
+  background: var(--rw-hover);
+}
+
+.zoneList button[aria-pressed="true"] {
+  background: var(--rw-cobalt);
+  color: var(--rw-on-cobalt);
+}
+
+.zoneList button[data-incident="true"]:not([aria-pressed="true"]) .zoneName {
+  color: var(--rw-signal-text);
+  font-weight: 600;
+}
+
+.zoneCode {
+  font: 500 11px/1 var(--rw-mono);
+  padding: 4px 5px;
+  border-radius: 4px;
+  background: var(--rw-hover);
+  text-align: center;
+}
+
+.zoneList button[aria-pressed="true"] .zoneCode {
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.zoneList button[aria-pressed="true"] .zoneMetric {
+  opacity: 1;
+}
+
+.zoneMetric {
+  font-size: 12px;
+  opacity: 0.92;
+}
+
+/* ---------- inspector ---------- */
+
+.inspector {
+  position: absolute;
+  right: 14px;
+  top: 74px;
+  width: 372px;
+  max-height: calc(100% - 88px);
+  overflow-y: auto;
+  border-radius: var(--rw-radius-l);
+  padding: 18px;
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  animation: inspectorIn 320ms var(--rw-ease) both;
+}
+
+@keyframes inspectorIn {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+}
+
+.inspectorHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.inspectorHead h2 {
+  margin: 4px 0 0;
+  font-family: var(--rw-display);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.inspectorCode {
+  font: 500 12px/1 var(--rw-mono);
+  color: var(--rw-ink-2);
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 10px;
+  background: var(--rw-hover);
+  color: var(--rw-ink);
+  cursor: pointer;
+}
+
+.purpose {
+  margin: 0;
+  color: var(--rw-ink-2);
+  line-height: 1.5;
+}
+
+.metrics {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.metrics div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rw-line);
+}
+
+.metrics dt {
+  color: var(--rw-ink-2);
+}
+
+.metrics dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+
+.metrics dd[data-state="bad"] {
+  color: var(--rw-signal-text);
+}
+
+.incident {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--rw-radius-m);
+  background: color-mix(in srgb, var(--rw-signal) 12%, var(--rw-paper));
+  border: 1px solid color-mix(in srgb, var(--rw-signal) 45%, transparent);
+}
+
+.incident h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--rw-signal-text);
+}
+
+.incident p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.incidentActions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.incidentActions .textLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+
+.textLink {
+  color: var(--rw-signal-text);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+.primary {
+  justify-self: start;
+  font: 600 14px/1 var(--rw-sans);
+  padding: 11px 14px;
+  border: none;
+  border-radius: var(--rw-radius-m);
+  background: var(--rw-ink);
+  color: var(--rw-paper);
+  cursor: pointer;
+}
+
+.recovered {
+  display: flex;
+  gap: 10px;
+  padding: 14px;
+  border-radius: var(--rw-radius-m);
+  background: var(--rw-volt);
+  color: var(--rw-on-volt);
+  line-height: 1.5;
+}
+
+.recovered svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.recovered p {
+  margin: 0;
+}
+
+.error {
+  margin: 0;
+  color: var(--rw-signal-text);
+}
+
+/* ---------- tour ---------- */
+
+.tourBar {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  border-radius: var(--rw-radius-l);
+}
+
+.tourBar button {
+  display: grid;
+  place-items: center;
+  height: 38px;
+  min-width: 38px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--rw-ink);
+  cursor: pointer;
+  font: 500 14px/1 var(--rw-sans);
+}
+
+.tourBar button:hover {
+  background: var(--rw-hover);
+}
+
+.tourStep {
+  padding: 0 10px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.tourBar .tourExit {
+  padding: 0 12px;
+  background: var(--rw-ink);
+  color: var(--rw-paper);
+}
+
+.tourBar .tourExit:hover {
+  background: var(--rw-ink);
+  opacity: 0.9;
+}
+
+/* ---------- fallback ---------- */
+
+.fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  gap: 32px;
+  padding: 96px 64px 220px 360px;
+  overflow: auto;
+}
+
+.fallbackNote {
+  margin: 0 auto;
+  padding: 8px 12px;
+  border-radius: var(--rw-radius-m);
+  background: var(--rw-paper);
+  border: 1px solid var(--rw-line);
+  color: var(--rw-ink-2);
+}
+
+/* ---------- responsive ---------- */
+
+/* Activity controls sit where the tour bar sits; the tour replaces them. */
+.activityDock {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.activityDock > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Desktop: the controls are centred in the space left between the zones panel
+   (316 px) and, when open, the inspector (372 px), never underneath either. */
+@media (min-width: 1101px) {
+  .activityDock {
+    left: 344px;
+    right: 14px;
+    transform: none;
+    display: flex;
+    justify-content: center;
+  }
+
+  .activityDock[data-inspector="true"] {
+    right: 400px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .activityDock {
+    left: auto;
+    right: 14px;
+    transform: none;
+    max-width: calc(100% - 400px);
+  }
+
+  /* No room beside both panels here: the controls return when the inspector closes. */
+  .activityDock[data-inspector="true"] {
+    display: none;
+  }
+
+  .tools > .tool span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@media (max-width: 1000px) {
+  .commandBar {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    flex: 1 1 100%;
+    justify-content: space-between;
+  }
+
+  .segment button {
+    padding: 0 9px;
+  }
+
+  .tools {
+    margin-left: auto;
+  }
+
+  .inspector {
+    top: 128px;
+    max-height: calc(100% - 140px);
+  }
+}
+
+@media (max-width: 760px) {
+
+  .zonesPanel {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    width: auto;
+  }
+
+  .zonesPanel[data-open="false"] {
+    right: auto;
+    padding: 4px;
+    max-width: calc(100% - 20px);
+  }
+
+  .areasBody {
+    max-height: 34vh;
+  }
+
+  .inspector {
+    left: 10px;
+    right: 10px;
+    top: auto;
+    bottom: 76px;
+    width: auto;
+    /* Relative to the workspace, not the viewport, so it fits inside the app shell too. */
+    max-height: calc(100% - 210px);
+  }
+
+  .tourBar {
+    bottom: 76px;
+  }
+
+  .activityDock {
+    left: auto;
+    right: 10px;
+    bottom: 148px;
+    transform: none;
+    max-width: calc(100% - 20px);
+  }
+
+  /* The inspector takes this space on phones; activity controls return when it closes. */
+  .activityDock[data-inspector="true"] {
+    display: none;
+  }
+
+  .fallback {
+    padding: 140px 24px 240px;
+  }
+
+  .zoneLabel {
+    font-size: 11px;
+    padding: 3px 6px;
+  }
+
+  .zoneLabel b {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inspector {
+    animation: none;
+  }
+}
+
+/* Scene-anchored labels sit below every floating panel. */
+.anchors,
+.callout {
+  z-index: 1;
+}
+
+.commandBar,
+.zonesPanel,
+.inspector,
+.tourBar {
+  z-index: 2;
+}
+
+/* ---------- Object inspection ---------- */
+
+.hover,
+.insideHint {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  pointer-events: none;
+  background: var(--rw-float);
+  border: 1px solid var(--rw-line);
+  box-shadow: var(--rw-shadow);
+  border-radius: var(--rw-radius-m);
+  font: 500 13px/1.4 var(--rw-sans);
+  color: var(--rw-ink);
+  z-index: 3;
+}
+
+.hover {
+  top: 74px;
+  padding: 7px 11px;
+  white-space: nowrap;
+}
+
+.hover b {
+  font-family: var(--rw-mono);
+  font-weight: 600;
+  margin-right: 4px;
+}
+
+.insideHint {
+  bottom: 84px;
+  max-width: min(520px, calc(100% - 28px));
+  margin: 0;
+  padding: 9px 13px;
+  color: var(--rw-ink-2);
+}
+
+.objects {
+  margin-top: 10px;
+  border-top: 1px solid var(--rw-line);
+  padding-top: 8px;
+}
+
+.objects summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--rw-ink-2);
+}
+
+.objectGroup h3 {
+  margin: 10px 0 4px;
+  font: 600 11px/1 var(--rw-sans);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--rw-ink-2);
+}
+
+.objectGroup ul,
+.chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+}
+
+.objectGroup button,
+.chips button {
+  font: 500 12px/1 var(--rw-mono);
+  padding: 6px 8px;
+  border-radius: var(--rw-radius-s, 8px);
+  border: 1px solid var(--rw-line);
+  background: transparent;
+  color: var(--rw-ink);
+  cursor: pointer;
+}
+
+.objectGroup button:hover,
+.chips button:hover {
+  background: color-mix(in srgb, var(--rw-ink) 8%, transparent);
+}
+
+.objectGroup button[aria-pressed="true"] {
+  background: var(--rw-ink);
+  color: var(--rw-paper);
+}
+
+.objectGroup button[data-affected="true"],
+.chips button[data-affected="true"] {
+  border-color: var(--rw-signal);
+  color: var(--rw-signal-text);
+}
+
+.crumb,
+.textButton {
+  justify-self: start;
+  min-height: 24px;
+  font: 600 13px/1.2 var(--rw-sans);
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--rw-ink-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.physical {
+  font-size: 13px;
+  color: var(--rw-ink-2);
+}
+
+.follow {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--rw-radius-m);
+  border: 1px solid var(--rw-line);
+  background: color-mix(in srgb, var(--rw-volt) 22%, var(--rw-paper));
+}
+
+.follow h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 14px;
+}
+
+.follow p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.section {
+  display: grid;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rw-line);
+}
+
+.section h3 {
+  margin: 0;
+  font: 600 12px/1 var(--rw-sans);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--rw-ink-2);
+}
+
+.rows,
+.postings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.rows li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.rows small,
+.postings small {
+  display: block;
+  color: var(--rw-ink-2);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.postings li {
+  display: grid;
+  gap: 3px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rw-line);
+  font-size: 13px;
+}
+
+.postings li[data-followed="true"] {
+  border-left: 3px solid var(--rw-volt);
+  padding-left: 8px;
+}
+
+.postingHead {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.postingHead b {
+  font-family: var(--rw-mono);
+}
+
+.postingHead .num {
+  margin-left: auto;
+}
+
+.postingActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.postingActions button,
+.postingActions a {
+  font: 600 12px/1.2 var(--rw-sans);
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--rw-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.empty,
+.source {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--rw-ink-2);
+}
+
+.note {
+  display: block;
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--rw-ink-2);
+}
+
+.metrics dd[data-unavailable="true"] {
+  color: var(--rw-ink-2);
+  font-weight: 500;
+}
+
+@media (max-width: 760px) {
+  .hover {
+    display: none;
+  }
+  .insideHint {
+    bottom: 220px;
+  }
+}
+
+.objects[open] > div {
+  max-height: 26vh;
+  overflow-y: auto;
+}
+
+@media (max-width: 760px) {
+  /* The inspector lists the same locations as chips, so the panel list steps aside while it is open. */
+  .zonesPanel[data-inspector="true"] .objects {
+    display: none;
+  }
+}
+
+/* ---------- Inspection ---------- */
+
+.measure {
+  position: absolute;
+  left: 14px;
+  top: 74px;
+  z-index: 4;
+}
+
+.trail {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--rw-ink-2);
+}
+
+.trail .crumb {
+  color: var(--rw-ink-2);
+}
+
+.headTools {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.headTools button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.collapse {
+  display: none;
+}
+
+.hint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--rw-ink-2);
+}
+
+.chips button[data-unassigned="true"] {
+  border-style: dashed;
+  color: var(--rw-ink-2);
+}
+
+@media (max-width: 760px) {
+  .collapse {
+    display: inline-grid;
+  }
+
+  .inspector[data-collapsed="true"] {
+    max-height: 120px;
+    overflow: hidden;
+  }
+
+  .inspector[data-collapsed="true"] > :not(.inspectorHead):not(.trail) {
+    display: none;
+  }
+
+  .measure {
+    top: auto;
+    bottom: 148px;
+    left: 10px;
+  }
+}
+
+/* The tools block holds one popover now; only its standalone buttons need the frame. */
+.tools {
+  background: none;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  padding: 0;
+}
+
+.tools > .tool {
+  background: var(--rw-float);
+  border: 1px solid var(--rw-line);
+}
+
+/* Phones: the facility name is already in the page title, and the camera modes are words. */
+@media (max-width: 760px) {
+  .brand {
+    display: none;
+  }
+
+  .segment {
+    width: 100%;
+  }
+
+  .segment button {
+    flex: 1;
+    justify-content: center;
+    white-space: nowrap;
+  }
+
+  .segment button svg {
+    display: none;
+  }
+}
+
+.more summary {
+  cursor: pointer;
+  min-height: 28px;
+  line-height: 28px;
+  font-weight: 600;
+  font-size: 13px;
+}

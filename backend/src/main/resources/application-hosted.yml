@@ -1,0 +1,30 @@
+# A free-tier host behind a TLS proxy, with a serverless PostgreSQL (SPRING_PROFILES_ACTIVE=hosted).
+# See DEPLOYMENT.md. Secrets still come only from the environment.
+server:
+  # Trust the platform proxy's X-Forwarded-* headers, so links and HSTS see the real https request.
+  forward-headers-strategy: native
+
+spring:
+  datasource:
+    hikari:
+      # Hold no idle connection and send no keepalive, so the database can suspend when nobody
+      # is using the application. The first request afterwards opens a new connection.
+      minimum-idle: 0
+      idle-timeout: 60000
+      keepalive-time: 0
+
+management:
+  health:
+    # The public health endpoints must not query the database: anyone could then keep a
+    # serverless database awake and use up its monthly compute allowance.
+    db:
+      enabled: false
+  endpoint:
+    health:
+      group:
+        readiness:
+          include: readinessState
+
+rewind:
+  api-docs:
+    enabled: false

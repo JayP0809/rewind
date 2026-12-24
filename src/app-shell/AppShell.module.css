@@ -1,0 +1,612 @@
+/* Integrated shell: one slim workspace strip, the workspace below it.
+   Desktop: brand | workspace tabs | contextual slot | session tools.
+   The tabs column is the only flexible one (minmax(0, 1fr)), so the shell can
+   never be wider than the window; the navigation adapts to the room it
+   actually has (a container query), not to the window width.
+   Mobile: brand and tools on top, workspace tabs become a bottom dock. */
+
+.shell {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto auto;
+  grid-template-rows: 52px auto minmax(0, 1fr);
+  grid-template-areas:
+    "brand modes tabs slot tools"
+    "notice notice notice notice notice"
+    "stage stage stage stage stage";
+  align-items: center;
+  column-gap: 14px;
+  background: var(--rw-canvas);
+  font-size: 14px;
+}
+
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 50;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--rw-ink);
+  color: var(--rw-paper);
+  font-weight: 600;
+}
+
+.skip:focus {
+  top: 8px;
+}
+
+.brand {
+  grid-area: brand;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 18px;
+  font-family: var(--rw-display);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--rw-ink);
+  text-decoration: none;
+}
+
+/* Soft Sage in the dark theme, Deep Sage in the light one. */
+.mark {
+  flex: none;
+  color: var(--rw-volt-text);
+}
+
+.demo {
+  font: 500 11px/1 var(--rw-sans);
+  letter-spacing: 0;
+  padding: 3px 7px;
+  border-radius: 999px;
+  border: 1px dashed var(--rw-line-strong);
+  color: var(--rw-ink-2);
+}
+
+/* The one switch between the fictional demo and the signed-in person's own data. */
+.modes {
+  grid-area: modes;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--rw-line-strong);
+}
+
+.modes a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  color: var(--rw-ink-2);
+  font: 600 12.5px/1 var(--rw-sans);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.modes a:hover {
+  background: var(--rw-hover);
+}
+
+.modes a[aria-current="true"] {
+  background: var(--rw-ink);
+  color: var(--rw-paper);
+}
+
+.modes a[data-own="true"][aria-current="true"] {
+  background: var(--rw-cobalt);
+  color: var(--rw-on-cobalt);
+}
+
+.nav {
+  grid-area: tabs;
+  min-width: 0;
+  position: relative;
+  z-index: 30;
+  container: shellnav / inline-size;
+}
+
+.tabs {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 14px;
+  background: var(--rw-paper);
+  border: 1px solid var(--rw-line);
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 11px;
+  color: var(--rw-ink);
+  font: 500 13px/1 var(--rw-sans);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.tab:hover {
+  background: var(--rw-hover);
+}
+
+.tab[aria-current="page"] {
+  background: var(--rw-ink);
+  color: var(--rw-paper);
+}
+
+.moreWrap {
+  position: relative;
+  display: flex;
+}
+
+.moreWrap > .tab {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.moreWrap > .tab:hover {
+  background: var(--rw-hover);
+}
+
+.moreWrap > .tab[data-current="true"] {
+  background: var(--rw-ink);
+  color: var(--rw-paper);
+}
+
+/* "extra" pages are only in the menu; the others appear there when they leave the bar. */
+.tabs > .tab[data-nav="extra"],
+.moreMenu a:not([data-nav="extra"]) {
+  display: none;
+}
+
+/* Your workspace has no extra pages, so More appears only when something is folded away. */
+.moreWrap[data-own="true"] {
+  display: none;
+}
+
+.tab [data-short="true"] {
+  display: none;
+}
+
+.moreMenu {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  z-index: 40;
+  display: grid;
+  gap: 2px;
+  width: 220px;
+  padding: 6px;
+  border-radius: 14px;
+  background: var(--rw-raised);
+  border: 1px solid var(--rw-line);
+  box-shadow: var(--rw-shadow);
+}
+
+.moreMenu a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 42px;
+  padding: 0 10px;
+  border-radius: 10px;
+  color: var(--rw-ink);
+  font: 500 14px/1 var(--rw-sans);
+  text-decoration: none;
+}
+
+.moreMenu a[aria-current="page"] {
+  background: var(--rw-ink);
+  color: var(--rw-paper);
+}
+
+.moreGroup {
+  display: grid;
+  gap: 2px;
+}
+
+.moreMenu p {
+  margin: 4px 10px 6px;
+  color: var(--rw-ink-2);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.slot {
+  grid-area: slot;
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+.tools {
+  grid-area: tools;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-right: 14px;
+}
+
+.status b {
+  font-weight: 700;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 999px;
+  font: 600 12px/1 var(--rw-sans);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.status[data-kind="open"] {
+  background: var(--rw-signal);
+  color: var(--rw-on-signal);
+}
+
+.status[data-kind="clear"] {
+  background: var(--rw-volt);
+  color: var(--rw-on-volt);
+}
+
+.status[data-kind="sandbox"] {
+  padding: 0;
+  color: var(--rw-ink-2);
+  font-weight: 500;
+}
+
+.tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  min-width: 34px;
+  padding: 0 9px;
+  border: 1px solid var(--rw-line);
+  border-radius: 11px;
+  background: var(--rw-paper);
+  color: var(--rw-ink);
+  font: 500 13px/1 var(--rw-sans);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tool:hover {
+  background: var(--rw-raised);
+}
+
+.confirm {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.confirm button {
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 11px;
+  border: 1px solid var(--rw-line-strong);
+  background: transparent;
+  color: var(--rw-ink);
+  font: 600 13px/1 var(--rw-sans);
+  cursor: pointer;
+}
+
+.confirm button:first-child {
+  background: var(--rw-ink);
+  color: var(--rw-paper);
+  border-color: transparent;
+}
+
+.noticeArea {
+  grid-area: notice;
+  min-width: 0;
+  align-self: stretch;
+}
+
+.noticeArea:empty {
+  display: none;
+}
+
+.notice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 8px 14px;
+  background: var(--rw-cobalt-soft);
+  font-size: 13px;
+}
+
+.notice button {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* Embedded workspaces fill the stage, not the window: their 100dvh minimum
+   would add a header's worth of needless scrolling. */
+.shell .stage > * {
+  min-height: 100%;
+}
+
+.stage {
+  grid-area: stage;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow: auto;
+  border-top: 1px solid var(--rw-line);
+  outline: none;
+}
+
+/* Navigation tiers, by the width the tabs actually have. Names are always
+   written out; pages that do not fit move under More. Phones (760 px and
+   below) use the bottom dock instead. */
+@media (min-width: 761px) {
+  .tabs .tab svg,
+  .tab [data-short="true"] {
+    display: none;
+  }
+
+  .tab {
+    padding: 0 11px;
+  }
+
+  .moreMenu {
+    top: calc(100% + 8px);
+    bottom: auto;
+  }
+
+  @container shellnav (max-width: 479px) {
+    .tabs > .tab[data-nav="sim"] {
+      display: none;
+    }
+
+    .moreMenu a[data-nav="sim"] {
+      display: flex;
+    }
+
+    .moreWrap[data-own="true"] {
+      display: flex;
+    }
+  }
+
+  @container shellnav (max-width: 419px) {
+    .tabs > .tab[data-nav="history"],
+    .tabs > .tab[data-nav="recovery"] {
+      display: none;
+    }
+
+    .moreMenu a[data-nav="history"],
+    .moreMenu a[data-nav="recovery"] {
+      display: flex;
+    }
+
+    .moreWrap[data-own="true"] {
+      display: flex;
+    }
+  }
+
+  /* The narrowest tablets: the current page and More. */
+  @container shellnav (max-width: 339px) {
+    .tabs > .tab[data-nav="core"]:not([aria-current="page"]) {
+      display: none;
+    }
+
+    .moreMenu a[data-nav="core"] {
+      display: flex;
+    }
+
+    .moreWrap[data-own="true"] {
+      display: flex;
+    }
+  }
+}
+
+@media (max-width: 1439px) {
+  .tool span {
+    display: none;
+  }
+}
+
+/* Laptops and small windows: a page's own controls take a second row and the
+   incident chip shortens to its number, so page names stay in the bar. */
+@media (max-width: 1279px) {
+  .shell {
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    grid-template-rows: 52px auto auto minmax(0, 1fr);
+    grid-template-areas:
+      "brand modes tabs tools"
+      "slot slot slot slot"
+      "notice notice notice notice"
+      "stage stage stage stage";
+  }
+
+  .slot {
+    padding: 0 14px 8px;
+  }
+
+  .slot:empty {
+    display: none;
+  }
+
+  .status[data-kind="open"] span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* Tablet: brand, tabs and tools share the row; the World view switch takes its
+   own row. Phones (760 px and below) use the dock. */
+@media (max-width: 1023px) {
+  .shell {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: 52px auto auto auto minmax(0, 1fr);
+    grid-template-areas:
+      "brand tabs tools"
+      "modes modes modes"
+      "slot slot slot"
+      "notice notice notice"
+      "stage stage stage";
+  }
+
+  .modes {
+    justify-self: center;
+    margin-bottom: 8px;
+  }
+
+  .demo {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .shell {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: 52px auto auto auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "brand . tools"
+      "modes modes modes"
+      "slot slot slot"
+      "notice notice notice"
+      "stage stage stage"
+      "tabs tabs tabs";
+  }
+
+  .brand {
+    padding-left: 12px;
+  }
+
+  .tools {
+    padding-right: 10px;
+  }
+
+  .status {
+    padding: 0 9px;
+  }
+
+  .modes {
+    justify-self: stretch;
+    margin: 0 12px 8px;
+  }
+
+  .modes a {
+    flex: 1;
+  }
+
+  .status[data-kind="sandbox"] {
+    display: none;
+  }
+
+  .slot:empty {
+    display: none;
+  }
+
+  .slot {
+    padding: 0 10px 8px;
+  }
+
+  .tabs {
+    width: 100%;
+    justify-content: space-around;
+    gap: 0;
+    padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
+    border-radius: 0;
+    border: none;
+    border-top: 1px solid var(--rw-line);
+  }
+
+  /* Six workspaces share the dock, so tabs shrink to their label width. */
+  .tab {
+    flex: 1 1 auto;
+    min-width: 0;
+    flex-direction: column;
+    gap: 3px;
+    height: 50px;
+    padding: 0 6px;
+    font-size: 11px;
+  }
+
+  .tab span,
+  .tab[aria-current="page"] span {
+    display: inline;
+  }
+
+  .tab [data-long="true"],
+  .tab[aria-current="page"] [data-long="true"] {
+    display: none;
+  }
+
+  .tab [data-short="true"] {
+    display: inline;
+  }
+
+  /* Five pages in the dock, the rest under More. */
+  .tabs > .tab[data-nav="sim"],
+  .tabs > .tab[data-nav="extra"] {
+    display: none;
+  }
+
+  .moreMenu a[data-nav="sim"] {
+    display: flex;
+  }
+
+  .moreWrap[data-own="true"] {
+    display: flex;
+  }
+}
+
+/* Container for full-bleed workspaces (absolute roots fill it). */
+.fill {
+  position: absolute;
+  inset: 0;
+}
+
+/* A page change fades the new page in over the old background; it never starts from blank, and nothing waits for it.
+   Only a change of page replays it (the stage is keyed by the path), so filters and selections never flash. */
+.enter {
+  animation: rw-enter 180ms ease-out both;
+}
+
+@keyframes rw-enter {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter {
+    animation: none;
+  }
+}

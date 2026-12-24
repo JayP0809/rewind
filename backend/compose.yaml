@@ -1,0 +1,65 @@
+# Local development for the Rewind backend. Rewind has its own database; it
+# never connects to another project's database.
+#   docker compose up -d db              database only (run the app with ./mvnw)
+#   docker compose --profile app up -d   database and the backend container
+#   ./scripts/dev-db-roles.sh            once: create the least-privilege runtime login
+name: rewind
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: rewind
+      POSTGRES_USER: ${REWIND_DB_USERNAME:-rewind}
+      POSTGRES_PASSWORD: ${REWIND_DB_PASSWORD:?Set REWIND_DB_PASSWORD in backend/.env (see .env.example)}
+    ports:
+      # Loopback only: the database is not reachable from the network.
+      - "127.0.0.1:${REWIND_DB_PORT:-5432}:5432"
+    volumes:
+      - rewind-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # Over TCP: during first-time setup the image runs a temporary socket-only server,
+      # which a socket check would report as healthy too early.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d rewind"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped
+
+  backend:
+    profiles: ["app"]
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      REWIND_DB_URL: jdbc:postgresql://db:5432/rewind
+      # Schema owner: used only by Flyway to run migrations at startup.
+      REWIND_DB_USERNAME: ${REWIND_DB_USERNAME:-rewind}
+      REWIND_DB_PASSWORD: ${REWIND_DB_PASSWORD:?Set REWIND_DB_PASSWORD in backend/.env}
+      # Runtime login (least privilege): every application query. Create it with scripts/dev-db-roles.sh.
+      REWIND_DB_APP_USERNAME: ${REWIND_DB_APP_USERNAME:-rewind_app}
+      REWIND_DB_APP_PASSWORD: ${REWIND_DB_APP_PASSWORD:?Run scripts/dev-db-roles.sh to create the runtime login}
+      SPRING_PROFILES_ACTIVE: ${REWIND_PROFILES:-local}
+      # Optional sign-in. Off unless all of these are set; see .env.example.
+      REWIND_AUTH_ENABLED: ${REWIND_AUTH_ENABLED:-false}
+      REWIND_AUTH_ISSUER: ${REWIND_AUTH_ISSUER:-}
+      REWIND_AUTH_JWKS_URI: ${REWIND_AUTH_JWKS_URI:-}
+      REWIND_AUTH_AUTHORIZED_PARTIES: ${REWIND_AUTH_AUTHORIZED_PARTIES:-}
+      # API description and Swagger UI. The local profile enables them; this is passed
+      # through only when you set it (a default value here would override the profile).
+      REWIND_API_DOCS_ENABLED:
+    ports:
+      - "127.0.0.1:8080:8080"
+    # Close to a small free hosting tier, so memory problems show up locally.
+    mem_limit: 512m
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  rewind-pgdata:
