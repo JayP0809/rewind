@@ -2,7 +2,7 @@
 # Rewind backend image: build with the JDK, run on a JRE as a non-root user.
 
 # ---- build: compile, test-free package, split into cacheable layers
-FROM eclipse-temurin:21-jdk AS build
+FROM eclipse-temurin:25-jdk AS build
 # The Maven Wrapper needs unzip: without it, it downloads the .tar.gz distribution instead, which
 # cannot match the SHA-256 pinned for the .zip. Build stage only; the runtime image is unaffected.
 RUN apt-get update && apt-get install -y --no-install-recommends unzip && rm -rf /var/lib/apt/lists/*
@@ -16,7 +16,7 @@ RUN --mount=type=cache,target=/root/.m2 ./mvnw -B -ntp -DskipTests package \
  && java -Djarmode=tools -jar target/rewind-backend.jar extract --layers --destination target/extracted
 
 # ---- runtime: JRE only, no build tools, non-root
-FROM eclipse-temurin:21-jre
+FROM eclipse-temurin:25-jre
 RUN groupadd --system rewind && useradd --system --gid rewind --no-create-home --shell /usr/sbin/nologin rewind
 WORKDIR /app
 # Least-changing layers first so a code change rebuilds only the last layer.
