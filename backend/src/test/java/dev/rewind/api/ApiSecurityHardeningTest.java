@@ -268,7 +268,7 @@ class ApiSecurityHardeningTest extends ApiTestBase {
     long unreadable = tallied("authentication", "TOKEN_UNREADABLE");
     String subject = TestIdp.newSubject();
     for (int i = 0; i < 20; i++) getAs("/api/v1/me", TestIdp.token(subject).expiredSecondsAgo(300).build()).andExpect(status().isUnauthorized());
-    getAs("/api/v1/me", TestIdp.token(subject).authorizedParty("https://other-site.example").build()).andExpect(status().isUnauthorized());
+    getAs("/api/v1/me", TestIdp.token(subject).authorizedParty("someOtherApplication000000000000").build()).andExpect(status().isUnauthorized());
     getAs("/api/v1/me", "not-a-token").andExpect(status().isUnauthorized());
     assertThat(tallied("authentication", "TOKEN_EXPIRED") - expired).isEqualTo(20);
     assertThat(tallied("authentication", "TOKEN_WRONG_ORIGIN") - origin).isEqualTo(1);

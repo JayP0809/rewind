@@ -141,12 +141,14 @@ rewind:
     # Exact browser origins allowed to read the public endpoints; empty means none.
     allowed-origins: ${REWIND_CORS_ALLOWED_ORIGINS:}
   auth:
-    # Sign-in (Clerk session tokens). Off unless enabled: when off, every identity endpoint refuses
+    # Sign-in (Auth0 access tokens). Off unless enabled: when off, every identity endpoint refuses
     # every request. When on, an incomplete or unsafe setting stops the application from starting.
     enabled: ${REWIND_AUTH_ENABLED:false}
-    # Clerk Frontend API URL, for example https://your-instance.clerk.accounts.dev (no trailing slash).
+    # The issuer exactly as tokens name it, for example https://your-tenant.us.auth0.com/ (Auth0 ends it with a slash).
     issuer: ${REWIND_AUTH_ISSUER:}
     # Optional; defaults to the issuer plus /.well-known/jwks.json.
     jwks-uri: ${REWIND_AUTH_JWKS_URI:}
-    # Exact browser origins that may obtain tokens, for example https://rewind.example.
+    # The identifier of this API (the Auth0 API's "Identifier").
+    audience: ${REWIND_AUTH_AUDIENCE:}
+    # Client ids of the applications that may obtain tokens.
     authorized-parties: ${REWIND_AUTH_AUTHORIZED_PARTIES:}

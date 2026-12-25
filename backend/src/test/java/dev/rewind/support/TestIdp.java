@@ -24,15 +24,16 @@ import java.util.UUID;
 
 /**
  * A stand-in identity provider for automated tests. It signs real RS256 tokens with a freshly
- * generated key and publishes the public key at a local key-set URL, exactly the way Clerk does,
+ * generated key and publishes the public key at a local key-set URL, exactly the way Auth0 does,
  * so the backend's real decoder (key fetch, key selection by {@code kid}, signature, issuer,
- * expiry and authorized-party checks) is exercised. It is not Clerk: nothing here proves that a
- * live Clerk instance or Google sign-in works.
+ * expiry and authorized-party checks) is exercised. It is not Auth0: nothing here proves that a
+ * live Auth0 tenant or Google sign-in works.
  */
 public final class TestIdp {
 
-  public static final String ISSUER = "https://clerk.rewind-test.example";
-  public static final String ORIGIN = "http://localhost:3001";
+  public static final String ISSUER = "https://idp.rewind-test.example";
+  public static final String AUDIENCE = "https://rewind-test.example/api";
+  public static final String CLIENT = "rewindTestApplication0000000000";
 
   private static RSAKey published;
   private static RSAKey unpublished;
@@ -83,7 +84,8 @@ public final class TestIdp {
       Instant now = Instant.now();
       claims.put("iss", ISSUER);
       claims.put("sub", subject);
-      claims.put("azp", ORIGIN);
+      claims.put("azp", CLIENT);
+      claims.put("aud", AUDIENCE);
       claims.put("iat", Date.from(now.minusSeconds(1)));
       claims.put("nbf", Date.from(now.minusSeconds(1)));
       claims.put("exp", Date.from(now.plusSeconds(60)));
@@ -104,8 +106,12 @@ public final class TestIdp {
       return claim("iss", issuer);
     }
 
-    public Token authorizedParty(String origin) {
-      return claim("azp", origin);
+    public Token authorizedParty(String client) {
+      return claim("azp", client);
+    }
+
+    public Token audience(Object audience) {
+      return claim("aud", audience);
     }
 
     public Token expiredSecondsAgo(long seconds) {

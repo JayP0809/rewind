@@ -109,7 +109,7 @@ class AccountProvisioningTest extends AuthTestBase {
     assertThat(again.account().id()).isEqualTo(first.account().id());
     assertThat(jdbc.sql("select email from external_identity where issuer = ? and subject = ?").params(TestIdp.ISSUER, subject).query(String.class).single())
         .isEqualTo("changed@example.test");
-    // The same subject at another issuer (for example a different Clerk instance) is another person.
+    // The same subject at another issuer (for example a different sign-in tenant) is another person.
     var otherIssuer = accounts.provision(new AuthenticatedIdentity("https://other.example", subject, null));
     assertThat(otherIssuer.account().id()).isNotEqualTo(first.account().id());
   }

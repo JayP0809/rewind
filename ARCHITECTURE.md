@@ -42,7 +42,11 @@ A count covers every product in a zone. The guest demo derives per-product obser
 
 ## Identity and access
 
-Sign-in is off by default. When on, the backend verifies each session token itself (RS256 signature, issuer, lifetime, authorized origin, subject) and never trusts the browser. A person is identified by provider issuer and subject, never by email.
+Sign-in is off by default. When on, the Next.js server signs the person in (Auth0, Google, authorization code with PKCE) and keeps the session in an encrypted HttpOnly, SameSite cookie. The browser never holds a token. It calls this site, which forwards only the account and workspace routes to the backend with the access token, and refuses requests from other origins, oversized bodies and requests made for a person who is no longer signed in.
+
+The backend verifies each token itself and never trusts the browser or the site: RS256 signature, exact issuer, this API as audience, the application as authorized party, a subject, and at most five minutes of life. Machine tokens are refused. A person is identified by provider issuer and subject, never by email.
+
+Limits: injected script could not read a token but could make requests while a page is open, and a cookie session kept without a database cannot be listed or ended from the server.
 
 | Permission | Viewer | Operator | Recovery approver | Administrator |
 |---|---|---|---|---|

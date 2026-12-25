@@ -42,4 +42,4 @@ Database tests use real PostgreSQL through Testcontainers and are skipped when D
 
 ## Sign-in
 
-Off by default. To turn it on, set the `REWIND_AUTH_*` values in `.env.example` from a Clerk application. An incomplete or unsafe set stops the application from starting.
+Off by default. To turn it on, set the `REWIND_AUTH_*` values in `.env.example` from an Auth0 API and application: the issuer (ending in `/`), the API identifier and the application's client id. An incomplete or unsafe set stops the application from starting. The required Auth0 settings are in [DEPLOYMENT.md](../DEPLOYMENT.md).

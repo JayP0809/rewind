@@ -10,12 +10,12 @@ import { createClient } from "./client.ts";
 const ORG = "11111111-1111-4111-8111-111111111111";
 const me = { accountExists: true, userId: "22222222-2222-4222-8222-222222222222", memberships: [{ organizationId: ORG, slug: "s", displayName: "Mine", role: "administrator" as const, permissions: ["inventory_view"] }] };
 
-function client(status: number, code: string | null, token: string | null = "token") {
+function client(status: number, code: string | null, token: string | null = "person-a") {
   let refusals = 0;
   const api = createClient({
-    baseUrl: "http://localhost:8080",
+    baseUrl: "http://localhost:3001",
     organizationId: ORG,
-    getToken: async () => token,
+    person: () => token,
     onAccessRefused: () => refusals++,
     fetchImpl: (async () => new Response(JSON.stringify({ status, code, message: "x", path: "/", timestamp: "2026-12-14T00:00:00Z", fieldErrors: [], details: {} }), { status })) as typeof fetch,
   });

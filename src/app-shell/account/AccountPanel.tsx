@@ -6,12 +6,12 @@ import { useEffect, useId, useRef, useState } from "react";
 import { Icon } from "@/views/shared/Icon";
 import type { AccountConfig } from "@/rewind/account/config";
 import type { AccountState } from "@/rewind/account/state";
-import { accountMessage, roleName } from "@/rewind/plain/account";
+import { SIGN_IN_FAILED, accountMessage, roleName } from "@/rewind/plain/account";
 import styles from "./AccountPanel.module.css";
 
 export interface AccountPanelProps {
   state: AccountState;
-  config: Pick<AccountConfig, "signInAvailable" | "apiBaseUrl">;
+  config: Pick<AccountConfig, "signInAvailable">;
   /** The signed-in person's display name, when the identity provider has one. */
   displayName?: string | null;
   /** The person's own email address and picture, shown only back to them. */
@@ -20,6 +20,8 @@ export interface AccountPanelProps {
   busy?: boolean;
   /** False while the identity provider is still loading or could not load. The demo never waits for it. */
   signInReady?: boolean;
+  /** True when the person has just come back from a sign-in that did not finish. */
+  signInFailed?: boolean;
   /** True on the signed-in workspace pages, so the panel offers the way back to the demo. */
   inWorkspace?: boolean;
   onSignIn?: () => void;
@@ -34,12 +36,12 @@ export interface AccountPanelProps {
  * signing in is optional and described in plain language. Presentational only: the identity
  * provider and the server calls live in the container that renders it.
  */
-export function AccountPanel({ state, config, displayName, email, imageUrl, busy, signInReady = true, inWorkspace = false, onSignIn, onSignOut, onRetry, onCreateWorkspace, onSelectOrganization }: AccountPanelProps) {
-  const [open, setOpen] = useState(false);
+export function AccountPanel({ state, config, displayName, email, imageUrl, busy, signInReady = true, signInFailed = false, inWorkspace = false, onSignIn, onSignOut, onRetry, onCreateWorkspace, onSelectOrganization }: AccountPanelProps) {
+  const [open, setOpen] = useState(signInFailed);
   const wrap = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const panelId = useId();
-  const message = accountMessage(state, config);
+  const message = signInFailed && state.status === "guest" ? SIGN_IN_FAILED : accountMessage(state, config);
   const signedIn = state.status !== "guest";
 
   useEffect(() => {

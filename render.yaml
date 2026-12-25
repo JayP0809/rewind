@@ -1,0 +1,33 @@
+# The Rewind Java service on Render's free plan (DEPLOYMENT.md). Values marked "sync: false" are
+# secrets or belong to one installation: Render asks for them and they are never stored here.
+services:
+  - type: web
+    name: rewind-api
+    runtime: docker
+    plan: free
+    region: virginia
+    rootDir: backend
+    healthCheckPath: /actuator/health/readiness
+    # Releases are deployed by hand, after they have been looked over.
+    autoDeployTrigger: "off"
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: hosted
+      - key: REWIND_DB_APP_USERNAME
+        value: rewind_app
+      - key: REWIND_AUTH_ENABLED
+        value: "true"
+      - key: REWIND_DB_URL
+        sync: false
+      - key: REWIND_DB_USERNAME
+        sync: false
+      - key: REWIND_DB_PASSWORD
+        sync: false
+      - key: REWIND_DB_APP_PASSWORD
+        sync: false
+      - key: REWIND_AUTH_ISSUER
+        sync: false
+      - key: REWIND_AUTH_AUDIENCE
+        sync: false
+      - key: REWIND_AUTH_AUTHORIZED_PARTIES
+        sync: false

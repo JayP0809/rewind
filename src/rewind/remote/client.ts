@@ -1,8 +1,10 @@
-// The typed client of one workspace on the Rewind server. Every call carries a fresh session
-// token, every answer is validated, and every failure is a typed value. It never retries a
-// failed write on its own, never invents data and knows nothing about the guest demo.
+// The typed client of one workspace on the Rewind server. Every call goes through this site,
+// which holds the session and adds the access token, so no token exists in the browser. Every
+// answer is validated, and every failure is a typed value. It never retries a failed write on
+// its own, never invents data and knows nothing about the guest demo.
 
 import { z } from "zod";
+import { PERSON_HEADER } from "../account/identity.ts";
 import * as s from "./schemas.ts";
 
 export type ApiFailure =
@@ -27,8 +29,8 @@ export type Result<T> = { ok: true; value: T } | { ok: false; error: ApiFailure 
 export interface ClientDeps {
   baseUrl: string;
   organizationId: string;
-  /** A session token for the signed-in person, or null when signed out. `fresh` skips any cached one. */
-  getToken: (options?: { fresh: boolean }) => Promise<string | null>;
+  /** The person this workspace was loaded for, or null once they are no longer the one signed in. */
+  person: () => string | null;
   fetchImpl?: typeof fetch;
   timeoutMs?: number;
   /**
@@ -122,62 +124,53 @@ export function createClient(deps: ClientDeps) {
     const timeout = AbortSignal.timeout(options.timeoutMs ?? deps.timeoutMs ?? READ_TIMEOUT);
     const signal = options.signal ? AbortSignal.any([options.signal, timeout]) : timeout;
 
-    // A token lives about a minute. If one is refused, one fresh token is tried; a refused
-    // request was not processed, so repeating it cannot apply anything twice.
-    for (const fresh of [false, true]) {
-      let token: string | null;
-      try {
-        token = await deps.getToken({ fresh });
-      } catch {
-        return { ok: false, error: { kind: "signed-out" } };
-      }
-      if (!token) return { ok: false, error: { kind: "signed-out" } };
-      if (options.signal?.aborted) return { ok: false, error: { kind: "aborted" } };
+    const person = deps.person();
+    if (!person) return { ok: false, error: { kind: "signed-out" } };
+    if (options.signal?.aborted) return { ok: false, error: { kind: "aborted" } };
 
-      const headers: Record<string, string> = { Authorization: `Bearer ${token}`, Accept: "application/json" };
-      if (options.body !== undefined) headers["Content-Type"] = "application/json";
-      if (options.idempotencyKey) headers["Idempotency-Key"] = options.idempotencyKey;
+    const headers: Record<string, string> = { [PERSON_HEADER]: person, Accept: "application/json" };
+    if (options.body !== undefined) headers["Content-Type"] = "application/json";
+    if (options.idempotencyKey) headers["Idempotency-Key"] = options.idempotencyKey;
 
-      let response: Response;
-      let payload: unknown;
-      try {
-        response = await (deps.fetchImpl ?? fetch)(url.toString(), {
-          method: options.method ?? "GET",
-          headers,
-          body: options.body === undefined ? undefined : JSON.stringify(options.body),
-          credentials: "omit",
-          cache: "no-store",
-          signal,
-        });
-      } catch {
-        return { ok: false, error: { kind: options.signal?.aborted ? "aborted" : "unreachable" } };
-      }
-      try {
-        payload = await response.json();
-      } catch {
-        if (response.ok) return { ok: false, error: { kind: "invalid-response" } };
-        payload = null;
-      }
-      if (response.ok) {
-        const parsed = schema.safeParse(payload);
-        return parsed.success ? { ok: true, value: parsed.data } : { ok: false, error: { kind: "invalid-response" } };
-      }
-      if (response.status === 401 && !fresh) continue;
-      const known = s.apiErrorSchema.safeParse(payload);
-      const retry = Number(response.headers.get("Retry-After"));
-      return {
-        ok: false,
-        error: {
-          kind: "refused",
-          status: response.status,
-          code: known.success ? known.data.code : "UNRECOGNISED",
-          fieldErrors: known.success ? known.data.fieldErrors : [],
-          details: known.success ? known.data.details : {},
-          retryAfterSeconds: Number.isFinite(retry) && retry > 0 ? retry : null,
-        },
-      };
+    let response: Response;
+    let payload: unknown;
+    try {
+      response = await (deps.fetchImpl ?? fetch)(url.toString(), {
+        method: options.method ?? "GET",
+        headers,
+        body: options.body === undefined ? undefined : JSON.stringify(options.body),
+        credentials: "same-origin",
+        cache: "no-store",
+        signal,
+      });
+    } catch {
+      return { ok: false, error: { kind: options.signal?.aborted ? "aborted" : "unreachable" } };
     }
-    return { ok: false, error: { kind: "signed-out" } };
+    // This site could not get an answer from the Rewind server.
+    if (response.status === 502 || response.status === 504) return { ok: false, error: { kind: "unreachable" } };
+    try {
+      payload = await response.json();
+    } catch {
+      if (response.ok) return { ok: false, error: { kind: "invalid-response" } };
+      payload = null;
+    }
+    if (response.ok) {
+      const parsed = schema.safeParse(payload);
+      return parsed.success ? { ok: true, value: parsed.data } : { ok: false, error: { kind: "invalid-response" } };
+    }
+    const known = s.apiErrorSchema.safeParse(payload);
+    const retry = Number(response.headers.get("Retry-After"));
+    return {
+      ok: false,
+      error: {
+        kind: "refused",
+        status: response.status,
+        code: known.success ? known.data.code : "UNRECOGNISED",
+        fieldErrors: known.success ? known.data.fieldErrors : [],
+        details: known.success ? known.data.details : {},
+        retryAfterSeconds: Number.isFinite(retry) && retry > 0 ? retry : null,
+      },
+    };
   }
 
   const get = <T>(schema: z.ZodType<T>, path: string, query?: object, signal?: AbortSignal) => send(schema, path, { query: query as Query, signal });

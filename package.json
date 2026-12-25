@@ -1,6 +1,6 @@
 {
   "name": "rewind",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "engines": {
     "node": "24.x"
@@ -16,7 +16,7 @@
     "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"src/**/*.test.ts\""
   },
   "dependencies": {
-    "@clerk/react": "^6.20.1",
+    "@auth0/nextjs-auth0": "4.35.0",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",

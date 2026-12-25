@@ -121,8 +121,8 @@ test("signed-in screens cannot show demo data: they import none of it and use no
 test("the gate clears everything when the person or workspace changes", () => {
   const gate = readFileSync(join(src, "app-shell/workspace/WorkspaceGate.tsx"), "utf8");
   assert.match(gate, /key=\{`\$\{connection\.userId\}:\$\{connection\.organizationId\}`\}/);
-  const clerk = readFileSync(join(src, "app-shell/account/ClerkAccount.tsx"), "utf8");
-  // A token is only ever handed out for the person whose workspace is on screen.
-  assert.match(clerk, /clerk\.user\?\.id === person \?/);
-  assert.match(clerk, /state\.person !== userId/);
+  const account = readFileSync(join(src, "app-shell/account/SessionAccount.tsx"), "utf8");
+  // A request is only ever made for the person whose workspace is on screen.
+  assert.match(account, /current\.current === who \? who : null/);
+  assert.match(account, /state\.person !== identity\.person/);
 });

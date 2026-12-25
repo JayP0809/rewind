@@ -45,6 +45,7 @@ services:
       REWIND_AUTH_ENABLED: ${REWIND_AUTH_ENABLED:-false}
       REWIND_AUTH_ISSUER: ${REWIND_AUTH_ISSUER:-}
       REWIND_AUTH_JWKS_URI: ${REWIND_AUTH_JWKS_URI:-}
+      REWIND_AUTH_AUDIENCE: ${REWIND_AUTH_AUDIENCE:-}
       REWIND_AUTH_AUTHORIZED_PARTIES: ${REWIND_AUTH_AUTHORIZED_PARTIES:-}
       # API description and Swagger UI. The local profile enables them; this is passed
       # through only when you set it (a default value here would override the profile).

@@ -45,7 +45,7 @@ import tools.jackson.databind.ObjectMapper;
  * refused with an {@link ApiError}.
  *
  * <p>When sign-in is enabled (see {@link AuthProperties}), the account and organization paths
- * accept a Clerk session token as a bearer token, verified here (signature, issuer, expiry,
+ * accept an access token as a bearer token, verified here (signature, issuer, audience, expiry,
  * authorized party). This layer only establishes who is calling; membership and the route's
  * permission are checked for every request by the API's access interceptor. Tokens are read only
  * on those paths, so a stray or invalid token never affects the public endpoints. When sign-in is
@@ -162,7 +162,9 @@ public class SecurityConfig {
           if (why.startsWith("Jwt used before")) return "TOKEN_NOT_YET_VALID";
           if (why.equals(TokenValidation.FUTURE)) return "TOKEN_NOT_YET_VALID";
           if (why.contains("iss claim")) return "TOKEN_WRONG_ISSUER";
-          if (why.equals(TokenValidation.WRONG_ORIGIN)) return "TOKEN_WRONG_ORIGIN";
+          if (why.equals(TokenValidation.WRONG_APPLICATION)) return "TOKEN_WRONG_ORIGIN"; // recorded name kept: existing records and rules use it
+          if (why.equals(TokenValidation.WRONG_AUDIENCE)) return "TOKEN_WRONG_AUDIENCE";
+          if (why.equals(TokenValidation.NOT_A_PERSON)) return "TOKEN_NOT_A_PERSON";
           if (why.equals(TokenValidation.TOO_LONG)) return "TOKEN_TOO_LONG_LIVED";
           if (why.equals(TokenValidation.SESSION_PENDING)) return "TOKEN_SESSION_PENDING";
           if (why.equals(TokenValidation.IMPERSONATED)) return "TOKEN_IMPERSONATION";

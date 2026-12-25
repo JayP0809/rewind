@@ -4,12 +4,12 @@ import { readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { AFTER_SIGN_OUT_PATH, readAccountConfig } from "./config.ts";
+import { fetchSignedIn, parseSignedIn, safeReturnTo } from "./identity.ts";
 import { GUEST_SCOPE, ScopedHolder, sameScope, scopeKey, type WorkspaceScope } from "./scope.ts";
 import { createAccount, fetchMe, parseMe, type Me } from "./api.ts";
 import { INITIAL_ACCOUNT, accountReducer, scopeOf, type AccountState } from "./state.ts";
 import { accountMessage, roleName } from "../plain/account.ts";
 
-const KEY = "pk_test_Y2xlcmsuZXhhbXBsZS5jb20k";
 const U1 = "11111111-1111-4111-8111-111111111111";
 const O1 = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
 const O2 = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb";
@@ -21,26 +21,9 @@ const me = (orgs: string[] = [O1]): Me => ({
 
 // ---- configuration ----
 
-test("sign-in is offered only with a valid publishable key and a valid server address", () => {
-  assert.equal(readAccountConfig({ publishableKey: KEY, apiUrl: "https://api.rewind.example" }).signInAvailable, true);
-  assert.equal(readAccountConfig({ publishableKey: KEY, apiUrl: "http://localhost:8080" }).signInAvailable, true);
-  assert.deepEqual(readAccountConfig({}).problems, ["no-publishable-key", "no-api-url"]);
-  assert.equal(readAccountConfig({}).signInAvailable, false);
-});
-
-test("a secret key is refused outright and never used", () => {
-  const c = readAccountConfig({ publishableKey: "sk_test_abcdefghijklmnop", apiUrl: "https://api.rewind.example" });
-  assert.equal(c.signInAvailable, false);
-  assert.equal(c.publishableKey, null);
-  assert.deepEqual(c.problems, ["secret-key-refused"]);
-});
-
-test("malformed keys and unsafe server addresses are refused", () => {
-  assert.deepEqual(readAccountConfig({ publishableKey: "pk_nonsense", apiUrl: "https://a.example" }).problems, ["invalid-publishable-key"]);
-  for (const url of ["http://api.rewind.example", "ftp://x.example", "not a url", "https://user:pw@a.example", "https://a.example/path", "https://a.example?x=1"]) {
-    assert.deepEqual(readAccountConfig({ publishableKey: KEY, apiUrl: url }).problems, ["invalid-api-url"], url);
-  }
-  assert.equal(readAccountConfig({ publishableKey: KEY, apiUrl: "https://a.example/" }).apiBaseUrl, "https://a.example");
+test("the browser learns only whether sign-in exists", () => {
+  assert.equal(readAccountConfig("on").signInAvailable, true);
+  for (const flag of [undefined, "", "off", "true"]) assert.equal(readAccountConfig(flag).signInAvailable, false, String(flag));
 });
 
 // ---- scope isolation ----
@@ -65,10 +48,10 @@ test("data held for one scope is never returned for another", () => {
 test("a guest stays a guest until someone signs in, and signing out returns to the guest demo", () => {
   assert.equal(INITIAL_ACCOUNT.status, "guest");
   assert.deepEqual(scopeOf(INITIAL_ACCOUNT), GUEST_SCOPE);
-  let s = accountReducer(INITIAL_ACCOUNT, { type: "signed-in", person: "clerk_a" });
+  let s = accountReducer(INITIAL_ACCOUNT, { type: "signed-in", person: "person_a" });
   assert.equal(s.status, "checking");
   assert.deepEqual(scopeOf(s), GUEST_SCOPE, "no account data before the server answers");
-  s = accountReducer(s, { type: "loaded", person: "clerk_a", me: me() });
+  s = accountReducer(s, { type: "loaded", person: "person_a", me: me() });
   assert.equal(s.status, "ready");
   assert.deepEqual(scopeOf(s), { kind: "account", userId: U1, organizationId: O1 });
   s = accountReducer(s, { type: "signed-out" });
@@ -77,32 +60,32 @@ test("a guest stays a guest until someone signs in, and signing out returns to t
 });
 
 test("an answer for a previous person or after sign-out is discarded", () => {
-  let s: AccountState = accountReducer(INITIAL_ACCOUNT, { type: "signed-in", person: "clerk_a" });
-  s = accountReducer(s, { type: "signed-in", person: "clerk_b" }); // a different person on the same device
-  assert.deepEqual(s, { status: "checking", person: "clerk_b" });
-  assert.deepEqual(accountReducer(s, { type: "loaded", person: "clerk_a", me: me() }), s, "late answer for the previous person");
-  assert.deepEqual(accountReducer(s, { type: "failed", person: "clerk_a", error: { kind: "unreachable" } }), s);
+  let s: AccountState = accountReducer(INITIAL_ACCOUNT, { type: "signed-in", person: "person_a" });
+  s = accountReducer(s, { type: "signed-in", person: "person_b" }); // a different person on the same device
+  assert.deepEqual(s, { status: "checking", person: "person_b" });
+  assert.deepEqual(accountReducer(s, { type: "loaded", person: "person_a", me: me() }), s, "late answer for the previous person");
+  assert.deepEqual(accountReducer(s, { type: "failed", person: "person_a", error: { kind: "unreachable" } }), s);
   const out = accountReducer(s, { type: "signed-out" });
-  assert.deepEqual(accountReducer(out, { type: "loaded", person: "clerk_b", me: me() }), out, "late answer after sign-out");
+  assert.deepEqual(accountReducer(out, { type: "loaded", person: "person_b", me: me() }), out, "late answer after sign-out");
 });
 
 test("signing in again as the same person keeps what is known, and only listed organizations can be selected", () => {
-  let s: AccountState = accountReducer(INITIAL_ACCOUNT, { type: "signed-in", person: "clerk_a" });
-  s = accountReducer(s, { type: "loaded", person: "clerk_a", me: me([O1, O2]) });
+  let s: AccountState = accountReducer(INITIAL_ACCOUNT, { type: "signed-in", person: "person_a" });
+  s = accountReducer(s, { type: "loaded", person: "person_a", me: me([O1, O2]) });
   s = accountReducer(s, { type: "select-organization", organizationId: O2 });
   assert.equal(s.status === "ready" && s.selectedOrganizationId, O2);
-  assert.equal(accountReducer(s, { type: "signed-in", person: "clerk_a" }), s);
+  assert.equal(accountReducer(s, { type: "signed-in", person: "person_a" }), s);
   assert.equal(accountReducer(s, { type: "select-organization", organizationId: "cccccccc-cccc-4ccc-8ccc-cccccccccccc" }), s, "an organization the server did not list");
   // A refresh keeps the selection while that organization is still listed, and drops it otherwise.
-  const kept = accountReducer(s, { type: "loaded", person: "clerk_a", me: me([O1, O2]) });
+  const kept = accountReducer(s, { type: "loaded", person: "person_a", me: me([O1, O2]) });
   assert.equal(kept.status === "ready" && kept.selectedOrganizationId, O2);
-  const dropped = accountReducer(s, { type: "loaded", person: "clerk_a", me: me([O1]) });
+  const dropped = accountReducer(s, { type: "loaded", person: "person_a", me: me([O1]) });
   assert.equal(dropped.status === "ready" && dropped.selectedOrganizationId, O1);
 });
 
 test("a failure keeps the person signed in but never produces account data", () => {
-  let s: AccountState = accountReducer(INITIAL_ACCOUNT, { type: "signed-in", person: "clerk_a" });
-  s = accountReducer(s, { type: "failed", person: "clerk_a", error: { kind: "unreachable" } });
+  let s: AccountState = accountReducer(INITIAL_ACCOUNT, { type: "signed-in", person: "person_a" });
+  s = accountReducer(s, { type: "failed", person: "person_a", error: { kind: "unreachable" } });
   assert.equal(s.status, "failed");
   assert.deepEqual(scopeOf(s), GUEST_SCOPE);
   assert.equal(accountReducer(INITIAL_ACCOUNT, { type: "failed", person: "x", error: { kind: "unreachable" } }), INITIAL_ACCOUNT);
@@ -112,28 +95,29 @@ test("a failure keeps the person signed in but never produces account data", () 
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
 
-test("a signed-in request sends the bearer token only, with no cookies", async () => {
+test("a signed-in request names its person and carries no token", async () => {
   let seen: { url: string; init: RequestInit } | null = null;
   const result = await fetchMe({
-    baseUrl: "https://api.rewind.example",
-    getToken: async () => "tok",
+    baseUrl: "https://rewind.example",
+    person: () => "person-a",
     fetchImpl: (async (url: string, init: RequestInit) => {
       seen = { url, init };
       return json(me());
     }) as unknown as typeof fetch,
   });
   assert.equal(result.ok, true);
-  assert.equal(seen!.url, "https://api.rewind.example/api/v1/me");
-  assert.equal((seen!.init.headers as Record<string, string>).Authorization, "Bearer tok");
-  assert.equal(seen!.init.credentials, "omit");
+  assert.equal(seen!.url, "https://rewind.example/api/v1/me");
+  assert.equal((seen!.init.headers as Record<string, string>)["X-Rewind-Person"], "person-a");
+  assert.equal((seen!.init.headers as Record<string, string>).Authorization, undefined);
+  assert.equal(seen!.init.credentials, "same-origin");
   assert.equal(seen!.init.method, "GET");
 });
 
 test("creating an account is a POST with no body and no client-chosen role or organization", async () => {
   let init: RequestInit | null = null;
   await createAccount({
-    baseUrl: "https://api.rewind.example",
-    getToken: async () => "tok",
+    baseUrl: "https://rewind.example",
+    person: () => "person-a",
     fetchImpl: (async (_u: string, i: RequestInit) => {
       init = i;
       return json(me(), 201);
@@ -144,24 +128,40 @@ test("creating an account is a POST with no body and no client-chosen role or or
 });
 
 test("every failure is a typed error and none falls back to demo data", async () => {
-  const deps = (fetchImpl: typeof fetch, token: string | null = "tok") => ({ baseUrl: "https://a.example", getToken: async () => token, fetchImpl });
+  const deps = (fetchImpl: typeof fetch, person: string | null = "person-a") => ({ baseUrl: "https://a.example", person: () => person, fetchImpl });
+  const answer = (body: unknown, status = 200) => fetchMe(deps((async () => json(body, status)) as unknown as typeof fetch));
   const failing = (e: unknown) => fetchMe(deps((async () => { throw e; }) as unknown as typeof fetch));
   assert.deepEqual(await failing(new TypeError("fetch failed")), { ok: false, error: { kind: "unreachable" } });
-  assert.deepEqual(await fetchMe(deps((async () => json({}, 401)) as unknown as typeof fetch)), { ok: false, error: { kind: "rejected", status: 401 } });
-  assert.deepEqual(await fetchMe(deps((async () => json({}, 403)) as unknown as typeof fetch)), { ok: false, error: { kind: "rejected", status: 403 } });
-  assert.deepEqual(await fetchMe(deps((async () => json({}, 503)) as unknown as typeof fetch)), { ok: false, error: { kind: "server", status: 503 } });
+  assert.deepEqual(await answer({}, 502), { ok: false, error: { kind: "unreachable" } });
+  assert.deepEqual(await answer({}, 504), { ok: false, error: { kind: "unreachable" } });
+  assert.deepEqual(await answer({}, 401), { ok: false, error: { kind: "rejected", status: 401 } });
+  assert.deepEqual(await answer({}, 403), { ok: false, error: { kind: "rejected", status: 403 } });
+  assert.deepEqual(await answer({}, 503), { ok: false, error: { kind: "server", status: 503 } });
   assert.deepEqual(await fetchMe(deps((async () => new Response("<html>", { status: 200 })) as unknown as typeof fetch)), { ok: false, error: { kind: "invalid-response" } });
-  assert.deepEqual(await fetchMe(deps((async () => json({ accountExists: "yes" })) as unknown as typeof fetch)), { ok: false, error: { kind: "invalid-response" } });
+  assert.deepEqual(await answer({ accountExists: "yes" }), { ok: false, error: { kind: "invalid-response" } });
   assert.deepEqual(await fetchMe(deps((async () => json(me())) as unknown as typeof fetch, null)), { ok: false, error: { kind: "signed-out" } });
-  assert.deepEqual(await fetchMe({ baseUrl: null, getToken: async () => "tok" }), { ok: false, error: { kind: "not-configured" } });
 });
 
-test("no request is made when signed out or when no server address is set", async () => {
+test("no request is made when signed out", async () => {
   let calls = 0;
   const fetchImpl = (async () => { calls += 1; return json(me()); }) as unknown as typeof fetch;
-  await fetchMe({ baseUrl: "https://a.example", getToken: async () => null, fetchImpl });
-  await fetchMe({ baseUrl: null, getToken: async () => "tok", fetchImpl });
+  await fetchMe({ baseUrl: "https://a.example", person: () => null, fetchImpl });
   assert.equal(calls, 0);
+});
+
+test("who is signed in is read strictly, and not knowing is not the same as signed out", async () => {
+  assert.deepEqual(parseSignedIn({ signedIn: false }), { signedIn: false });
+  assert.deepEqual(parseSignedIn({ signedIn: true, person: "p", name: "A", email: 1 }), { signedIn: true, person: "p", name: "A", email: null, picture: null });
+  for (const bad of [null, [], "x", {}, { signedIn: true }, { signedIn: true, person: "" }, { signedIn: "no" }]) assert.equal(parseSignedIn(bad), null, JSON.stringify(bad));
+  assert.equal(await fetchSignedIn((async () => { throw new TypeError("offline"); }) as unknown as typeof fetch), null);
+  assert.equal(await fetchSignedIn((async () => json({}, 500)) as unknown as typeof fetch), null);
+});
+
+test("a sign-in may only come back to the application's own pages", () => {
+  for (const path of ["/app", "/app/workspace", "/app/workspace/history", "/app/time-machine"]) assert.equal(safeReturnTo(path), path);
+  for (const path of [null, "", "/", "/playground", "//evil.example", "https://evil.example", "/app/../x", "/app?x=1", "/app\\evil", "/appx"]) {
+    assert.equal(safeReturnTo(path), "/app", String(path));
+  }
 });
 
 test("the server's answer is validated strictly", () => {
@@ -200,7 +200,6 @@ test("account wording is plain, honest about fictional data, and free of dashes 
     { status: "failed", person: "a", error: { kind: "unreachable" } },
     { status: "failed", person: "a", error: { kind: "rejected", status: 401 } },
     { status: "failed", person: "a", error: { kind: "server", status: 500 } },
-    { status: "failed", person: "a", error: { kind: "not-configured" } },
     { status: "failed", person: "a", error: { kind: "signed-out" } },
     { status: "ready", person: "a", me: me(), selectedOrganizationId: O1 },
     { status: "ready", person: "a", me: { accountExists: false, userId: null, memberships: [] }, selectedOrganizationId: null },
@@ -210,7 +209,7 @@ test("account wording is plain, honest about fictional data, and free of dashes 
       const m = accountMessage(s, config);
       assert.ok(m.headline.length > 0 && m.detail.length > 0);
       assert.ok(!/[–—]/.test(m.headline + m.detail), "no dashes");
-      assert.ok(!/\b(JWT|token|issuer|membership|Clerk|OAuth|401|403)\b/i.test(m.headline + m.detail), `jargon in: ${m.headline} ${m.detail}`);
+      assert.ok(!/\b(JWT|token|issuer|membership|Clerk|Auth0|OAuth|cookie|401|403)\b/i.test(m.headline + m.detail), `jargon in: ${m.headline} ${m.detail}`);
     }
   }
   assert.match(accountMessage(INITIAL_ACCOUNT, { signInAvailable: true }).detail, /fictional/);
@@ -221,18 +220,13 @@ test("account wording is plain, honest about fictional data, and free of dashes 
 
 test("signing out returns to the guest demo, never the site root", () => {
   assert.equal(AFTER_SIGN_OUT_PATH, "/app");
-  const here = dirname(fileURLToPath(import.meta.url));
-  const source = readFileSync(join(here, "../../app-shell/account/ClerkAccount.tsx"), "utf8");
-  assert.match(source, /afterSignOutUrl=\{AFTER_SIGN_OUT_PATH\}/);
-  assert.match(source, /signOut\(\{ redirectUrl: AFTER_SIGN_OUT_PATH \}\)/);
-  assert.doesNotMatch(source, /signOut\(\)/);
 });
 
 test("the account panel shows the person and their workspace, never internal details", () => {
   const here = dirname(fileURLToPath(import.meta.url));
   const source = readFileSync(join(here, "../../app-shell/account/AccountPanel.tsx"), "utf8");
   assert.doesNotMatch(source, /technical details|<details|<summary/i);
-  assert.doesNotMatch(source, /\.userId|\.permissions|\.slug|apiBaseUrl \?\?|\{config\.apiBaseUrl/);
+  assert.doesNotMatch(source, /\.userId|\.permissions|\.slug|apiBaseUrl/);
   assert.doesNotMatch(source, /\{[^{}]*\.organizationId\}(?!>)(?<!key=\{m\.organizationId\})/);
   for (const kept of ["displayName", "email", "imageUrl", "roleName(", "Sign out"]) assert.ok(source.includes(kept), kept);
 });

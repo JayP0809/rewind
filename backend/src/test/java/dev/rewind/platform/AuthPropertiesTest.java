@@ -11,47 +11,58 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 class AuthPropertiesTest {
 
-  private static final List<String> ORIGINS = List.of("https://rewind.example");
+  private static final String API = "https://rewind.example/api";
+  private static final List<String> CLIENTS = List.of("abcdefgh12345678abcdefgh12345678");
 
   @Test
   void signInIsOffByDefaultAndNeedsNothing() {
-    assertThat(new AuthProperties(false, null, null, null).enabled()).isFalse();
+    assertThat(new AuthProperties(false, null, null, null, null).enabled()).isFalse();
     assertThat(AuthProperties.disabled().enabled()).isFalse();
   }
 
   @Test
   void aCompleteConfigurationDefaultsTheKeyLocationFromTheIssuer() {
-    var p = new AuthProperties(true, "https://clerk.example.com", null, ORIGINS);
-    assertThat(p.jwksUri()).isEqualTo("https://clerk.example.com/.well-known/jwks.json");
+    var p = new AuthProperties(true, "https://tenant.example.com", null, API, CLIENTS);
+    assertThat(p.jwksUri()).isEqualTo("https://tenant.example.com/.well-known/jwks.json");
   }
 
   @ParameterizedTest
-  @ValueSource(strings = {"", "  ", "http://clerk.example.com", "clerk.example.com", "https://clerk.example.com/", "https://user:pw@clerk.example.com", "https://clerk.example.com?x=1", "ftp://clerk.example.com"})
+  @ValueSource(strings = {"", "  ", "http://tenant.example.com", "tenant.example.com", "https://user:pw@tenant.example.com", "https://tenant.example.com?x=1", "ftp://tenant.example.com"})
   void anUnsafeIssuerIsRefused(String issuer) {
-    assertThatThrownBy(() -> new AuthProperties(true, issuer, null, ORIGINS)).isInstanceOf(IllegalArgumentException.class);
+    assertThatThrownBy(() -> new AuthProperties(true, issuer, null, API, CLIENTS)).isInstanceOf(IllegalArgumentException.class);
   }
 
   @Test
   void keyLocationsMustBeHttpsExceptLoopbackForLocalWork() {
-    assertThatThrownBy(() -> new AuthProperties(true, "https://clerk.example.com", "http://keys.example.com/jwks", ORIGINS)).hasMessageContaining("https");
-    assertThat(new AuthProperties(true, "https://clerk.example.com", "http://127.0.0.1:9000/jwks", ORIGINS).jwksUri()).startsWith("http://127.0.0.1");
-    assertThat(new AuthProperties(true, "https://clerk.example.com", "https://keys.example.com/jwks", ORIGINS).jwksUri()).startsWith("https://keys");
-  }
-
-  @ParameterizedTest
-  @ValueSource(strings = {"*", "https://*.example.com", "https://rewind.example/path", "rewind.example", "javascript:alert(1)", "https://rewind.example/"})
-  void authorizedOriginsMustBeExactOrigins(String origin) {
-    assertThatThrownBy(() -> new AuthProperties(true, "https://clerk.example.com", null, List.of(origin))).hasMessageContaining("authorized-parties");
+    assertThatThrownBy(() -> new AuthProperties(true, "https://tenant.example.com", "http://keys.example.com/jwks", API, CLIENTS)).hasMessageContaining("https");
+    assertThat(new AuthProperties(true, "https://tenant.example.com", "http://127.0.0.1:9000/jwks", API, CLIENTS).jwksUri()).startsWith("http://127.0.0.1");
+    assertThat(new AuthProperties(true, "https://tenant.example.com", "https://keys.example.com/jwks", API, CLIENTS).jwksUri()).startsWith("https://keys");
   }
 
   @Test
-  void atLeastOneAuthorizedOriginIsRequired() {
-    assertThatThrownBy(() -> new AuthProperties(true, "https://clerk.example.com", null, List.of())).hasMessageContaining("authorized-parties");
-    assertThatThrownBy(() -> new AuthProperties(true, "https://clerk.example.com", null, null)).hasMessageContaining("authorized-parties");
+  void anIssuerEndingInASlashIsKeptAsWrittenAndItsKeyLocationHasOneSlash() {
+    var p = new AuthProperties(true, "https://tenant.example.com/", null, API, CLIENTS);
+    assertThat(p.issuer()).isEqualTo("https://tenant.example.com/");
+    assertThat(p.jwksUri()).isEqualTo("https://tenant.example.com/.well-known/jwks.json");
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"*", "https://rewind.example", "rewind.example", "javascript:alert(1)", "short", "two words here"})
+  void authorizedApplicationsMustBeClientIds(String party) {
+    assertThatThrownBy(() -> new AuthProperties(true, "https://tenant.example.com", null, API, List.of(party))).hasMessageContaining("authorized-parties");
+  }
+
+  @Test
+  void anAudienceAndAtLeastOneApplicationAreRequired() {
+    for (String audience : new String[] {null, "", " ", "two words"}) {
+      assertThatThrownBy(() -> new AuthProperties(true, "https://tenant.example.com", null, audience, CLIENTS)).hasMessageContaining("audience");
+    }
+    assertThatThrownBy(() -> new AuthProperties(true, "https://tenant.example.com", null, API, List.of())).hasMessageContaining("authorized-parties");
+    assertThatThrownBy(() -> new AuthProperties(true, "https://tenant.example.com", null, API, null)).hasMessageContaining("authorized-parties");
   }
 
   @Test
   void theConfigurationNeverPrintsMoreThanItsIssuer() {
-    assertThat(new AuthProperties(true, "https://clerk.example.com", "https://keys.example.org/j", ORIGINS).toString()).doesNotContain("keys.example.org");
+    assertThat(new AuthProperties(true, "https://tenant.example.com", "https://keys.example.org/j", API, CLIENTS).toString()).doesNotContain("keys.example.org");
   }
 }

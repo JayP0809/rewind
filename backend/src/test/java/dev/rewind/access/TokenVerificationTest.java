@@ -19,7 +19,7 @@ import org.springframework.test.web.servlet.MvcResult;
 
 /**
  * The backend verifies every token itself: signature against the published keys, issuer,
- * expiry, authorized party, subject and lifetime. Tokens are real RS256 JWTs signed by a test
+ * audience, expiry, authorized application, subject and lifetime. Tokens are real RS256 JWTs signed by a test
  * identity provider; the decoder, key fetch and validators are the production ones.
  */
 class TokenVerificationTest extends AuthTestBase {
@@ -33,6 +33,13 @@ class TokenVerificationTest extends AuthTestBase {
     getAs("/api/v1/me", TestIdp.token(subject()).build())
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.accountExists").value(false));
+  }
+
+  @Test
+  void anAccessTokenMayNameOtherAudiencesBesideThisApi() throws Exception {
+    // Auth0 adds its own user information address to the list when a person signs in.
+    String token = TestIdp.token(subject()).audience(java.util.List.of(TestIdp.AUDIENCE, TestIdp.ISSUER + "/userinfo")).build();
+    getAs("/api/v1/me", token).andExpect(status().isOk());
   }
 
   @Test
@@ -52,7 +59,12 @@ class TokenVerificationTest extends AuthTestBase {
         Arguments.of("not valid yet", (java.util.function.Supplier<String>) () -> TestIdp.token(subject()).notValidUntilSecondsFromNow(300).build()),
         Arguments.of("wrong issuer", (java.util.function.Supplier<String>) () -> TestIdp.token(subject()).issuer("https://evil.example").build()),
         Arguments.of("missing issuer", (java.util.function.Supplier<String>) () -> TestIdp.token(subject()).without("iss").build()),
-        Arguments.of("authorized party is another site", (java.util.function.Supplier<String>) () -> TestIdp.token(subject()).authorizedParty("https://other-site.example").build()),
+        Arguments.of("authorized party is another application", (java.util.function.Supplier<String>) () -> TestIdp.token(subject()).authorizedParty("someOtherApplication000000000000").build()),
+        Arguments.of("for another API", (java.util.function.Supplier<String>) () -> TestIdp.token(subject()).audience("https://other-api.example").build()),
+        Arguments.of("an ID token, whose audience is the application", (java.util.function.Supplier<String>) () -> TestIdp.token(subject()).audience(TestIdp.CLIENT).build()),
+        Arguments.of("no audience", (java.util.function.Supplier<String>) () -> TestIdp.token(subject()).without("aud").build()),
+        Arguments.of("a machine's own token", (java.util.function.Supplier<String>) () -> TestIdp.token(TestIdp.CLIENT + "@clients").claim("gty", "client-credentials").build()),
+        Arguments.of("impersonation", (java.util.function.Supplier<String>) () -> TestIdp.token(subject()).claim("act", java.util.Map.of("sub", "someone")).build()),
         Arguments.of("authorized party missing", (java.util.function.Supplier<String>) () -> TestIdp.token(subject()).without("azp").build()),
         Arguments.of("no expiry", (java.util.function.Supplier<String>) () -> TestIdp.token(subject()).without("exp").build()),
         Arguments.of("no issue time", (java.util.function.Supplier<String>) () -> TestIdp.token(subject()).without("iat").build()),
@@ -74,7 +86,7 @@ class TokenVerificationTest extends AuthTestBase {
     var request = value.isEmpty() ? get("/api/v1/me").header("Authorization", "Bearer ") : get("/api/v1/me").header("Authorization", "Bearer " + value);
     MvcResult result = mvc.perform(request).andExpect(status().isUnauthorized()).andReturn();
     String body = result.getResponse().getContentAsString();
-    assertThat(body).doesNotContain("signature", "expired", "issuer", "azp", "kid", "Jwt", "springframework", "nimbus");
+    assertThat(body).doesNotContain("signature", "expired", "issuer", "azp", "audience", "kid", "Jwt", "springframework", "nimbus");
     assertThat(result.getResponse().getContentAsString()).containsPattern("\"code\":\"(INVALID_TOKEN|AUTHENTICATION_REQUIRED)\"");
   }
 

@@ -50,31 +50,43 @@ class SignInFailClosedTest {
     return all.toString();
   }
 
+  private static final String ISSUER = "https://tenant.example.com/";
+  private static final String API = "https://rewind.example/api";
+  private static final String CLIENT = "abcdefgh12345678abcdefgh12345678";
+
   @Test
   void enablingSignInWithoutAnIssuerStopsTheApplicationFromStarting() {
-    Throwable failure = startupFailure(Map.of("rewind.auth.enabled", "true", "rewind.auth.authorized-parties", "https://rewind.example"));
+    Throwable failure = startupFailure(Map.of("rewind.auth.enabled", "true", "rewind.auth.audience", API, "rewind.auth.authorized-parties", CLIENT));
     assertThat(failure).isNotNull();
     assertThat(rootMessage(failure)).contains("rewind.auth.issuer is required");
   }
 
   @Test
-  void enablingSignInWithoutAuthorizedOriginsStopsTheApplicationFromStarting() {
-    Throwable failure = startupFailure(Map.of("rewind.auth.enabled", "true", "rewind.auth.issuer", "https://clerk.example.com"));
+  void enablingSignInWithoutAnAudienceStopsTheApplicationFromStarting() {
+    Throwable failure = startupFailure(Map.of("rewind.auth.enabled", "true", "rewind.auth.issuer", ISSUER, "rewind.auth.authorized-parties", CLIENT));
+    assertThat(failure).isNotNull();
+    assertThat(rootMessage(failure)).contains("rewind.auth.audience is required");
+  }
+
+  @Test
+  void enablingSignInWithoutAuthorizedApplicationsStopsTheApplicationFromStarting() {
+    Throwable failure = startupFailure(Map.of("rewind.auth.enabled", "true", "rewind.auth.issuer", ISSUER, "rewind.auth.audience", API));
     assertThat(failure).isNotNull();
     assertThat(rootMessage(failure)).contains("authorized-parties");
   }
 
   @Test
   void anInsecureIssuerStopsTheApplicationFromStarting() {
-    Throwable failure = startupFailure(Map.of("rewind.auth.enabled", "true", "rewind.auth.issuer", "http://clerk.example.com", "rewind.auth.authorized-parties", "https://rewind.example"));
+    Throwable failure = startupFailure(Map.of("rewind.auth.enabled", "true", "rewind.auth.issuer", "http://tenant.example.com/",
+        "rewind.auth.audience", API, "rewind.auth.authorized-parties", CLIENT));
     assertThat(failure).isNotNull();
     assertThat(rootMessage(failure)).contains("must use https");
   }
 
   @Test
   void aCompleteConfigurationStarts() {
-    Throwable failure = startupFailure(Map.of("rewind.auth.enabled", "true", "rewind.auth.issuer", "https://clerk.example.com",
-        "rewind.auth.authorized-parties", "https://rewind.example"));
+    Throwable failure = startupFailure(Map.of("rewind.auth.enabled", "true", "rewind.auth.issuer", ISSUER,
+        "rewind.auth.audience", API, "rewind.auth.authorized-parties", CLIENT));
     assertThat(failure).as("a valid configuration is the control that proves the failures above come from the settings").isNull();
   }
 }

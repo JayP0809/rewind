@@ -15,7 +15,7 @@ export interface WorkspaceConnection {
   workspaceName: string;
   role: string;
   permissions: readonly string[];
-  getToken: ClientDeps["getToken"];
+  person: ClientDeps["person"];
   /** Asks the server again who this person is and what they may do. */
   recheck: () => void;
 }

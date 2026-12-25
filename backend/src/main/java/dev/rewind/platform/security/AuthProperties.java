@@ -7,7 +7,7 @@ import java.util.regex.Pattern;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 /**
- * Sign-in settings (Clerk session tokens), validated when the application starts.
+ * Sign-in settings (Auth0 access tokens), validated when the application starts.
  *
  * <p>Fail closed: sign-in is {@code enabled=false} unless explicitly turned on, and when it is
  * off every identity endpoint refuses every request, whatever it carries. There is no bypass,
@@ -15,35 +15,38 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
  * the application from starting rather than running with weaker checks.
  *
  * @param enabled whether bearer tokens are accepted
- * @param issuer the token issuer, Clerk's Frontend API URL (for example https://example.clerk.accounts.dev)
+ * @param issuer the token issuer exactly as tokens name it (for Auth0, https://tenant.region.auth0.com/ with the final slash)
  * @param jwksUri where the issuer publishes its public signing keys; defaults to issuer + /.well-known/jwks.json
- * @param authorizedParties exact browser origins allowed to obtain tokens (the token's {@code azp} claim)
+ * @param audience the identifier of this API; a token must name it in {@code aud}
+ * @param authorizedParties the client ids of the applications allowed to obtain tokens (the token's {@code azp} claim)
  */
 @ConfigurationProperties("rewind.auth")
-public record AuthProperties(boolean enabled, String issuer, String jwksUri, List<String> authorizedParties) {
+public record AuthProperties(boolean enabled, String issuer, String jwksUri, String audience, List<String> authorizedParties) {
 
-  private static final Pattern ORIGIN = Pattern.compile("^https?://[a-z0-9.-]+(:\\d{1,5})?$");
+  private static final Pattern CLIENT_ID = Pattern.compile("^[A-Za-z0-9_-]{8,128}$");
 
   public AuthProperties {
     issuer = blankToNull(issuer);
     jwksUri = blankToNull(jwksUri);
+    audience = blankToNull(audience);
     authorizedParties = authorizedParties == null ? List.of() : authorizedParties.stream().filter(o -> o != null && !o.isBlank()).map(String::trim).toList();
     if (enabled) {
       if (issuer == null) throw new IllegalArgumentException("rewind.auth.issuer is required when sign-in is enabled");
       requireHttps(issuer, "rewind.auth.issuer", false);
-      if (issuer.endsWith("/")) throw new IllegalArgumentException("rewind.auth.issuer must not end with a slash");
-      if (jwksUri == null) jwksUri = issuer + "/.well-known/jwks.json";
+      if (jwksUri == null) jwksUri = (issuer.endsWith("/") ? issuer.substring(0, issuer.length() - 1) : issuer) + "/.well-known/jwks.json";
       requireHttps(jwksUri, "rewind.auth.jwks-uri", true);
-      if (authorizedParties.isEmpty()) throw new IllegalArgumentException("rewind.auth.authorized-parties must list at least one browser origin when sign-in is enabled");
-      for (String origin : authorizedParties) {
-        if (!ORIGIN.matcher(origin).matches()) throw new IllegalArgumentException("rewind.auth.authorized-parties entries must be exact origins such as https://rewind.example");
+      if (audience == null) throw new IllegalArgumentException("rewind.auth.audience is required when sign-in is enabled");
+      if (audience.length() > 300 || audience.chars().anyMatch(Character::isWhitespace)) throw new IllegalArgumentException("rewind.auth.audience must be one identifier without spaces");
+      if (authorizedParties.isEmpty()) throw new IllegalArgumentException("rewind.auth.authorized-parties must list at least one application client id when sign-in is enabled");
+      for (String party : authorizedParties) {
+        if (!CLIENT_ID.matcher(party).matches()) throw new IllegalArgumentException("rewind.auth.authorized-parties entries must be application client ids");
       }
     }
   }
 
   /** Sign-in off: nothing is configured and nothing is accepted. */
   public static AuthProperties disabled() {
-    return new AuthProperties(false, null, null, List.of());
+    return new AuthProperties(false, null, null, null, List.of());
   }
 
   private static String blankToNull(String value) {

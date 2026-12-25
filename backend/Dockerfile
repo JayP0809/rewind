@@ -28,7 +28,7 @@ COPY --from=build --chown=rewind:rewind /workspace/target/extracted/application/
 # real start reads them ready made. Measured about 26 percent faster to ready at 0.1 CPU and 30
 # percent at 1 CPU. The training start reaches no database and no network; its
 # sign-in values are placeholders that exist only inside this step.
-RUN REWIND_AUTH_ENABLED=true REWIND_AUTH_ISSUER=https://training.invalid REWIND_AUTH_AUTHORIZED_PARTIES=http://localhost:3001 \
+RUN REWIND_AUTH_ENABLED=true REWIND_AUTH_ISSUER=https://training.invalid REWIND_AUTH_AUDIENCE=https://training.invalid/api REWIND_AUTH_AUTHORIZED_PARTIES=training-client \
     java -XX:TieredStopAtLevel=1 -XX:ArchiveClassesAtExit=/app/app.jsa -Dspring.context.exit=onRefresh \
       -Dspring.flyway.enabled=false -Dspring.datasource.url=jdbc:postgresql://127.0.0.1:1/training \
       -Dspring.datasource.hikari.initialization-fail-timeout=-1 -jar rewind-backend.jar >/tmp/training.log 2>&1 \

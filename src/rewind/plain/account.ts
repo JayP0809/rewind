@@ -22,6 +22,9 @@ export function roleName(role: string): string {
   return ROLE_PLAIN[role]?.name ?? "Member";
 }
 
+/** Shown when the provider sends someone back without signing them in. */
+export const SIGN_IN_FAILED: AccountMessage = { headline: "Sign-in did not finish", detail: "Nothing was saved or changed. You can try again, or keep exploring the demo.", tone: "warning" };
+
 export function accountMessage(state: AccountState, config: Pick<AccountConfig, "signInAvailable">): AccountMessage {
   switch (state.status) {
     case "guest":
@@ -29,7 +32,7 @@ export function accountMessage(state: AccountState, config: Pick<AccountConfig, 
         ? { headline: "You are exploring the demo", detail: "Everything here is fictional and stays in your browser. Signing in with Google is optional. It lets you keep your own private workspace on the server.", tone: "neutral" }
         : { headline: "You are exploring the demo", detail: "Everything here is fictional and stays in your browser. Sign-in is not set up in this copy of Rewind, and the demo does not need it.", tone: "neutral" };
     case "checking":
-      return { headline: "Checking your account", detail: "Contacting the Rewind server. The first request can take a minute if the server was asleep.", tone: "neutral" };
+      return { headline: "Checking your account", detail: "Contacting the Rewind server. The first request can take a couple of minutes if the server was asleep.", tone: "neutral" };
     case "failed":
       switch (state.error.kind) {
         case "unreachable":
@@ -39,8 +42,6 @@ export function accountMessage(state: AccountState, config: Pick<AccountConfig, 
             return { headline: "This account has no access", detail: "Nothing from a workspace is shown. Ask whoever manages Rewind if this is unexpected.", tone: "warning" };
           }
           return { headline: "The server did not accept your sign-in", detail: "Sign out and sign in again. Nothing was saved or changed.", tone: "warning" };
-        case "not-configured":
-          return { headline: "The server address is not set", detail: "Sign-in works, but this copy of Rewind does not know where its server is. The fictional demo is unaffected.", tone: "warning" };
         case "signed-out":
           return { headline: "Your sign-in ended", detail: "Sign in again to continue. Nothing was saved or changed.", tone: "warning" };
         default:

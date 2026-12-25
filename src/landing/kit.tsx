@@ -108,8 +108,8 @@ export function TryDemo({ small = false }: { small?: boolean }) {
   );
 }
 
-/** NEXT_PUBLIC values must be written out literally for the build to inline them. */
-const signInAvailable = readAccountConfig({ publishableKey: process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY, apiUrl: process.env.NEXT_PUBLIC_REWIND_API_URL }).signInAvailable;
+/** Written out literally so the build can inline it (see next.config.ts). */
+const signInAvailable = readAccountConfig(process.env.REWIND_SIGN_IN).signInAvailable;
 
 /** One primary action and an optional sign-in. Sign-in happens in the application, which has the real provider. */
 export function Actions({ center = false }: { center?: boolean }) {

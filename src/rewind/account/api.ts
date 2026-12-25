@@ -2,6 +2,8 @@
 // this module never returns demo data, never retries as a guest and never invents an account.
 // It has no access to the browser-local demo session (see account.test.ts, which checks the imports).
 
+import { PERSON_HEADER } from "./identity.ts";
+
 export interface MembershipView {
   organizationId: string;
   slug: string;
@@ -17,7 +19,6 @@ export interface Me {
 }
 
 export type AccountApiError =
-  | { kind: "not-configured" }
   | { kind: "signed-out" }
   /** The server could not be reached (offline, starting up, blocked). Nothing was changed. */
   | { kind: "unreachable" }
@@ -29,13 +30,17 @@ export type AccountApiError =
 export type ApiResult<T> = { ok: true; value: T } | { ok: false; error: AccountApiError };
 
 export interface ApiDeps {
-  baseUrl: string | null;
-  /** Returns a fresh session token for the signed-in person, or null when signed out. */
-  getToken: () => Promise<string | null>;
+  /** This site's own origin: it holds the session and passes requests on to the Rewind server. */
+  baseUrl: string;
+  /** The person this request is for, or null once they are no longer the one signed in. */
+  person: () => string | null;
   fetchImpl?: typeof fetch;
   /** The hosted server may be waking from sleep, so the wait is long. */
   timeoutMs?: number;
 }
+
+/** A free host can need a minute to wake and another to start; matches the forwarder's own limit. */
+const TIMEOUT_MS = 150_000;
 
 const ROLES = new Set(["viewer", "operator", "recovery_approver", "administrator"]);
 
@@ -48,26 +53,22 @@ export function createAccount(deps: ApiDeps): Promise<ApiResult<Me>> {
 }
 
 async function call(deps: ApiDeps, method: "GET" | "POST", path: string): Promise<ApiResult<Me>> {
-  if (!deps.baseUrl) return { ok: false, error: { kind: "not-configured" } };
-  let token: string | null;
-  try {
-    token = await deps.getToken();
-  } catch {
-    return { ok: false, error: { kind: "signed-out" } };
-  }
-  if (!token) return { ok: false, error: { kind: "signed-out" } };
+  const person = deps.person();
+  if (!person) return { ok: false, error: { kind: "signed-out" } };
   let response: Response;
   try {
     response = await (deps.fetchImpl ?? fetch)(deps.baseUrl + path, {
       method,
-      headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
-      credentials: "omit",
+      headers: { [PERSON_HEADER]: person, Accept: "application/json" },
+      credentials: "same-origin",
       cache: "no-store",
-      signal: AbortSignal.timeout(deps.timeoutMs ?? 30_000),
+      signal: AbortSignal.timeout(deps.timeoutMs ?? TIMEOUT_MS),
     });
   } catch {
     return { ok: false, error: { kind: "unreachable" } };
   }
+  // This site could not get an answer from the Rewind server.
+  if (response.status === 502 || response.status === 504) return { ok: false, error: { kind: "unreachable" } };
   if (response.status === 401 || response.status === 403) return { ok: false, error: { kind: "rejected", status: response.status } };
   if (!response.ok) return { ok: false, error: { kind: "server", status: response.status } };
   let body: unknown;

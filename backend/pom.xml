@@ -48,7 +48,7 @@
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-security</artifactId>
     </dependency>
-    <!-- Bearer-token verification (Clerk session JWTs): signature, issuer, expiry via JWKS. -->
+    <!-- Bearer-token verification (sign-in provider access tokens): signature, issuer, expiry via JWKS. -->
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-security-oauth2-resource-server</artifactId>

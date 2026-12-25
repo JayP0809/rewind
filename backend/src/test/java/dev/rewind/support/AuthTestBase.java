@@ -17,7 +17,8 @@ public abstract class AuthTestBase extends PostgresTestBase {
     registry.add("rewind.auth.enabled", () -> "true");
     registry.add("rewind.auth.issuer", () -> TestIdp.ISSUER);
     registry.add("rewind.auth.jwks-uri", TestIdp::start);
-    registry.add("rewind.auth.authorized-parties", () -> TestIdp.ORIGIN);
+    registry.add("rewind.auth.audience", () -> TestIdp.AUDIENCE);
+    registry.add("rewind.auth.authorized-parties", () -> TestIdp.CLIENT);
   }
 
   @Autowired protected MockMvc mvc;

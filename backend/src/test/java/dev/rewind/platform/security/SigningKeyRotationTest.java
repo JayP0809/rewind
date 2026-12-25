@@ -33,8 +33,9 @@ import org.springframework.security.oauth2.jwt.JwtDecoder;
  */
 class SigningKeyRotationTest {
 
-  private static final String ISSUER = "https://clerk.rotation-test.example";
-  private static final String ORIGIN = "http://localhost:3001";
+  private static final String ISSUER = "https://idp.rotation-test.example";
+  private static final String AUDIENCE = "https://rewind-test.example/api";
+  private static final String CLIENT = "rewindTestApplication0000000000";
 
   private final AtomicInteger fetches = new AtomicInteger();
   private final AtomicBoolean unavailable = new AtomicBoolean();
@@ -64,7 +65,7 @@ class SigningKeyRotationTest {
   }
 
   private JwtDecoder decoder() {
-    var properties = new AuthProperties(true, ISSUER, jwksUri, List.of(ORIGIN));
+    var properties = new AuthProperties(true, ISSUER, jwksUri, AUDIENCE, List.of(CLIENT));
     return new JwtConfiguration().jwtDecoder(properties);
   }
 
@@ -75,7 +76,7 @@ class SigningKeyRotationTest {
   private static String token(RSAKey key) throws Exception {
     Instant now = Instant.now();
     var jwt = new SignedJWT(new JWSHeader.Builder(JWSAlgorithm.RS256).keyID(key.getKeyID()).build(), new JWTClaimsSet.Builder()
-        .issuer(ISSUER).subject("user_rotation").claim("azp", ORIGIN).issueTime(Date.from(now)).expirationTime(Date.from(now.plusSeconds(60))).build());
+        .issuer(ISSUER).subject("user_rotation").claim("azp", CLIENT).audience(AUDIENCE).issueTime(Date.from(now)).expirationTime(Date.from(now.plusSeconds(60))).build());
     jwt.sign(new RSASSASigner(key));
     return jwt.serialize();
   }
@@ -107,7 +108,7 @@ class SigningKeyRotationTest {
     RSAKey old = key("k1");
     RSAKey next = key("k2");
     published = List.of(old);
-    JwtDecoder decoder = new JwtConfiguration().decoder(new AuthProperties(true, ISSUER, jwksUri, List.of(ORIGIN)), java.time.Duration.ofMillis(300));
+    JwtDecoder decoder = new JwtConfiguration().decoder(new AuthProperties(true, ISSUER, jwksUri, AUDIENCE, List.of(CLIENT)), java.time.Duration.ofMillis(300));
     decoder.decode(token(old));
     published = List.of(next);
     Thread.sleep(600);

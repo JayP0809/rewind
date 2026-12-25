@@ -45,8 +45,8 @@ class OpenApiConfiguration {
         .info(new Info().title("Rewind API").version("v1").description("""
             Inventory records, history, incidents and recovery for one workspace at a time.
 
-            Every workspace route needs a Clerk session token (`Authorization: Bearer <token>`). Session tokens \
-            last about a minute. Membership and the permission of the route are checked on every request.
+            Every workspace route needs an access token for this API (`Authorization: Bearer <token>`), issued to \
+            an authorized application and valid for five minutes or less. Membership and the permission of the route are checked on every request.
 
             Changes to stock need an `Idempotency-Key` header. Errors always have the same shape (`ApiError`).
 

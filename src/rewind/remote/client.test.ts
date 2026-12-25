@@ -74,14 +74,10 @@ interface Call {
 }
 function server(answers: (() => Response | Promise<never>)[], extra: Partial<ClientDeps> = {}) {
   const calls: Call[] = [];
-  const tokens: boolean[] = [];
   const client = createClient({
     baseUrl: "https://api.rewind.example",
     organizationId: ORG,
-    getToken: async (options) => {
-      tokens.push(options?.fresh ?? false);
-      return `token-${tokens.length}`;
-    },
+    person: () => "person-a",
     fetchImpl: (async (url: string, init: RequestInit) => {
       calls.push({ url, init });
       const answer = answers[Math.min(calls.length - 1, answers.length - 1)]!;
@@ -89,20 +85,21 @@ function server(answers: (() => Response | Promise<never>)[], extra: Partial<Cli
     }) as unknown as typeof fetch,
     ...extra,
   });
-  return { client, calls, tokens };
+  return { client, calls };
 }
 const sample = (name: string) => () => respond(samples[name]!.body, samples[name]!.status);
 const header = (call: Call, name: string) => (call.init.headers as Record<string, string>)[name];
 
-test("a read goes to the chosen workspace with a bearer token, no cookies and only the filters given", async () => {
+test("a read goes to the chosen workspace through this site, with no token and only the filters given", async () => {
   const { client, calls } = server([sample("transactions")]);
   const result = await client.transactions({ sku: "SKU-20193", zone: "", page: 0, size: 25 });
   assert.ok(result.ok);
   const url = new URL(calls[0]!.url);
   assert.equal(url.pathname, `/api/v1/organizations/${ORG}/transactions`);
   assert.deepEqual([...url.searchParams.keys()].sort(), ["page", "size", "sku"]);
-  assert.equal(header(calls[0]!, "Authorization"), "Bearer token-1");
-  assert.equal(calls[0]!.init.credentials, "omit");
+  assert.equal(header(calls[0]!, "X-Rewind-Person"), "person-a");
+  assert.equal(header(calls[0]!, "Authorization"), undefined);
+  assert.equal(calls[0]!.init.credentials, "same-origin");
   assert.equal(calls[0]!.init.cache, "no-store");
   assert.equal(calls[0]!.init.method, "GET");
 });
@@ -111,26 +108,25 @@ test("path values are encoded and a workspace id must be a real id", async () =>
   const { client, calls } = server([sample("transaction")]);
   await client.transaction("../../me");
   assert.ok(calls[0]!.url.endsWith("/transactions/..%2F..%2Fme"), calls[0]!.url);
-  assert.throws(() => createClient({ baseUrl: "https://a.example", organizationId: "../x", getToken: async () => "t" }));
+  assert.throws(() => createClient({ baseUrl: "https://a.example", organizationId: "../x", person: () => "t" }));
 });
 
-test("an expired token is replaced once; the write keeps its idempotency key and body", async () => {
-  const { client, calls, tokens } = server([() => respond({}, 401), sample("approval")]);
-  const body = { previewId: ORG, planDigest: "d", acknowledgeMissingEvidence: true };
-  const result = await client.approve("INC-4471", body, "web-key-000001");
-  assert.ok(result.ok);
-  assert.deepEqual(tokens, [false, true]);
-  assert.equal(calls.length, 2);
-  assert.equal(header(calls[0]!, "Idempotency-Key"), "web-key-000001");
-  assert.equal(header(calls[1]!, "Idempotency-Key"), "web-key-000001");
-  assert.equal(calls[1]!.init.body, calls[0]!.init.body);
-});
+test("a write is sent once, with its idempotency key, and a refused sign-in is reported", async () => {
+  const sent = server([sample("approval")]);
+  assert.ok((await sent.client.approve("INC-4471", { previewId: ORG, planDigest: "d", acknowledgeMissingEvidence: true }, "web-key-000001")).ok);
+  assert.equal(header(sent.calls[0]!, "Idempotency-Key"), "web-key-000001");
 
-test("a second refusal of the sign-in is reported, not retried again", async () => {
-  const { client, calls } = server([() => respond({}, 401)]);
-  const result = await client.facilities();
-  assert.equal(calls.length, 2);
+  const refused = server([() => respond({}, 401)]);
+  const result = await refused.client.facilities();
+  assert.equal(refused.calls.length, 1);
   assert.ok(!result.ok && result.error.kind === "refused" && result.error.status === 401);
+});
+
+test("when this site cannot reach the server the answer is unknown, not a refusal", async () => {
+  for (const status of [502, 504]) {
+    const result = await server([() => respond({}, status)]).client.facilities();
+    assert.deepEqual(result, { ok: false, error: { kind: "unreachable" } });
+  }
 });
 
 test("server refusals are typed, with the server's code, details and wait time", async () => {
@@ -155,7 +151,7 @@ test("no answer, a garbled answer and a signed-out person are failures, never da
   assert.deepEqual(html, { ok: false, error: { kind: "invalid-response" } });
   const wrong = await server([() => respond({ items: "none" })]).client.inventory({});
   assert.deepEqual(wrong, { ok: false, error: { kind: "invalid-response" } });
-  const none = server([sample("inventory")], { getToken: async () => null });
+  const none = server([sample("inventory")], { person: () => null });
   assert.deepEqual(await none.client.inventory({}), { ok: false, error: { kind: "signed-out" } });
   assert.equal(none.calls.length, 0);
 });

@@ -5,17 +5,17 @@ import { useMemo } from "react";
 import { readAccountConfig } from "@/rewind/account/config";
 import { GuestAccount } from "./GuestAccount";
 
-// The identity provider is loaded only in the browser and only when sign-in is configured, so a
-// copy of Rewind without sign-in (and every guest) never downloads or depends on it.
-const ClerkAccount = dynamic(() => import("./ClerkAccount"), { ssr: false, loading: () => null });
+// The signed-in part is loaded only in the browser and only when sign-in is configured, so a
+// copy of Rewind without sign-in (and every guest of one) never asks who is signed in.
+const SessionAccount = dynamic(() => import("./SessionAccount"), { ssr: false, loading: () => null });
 
-/** NEXT_PUBLIC values must be written out literally for the build to inline them. */
-const readConfig = () => readAccountConfig({ publishableKey: process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY, apiUrl: process.env.NEXT_PUBLIC_REWIND_API_URL });
+/** Written out literally so the build can inline it (see next.config.ts). */
+const readConfig = () => readAccountConfig(process.env.REWIND_SIGN_IN);
 
 /** True when this copy of Rewind has sign-in, and so a workspace to switch to. */
 export const signInConfigured = () => readConfig().signInAvailable;
 
 export function AccountControl() {
   const config = useMemo(() => readConfig(), []);
-  return config.signInAvailable ? <ClerkAccount config={config} /> : <GuestAccount config={config} />;
+  return config.signInAvailable ? <SessionAccount config={config} /> : <GuestAccount config={config} />;
 }

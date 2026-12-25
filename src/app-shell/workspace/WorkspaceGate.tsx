@@ -49,10 +49,7 @@ function Stop({ title, children, actions, branded }: { title: string; children: 
  * workspace it explains what is happening; it never shows demo data in the account's place.
  */
 export function WorkspaceGate({ children }: { children: ReactNode }) {
-  const config = useMemo(
-    () => readAccountConfig({ publishableKey: process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY, apiUrl: process.env.NEXT_PUBLIC_REWIND_API_URL }),
-    [],
-  );
+  const config = useMemo(() => readAccountConfig(process.env.REWIND_SIGN_IN), []);
   const connection = useConnection();
   const [slow, setSlow] = useState(false);
   const [wasReady, setWasReady] = useState(false);
@@ -99,7 +96,7 @@ export function WorkspaceGate({ children }: { children: ReactNode }) {
         </Stop>
       );
     case "checking":
-      return <Stop title="Checking your account">Contacting the Rewind server. The first request can take a minute if the server was asleep.</Stop>;
+      return <Stop title="Checking your account">Contacting the Rewind server. The first request can take a couple of minutes if the server was asleep.</Stop>;
     case "problem": {
       const message = accountMessage({ status: "failed", person: "", error: connection.error }, config);
       return (
@@ -133,16 +130,16 @@ export function WorkspaceGate({ children }: { children: ReactNode }) {
     case "ready":
       // Keyed by person and workspace: changing either discards everything that was loaded.
       return (
-        <Open key={`${connection.userId}:${connection.organizationId}`} connection={connection} baseUrl={config.apiBaseUrl!}>
+        <Open key={`${connection.userId}:${connection.organizationId}`} connection={connection}>
           {children}
         </Open>
       );
   }
 }
 
-function Open({ connection, baseUrl, children }: { connection: WorkspaceConnection; baseUrl: string; children: ReactNode }) {
+function Open({ connection, children }: { connection: WorkspaceConnection; children: ReactNode }) {
   const [client] = useState(() =>
-    createClient({ baseUrl, organizationId: connection.organizationId, getToken: connection.getToken, onAccessRefused: recheckAccess }),
+    createClient({ baseUrl: window.location.origin, organizationId: connection.organizationId, person: connection.person, onAccessRefused: recheckAccess }),
   );
   // A page restored from the browser's back/forward cache may belong to someone who has since signed out.
   useEffect(() => {

@@ -6,6 +6,8 @@ Stock records go wrong: a removal is recorded twice, a count disagrees with the 
 
 ## Try it
 
+**Live demo: https://tryrewind.vercel.app/**
+
 The demo needs no account. It opens on a warehouse with one real problem: 86 steel rack beams removed twice, 12 seconds apart.
 
 1. **Discover** the open incident on the Overview.
@@ -30,10 +32,11 @@ All companies, people and stock in the demo are fictional.
 
 - **Frontend:** Next.js, React, TypeScript, three.js. The guest demo runs entirely in the browser.
 - **Backend:** Java 21 and Spring Boot on PostgreSQL 17, for signed-in workspaces: an append-only event store, gapless per-organization ordering, idempotent writes, version checks, atomic recovery and an audit log. See [ARCHITECTURE.md](ARCHITECTURE.md).
+- **Sign-in:** optional Google sign-in through Auth0. The browser holds only an encrypted HttpOnly session cookie; the site adds the access token on the server and the Java service verifies it.
 - **Security:** default-deny API, token verification on the server, role permissions, rate limits, security headers, secret and dependency scanning.
 - **Tests:** frontend unit tests, and backend tests that run concurrency and failure cases against real PostgreSQL through Testcontainers. CI runs them on every push.
 
-The public deployment is the guest demo. The backend runs locally or in a container and is not yet hosted.
+The public deployment is the guest demo. Signed-in workspaces run locally; [DEPLOYMENT.md](DEPLOYMENT.md) describes hosting them on free plans.
 
 ## Run it
 
@@ -44,7 +47,7 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:3001. To run the backend as well, see [backend/README.md](backend/README.md).
+Open http://localhost:3001. The demo needs nothing else. For signed-in workspaces, copy `.env.example` to `.env.local`, fill it in and run the backend ([backend/README.md](backend/README.md)).
 
 ## Check it
 
